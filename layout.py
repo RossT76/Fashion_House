@@ -1,4 +1,4 @@
-"""Fashion House layout 0.8.5. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.3. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -34,26 +34,26 @@ for x in(-2333.92,-2330.92,-2327.92,-2324.92,-2321.92):
             if x!=E: P(g,f'{k}_Bay_{x:.0f}',m+'3',x,B2,z)
 g='11_Walls'
 for x in(-2336.92,-2333.92,-2330.92,-2327.92): P(g,f'South_{x:.0f}','wall3',x,S,F,180)
-for y in(10.82,13.82): P(g,f'Notch_West_{y:.0f}','wall3',NE,y,F,-90)
+for y,l in((10.82,3),(13.82,2.8)): P(g,f'Notch_West_{y:.0f}','wall3',NE,y,F,-90,(l/3,1,1))   # second one butts against Notch_North
 P(g,'Notch_North','wall3',NE,NS,F,180)
 for y in(16.82,19.82,22.82,25.82,28.82): P(g,f'Back_{y:.0f}','wall3',E,y,F,-90)
-for a,y,yaw in(('Show',NW,0),('Fit',26.04,180)):
+for a,y,yaw,t in(('Show',NW,0,1),('Fit',26.04,180,.4)):   # fitting room side is thinner, so the two wall ends meet and do not overlap
     o=lambda l,r:(r if yaw==0 else l)
-    P(g,f'Mid_{a}_W1','wall3',o(W,-2333.92),y,F,yaw); P(g,f'Mid_{a}_W2','wall1',o(-2333.92,-2333.32),y,F,yaw,(.6,1,1))
-    P(g,f'Mid_{a}_E0','wall1',o(-2328.52,-2327.92),y,F,yaw,(.6,1,1)); P(g,f'Mid_{a}_E1','wall3',o(-2327.92,-2324.92),y,F,yaw); P(g,f'Mid_{a}_E2','wall3',o(-2324.92,E),y,F,yaw)
+    P(g,f'Mid_{a}_W1','wall3',o(W,-2333.92),y,F,yaw,(1,t,1)); P(g,f'Mid_{a}_W2','wall1',o(-2333.92,-2333.32),y,F,yaw,(.6,t,1))
+    P(g,f'Mid_{a}_E0','wall1',o(-2328.52,-2327.92),y,F,yaw,(.6,t,1)); P(g,f'Mid_{a}_E1','wall3',o(-2327.92,-2324.92),y,F,yaw,(1,t,1)); P(g,f'Mid_{a}_E2','wall3',o(-2324.92,E),y,F,yaw,(1,t,1))
 for y in(28.82,31.82): P(g,f'Fit_West_{y:.0f}','wall3',W,y,F,90)
 P(g,'Fit_North_E','wall3',E,B1,F,0)
 q=2**.5
 P(g,'Bay_NW','wall3',-2333.92,B2,F,45,(q,1,1)); P(g,'Bay_NE','wall3',-2324.92,B1,F,-45,(q,1,1))
 for x in(-2330.92,-2327.92): P(g,f'Bay_N_{x:.0f}','wall3',x,B2,F,0)
 g='12_Front_Wall'
-DS,DN,DT=14.075,15.65,15.37   # door opening, 4 cm inside the door frame's outer edge (frame: y 14.031 to 15.693, top z 15.406)
+ED=15.54; DS,DN,DT=ED-1.39,ED+.03,12.826+2.46   # entrance hinge (frame fills the shopfront's own doorway, y 14.11 to 15.61); opening 4 cm inside the frame (hinged_e: -1.43 to 0.07 from the hinge, top 2.5)
 P(g,'Front_South','wall3',FRONT,DS,F,90,((DS-S)/3,.1,1)); low(g,'Front_Over_Door',FRONT,DN,DT,90,DN-DS,C-DT); P(g,'Front_Door_To_Window','wall1',FRONT,17.0,F,90,(17.0-DN,.1,1))
 g='13_Window_Display'; L=NW-16.80
 for i in range(3):
-    P(g,f'Soffit_{i}','ceil2',POD,NW-i*L/3,15.905,0,((POD-FRONT)/2,L/9,1)); low(g,f'Fascia_{i}',POD,NW-i*L/3,15.905,90,L/3,C-15.905)
+    P(g,f'Soffit_{i}','ceil2',POD-.02,NW-i*L/3,15.905,0,((POD-.02-FRONT)/2,(L/3-.02*(i==2))/3,1)); low(g,f'Fascia_{i}',POD,NW-i*L/3,15.905,90,L/3,C-15.905)
     R=NW-16.29; low(g,f'Riser_{i}',POD,NW-i*R/3,F,90,R/3,.53,'marble')
-low(g,'Fascia_End',POD,16.80,15.905,0,POD-FRONT,C-15.905); low(g,'Riser_End',POD,16.29,F,0,POD-FRONT,.53,'marble')
+low(g,'Fascia_End',POD-.02,16.80,15.905,0,POD-.02-FRONT,C-15.905); low(g,'Riser_End',POD-.02,16.29,F,0,POD-.02-FRONT,.53,'marble')
 P(g,'Podium_End','floor2',POD,NW,13.42,0,(1,(NW-25.29)/3,1),'black_marble')
 g='20_Showroom'
 for i,x in enumerate((-2333.84,-2330.64,-2327.44)): P(g,f'Cabinet_{i+1}','cab',x,11.23,F)
@@ -71,7 +71,7 @@ for i in range(4):
     P(g,f'Console_{i+1}_Screen','tablet',CON+.15,y,top+.02,-90,(sc,sc,sc),'screen_fluff_horizontal',-math.degrees(t))
 g='30_Fitting_Room'; SX,SY=-2330.92,32.6
 P(g,'Stage_Top','floor3',SX+1.5,SY+1.5,13.06)
-for n,x,y,yaw in(('S',SX+1.5,SY-1.5,0),('N',SX-1.5,SY+1.5,180),('W',SX-1.5,SY-1.5,-90),('E',SX+1.5,SY+1.5,90)): low(g,f'Stage_Side_{n}',x,y,F,yaw,3,.17,'marble')
+for n,x,y,yaw,l in(('S',SX+1.5,SY-1.5,0,3),('N',SX-1.5,SY+1.5,180,3),('W',SX-1.5,SY-1.48,-90,2.96),('E',SX+1.5,SY+1.48,90,2.96)): low(g,f'Stage_Side_{n}',x,y,F,yaw,l,.17,'marble')
 P(g,'Fit_Sofa','sofa',SX,28.0,F,0); P(g,'Fit_Table','table',SX,29.65,F)
 P(g,'Fit_Cabinet_W','cabbig',W+.58,28.93,F,-90); P(g,'Fit_Cabinet_E','cab',E-.42,27.43,F,90)
 P(g,'Glow_Vase_1','vaseglow',SX-2.45,32.3,F); P(g,'Glow_Vase_2','vaseglow',SX+2.25,32.3,F)
@@ -80,12 +80,13 @@ for i,a in enumerate((18,-18,18)):
     P(g,f'Changing_Screen_{i+1}','screen' if i%2==0 else 'screenb',x,y,F,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
 g='35_Bathroom'                       # north-east corner: x -2324.92 to -2321.92, y 28.82 to 31.82. Wood outside, white marble inside
 BX,BY=-2324.70,29.04; IE,IN=E-.02,B1-.02; BD=-2323.10; BC=15.64; wm='white_marble'   # inside faces, door hinge, ceiling
-P(g,'Bath_West','wall3',NE,28.82,F,-90)
-dw,de,dt=BD-1.39,BD+.03,12.83+2.46   # door opening, 4 cm inside the frame (hinged_e: x -1.43 to 0.07 from the hinge, top 2.5)
+P(g,'Bath_West','wall3',NE,29.02,F,-90,(2.8/3,1,1))   # butts against Bath_South_W; overlapping wall ends flicker in game
+dw,de,dt=BD-1.54,BD+.04,12.83+2.54   # door opening, 4 cm inside the frame (neokitsch_l sliding: x -1.581 to 0.081 from the hinge, top 2.58)
 P(g,'Bath_South_W','wall1',dw,28.82,F,0,(dw-NE,1,1)); P(g,'Bath_South_E','wall1',E,28.82,F,0,(E-de,1,1)); P(g,'Bath_South_Top','wall1',de,28.82,dt,0,(de-dw,1,(C-dt)/4))
-P(g,'Bath_In_West','wall3',BX,B1,F,90,(1,.1,1),wm); P(g,'Bath_In_East','wall3',IE,28.82,F,-90,(1,.1,1),wm); P(g,'Bath_In_North','wall3',E,IN,F,0,(1,.1,1),wm)
-P(g,'Bath_In_South_W','wall1',NE,BY,F,180,(dw-NE,.1,1),wm); P(g,'Bath_In_South_E','wall1',de,BY,F,180,(E-de,.1,1),wm); P(g,'Bath_In_South_Top','wall1',dw,BY,dt,180,(de-dw,.1,(C-dt)/4),wm)
-P(g,'Bath_Floor','floor3',E,B1,F+.01,0,(1,1,1),'black_marble'); P(g,'Bath_Ceiling','ceil3',E,B1,BC)
+sk=lambda l:(l/3,.1,1)               # inner skin and ceiling stop 1 cm inside the wood walls, so no edge shows outside
+P(g,'Bath_In_West','wall3',BX,B1,F,90,sk(B1-BY+.01),wm); P(g,'Bath_In_East','wall3',IE,BY-.01,F,-90,sk(B1-BY+.01),wm); P(g,'Bath_In_North','wall3',E,IN,F,0,sk(E-BX+.01),wm)
+P(g,'Bath_In_South_W','wall1',BX-.01,BY,F,180,(dw-BX+.01,.1,1),wm); P(g,'Bath_In_South_E','wall1',de,BY,F,180,(E-de,.1,1),wm); P(g,'Bath_In_South_Top','wall1',dw,BY,dt,180,(de-dw,.1,(C-dt)/4),wm)
+P(g,'Bath_Floor','floor3',E,B1,F+.01,0,((E-BX+.01)/3,(B1-28.93)/3,1),'black_marble'); P(g,'Bath_Ceiling','ceil3',E,B1,BC,0,((E-BX+.01)/3,(B1-BY+.01)/3,1))
 P(g,'Toilet','toilet',-2322.33,IN,F,180); P(g,'Toilet_Seat','seat',-2322.33,IN-.12,F+.43,180); P(g,'Toilet_Lid','lid',-2322.33,IN-.12,F+.533,180)
 P(g,'Basin','basin',IE,29.10,F+.88,90,(1.3,.6,1)); P(g,'Basin_Tap','tap',IE,29.75,F+1.02,90); P(g,'Basin_Mirror','mirror',IE,29.75,F+1.62,90,(1,1,.78),'default',0,90)
 SG=-2323.45                           # shower: north-west corner of the bathroom, open on its south side
@@ -104,8 +105,9 @@ def apply(src,dst):
         if g not in G: G[g]={**{k:copy.deepcopy(v) for k,v in old.items() if k!='childs'},'name':g,'childs':[]}
         c=copy.deepcopy(leaf); r5=lambda v:round(v,5); c['name']='FH_'+n; c['pos']=dict(x=r5(x),y=r5(y),z=r5(z),w=0); p=c['spawnable']; p.update(spawnData=m,app=app,position=dict(c['pos']),rotation=dict(pitch=r5(pi),yaw=r5(yaw),roll=r5(ro)),scale=dict(x=r5(s[0]),y=r5(s[1]),z=r5(s[2]))); G[g]['childs'].append(c)
     kids=door[0]['childs']; bd=[k for k in kids if k['name']!='FashionHouse_Entrance_Door']; ent=[k for k in kids if k['name']=='FashionHouse_Entrance_Door'][0]
-    ent['spawnable']['app']='doors_single_kitsch_h_hinged'   # frame outer edge y 14.031 to 15.693, top z 15.406
-    d=copy.deepcopy(ent); d['name']='FashionHouse_Bathroom_Door'; d['pos']=dict(x=BD,y=28.93,z=12.83,w=0); d['spawnable'].update(app='doors_single_hinged_e_frosted',nodeRef='$/fashion_house/bathroom_door',position=dict(d['pos']),rotation=dict(pitch=0.0,yaw=0.0,roll=0.0)); door[0]['childs']=[ent,d]
+    ent['spawnable']['app']='doors_single_hinged_e_frosted'; ent['pos']['y']=ED; ent['spawnable']['position']['y']=ED   # glass; clear in game despite the name
+    # sliding door: opens 1.5 m along its own +X (east), into the bathroom's south wall
+    d=copy.deepcopy(ent); d['name']='FashionHouse_Bathroom_Door'; d['pos']=dict(x=BD,y=28.93,z=12.83,w=0); d['spawnable'].update(spawnData='base\\gameplay\\devices\\doors\\final\\single_door.ent',app='doors_single_neokitsch_l',nodeRef='$/fashion_house/bathroom_door',position=dict(d['pos']),rotation=dict(pitch=0.0,yaw=0.0,roll=0.0)); door[0]['childs']=[ent,d]
     w['childs']=[G[k] for k in sorted(G)]+door; json.dump(w,open(dst,'w',encoding='utf-8'),indent=2); return w
 if __name__=='__main__':
     a=sys.argv[1:] or [r"N:\Mods\Cyberpunk 2077\Fashion House\worldbuilder\FashionHouse_v1.json"]; apply(a[0],a[-1]); names=[q[0]+q[1] for q in O]; assert len(set(names))==len(names); print(len(O),'pieces')

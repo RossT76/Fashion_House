@@ -4,7 +4,7 @@
 @addMethod(Door)
 private final func IsFashionHouseDoor() -> Bool {
   let pos: Vector4 = this.GetWorldPosition();
-  let entrance: Vector4 = new Vector4(-2336.466, 15.612, 12.826, 1.0);
+  let entrance: Vector4 = new Vector4(-2336.466, 15.54, 12.826, 1.0);
   let bathroom: Vector4 = new Vector4(-2323.10, 28.93, 12.83, 1.0);
   return Vector4.DistanceSquared(pos, entrance) <= 4.0 || Vector4.DistanceSquared(pos, bathroom) <= 1.0;
 }

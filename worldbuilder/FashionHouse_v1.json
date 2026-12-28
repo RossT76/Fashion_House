@@ -3781,7 +3781,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1,
+              "x": 1.0,
               "y": 1,
               "z": 1
             },
@@ -3854,7 +3854,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1,
+              "x": 0.93333,
               "y": 1,
               "z": 1
             },
@@ -4731,7 +4731,7 @@
             },
             "scale": {
               "x": 1,
-              "y": 1,
+              "y": 0.4,
               "z": 1
             },
             "rotationRelative": false,
@@ -4804,7 +4804,7 @@
             },
             "scale": {
               "x": 0.6,
-              "y": 1,
+              "y": 0.4,
               "z": 1
             },
             "rotationRelative": false,
@@ -4877,7 +4877,7 @@
             },
             "scale": {
               "x": 0.6,
-              "y": 1,
+              "y": 0.4,
               "z": 1
             },
             "rotationRelative": false,
@@ -4950,7 +4950,7 @@
             },
             "scale": {
               "x": 1,
-              "y": 1,
+              "y": 0.4,
               "z": 1
             },
             "rotationRelative": false,
@@ -5023,7 +5023,7 @@
             },
             "scale": {
               "x": 1,
-              "y": 1,
+              "y": 0.4,
               "z": 1
             },
             "rotationRelative": false,
@@ -5593,7 +5593,7 @@
           "visible": true,
           "pos": {
             "x": -2336.36,
-            "y": 14.075,
+            "y": 14.15,
             "z": 12.84,
             "w": 0
           },
@@ -5627,7 +5627,7 @@
             "app": "default",
             "position": {
               "x": -2336.36,
-              "y": 14.075,
+              "y": 14.15,
               "z": 12.84,
               "w": 0
             },
@@ -5637,7 +5637,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.085,
+              "x": 1.11,
               "y": 0.1,
               "z": 1
             },
@@ -5666,8 +5666,8 @@
           "visible": true,
           "pos": {
             "x": -2336.38,
-            "y": 14.075,
-            "z": 15.37,
+            "y": 14.15,
+            "z": 15.286,
             "w": 0
           },
           "hiddenByParent": false,
@@ -5700,8 +5700,8 @@
             "app": "default",
             "position": {
               "x": -2336.38,
-              "y": 14.075,
-              "z": 15.37,
+              "y": 14.15,
+              "z": 15.286,
               "w": 0
             },
             "rotation": {
@@ -5710,9 +5710,9 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.525,
+              "x": 0.47333,
               "y": 0.1,
-              "z": 1.47
+              "z": 1.554
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -5783,7 +5783,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.35,
+              "x": 1.43,
               "y": 0.1,
               "z": 1
             },
@@ -5842,7 +5842,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2334.22,
+            "x": -2334.24,
             "y": 25.76,
             "z": 15.905,
             "w": 0
@@ -5876,7 +5876,7 @@
             "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_ceiling_l200_h300_aa.mesh",
             "app": "default",
             "position": {
-              "x": -2334.22,
+              "x": -2334.24,
               "y": 25.76,
               "z": 15.905,
               "w": 0
@@ -5887,7 +5887,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.07,
+              "x": 1.06,
               "y": 0.99556,
               "z": 1
             },
@@ -6061,7 +6061,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2334.22,
+            "x": -2334.24,
             "y": 22.77333,
             "z": 15.905,
             "w": 0
@@ -6095,7 +6095,7 @@
             "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_ceiling_l200_h300_aa.mesh",
             "app": "default",
             "position": {
-              "x": -2334.22,
+              "x": -2334.24,
               "y": 22.77333,
               "z": 15.905,
               "w": 0
@@ -6106,7 +6106,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.07,
+              "x": 1.06,
               "y": 0.99556,
               "z": 1
             },
@@ -6280,7 +6280,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2334.22,
+            "x": -2334.24,
             "y": 19.78667,
             "z": 15.905,
             "w": 0
@@ -6314,7 +6314,7 @@
             "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_ceiling_l200_h300_aa.mesh",
             "app": "default",
             "position": {
-              "x": -2334.22,
+              "x": -2334.24,
               "y": 19.78667,
               "z": 15.905,
               "w": 0
@@ -6325,8 +6325,8 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.07,
-              "y": 0.99556,
+              "x": 1.06,
+              "y": 0.98889,
               "z": 1
             },
             "rotationRelative": false,
@@ -6544,7 +6544,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.71333,
+              "x": 0.70667,
               "y": 0.1,
               "z": 0.935
             },
@@ -6617,7 +6617,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.71333,
+              "x": 0.70667,
               "y": 0.1,
               "z": 0.53
             },
@@ -8825,7 +8825,7 @@
           "visible": true,
           "pos": {
             "x": -2332.4,
-            "y": 34.1,
+            "y": 34.08,
             "z": 12.84,
             "w": 0
           },
@@ -8859,7 +8859,7 @@
             "app": "marble",
             "position": {
               "x": -2332.4,
-              "y": 34.1,
+              "y": 34.08,
               "z": 12.84,
               "w": 0
             },
@@ -8869,7 +8869,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.0,
+              "x": 0.98667,
               "y": 0.1,
               "z": 0.17
             },
@@ -8898,7 +8898,7 @@
           "visible": true,
           "pos": {
             "x": -2329.44,
-            "y": 31.1,
+            "y": 31.12,
             "z": 12.84,
             "w": 0
           },
@@ -8932,7 +8932,7 @@
             "app": "marble",
             "position": {
               "x": -2329.44,
-              "y": 31.1,
+              "y": 31.12,
               "z": 12.84,
               "w": 0
             },
@@ -8942,7 +8942,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.0,
+              "x": 0.98667,
               "y": 0.1,
               "z": 0.17
             },
@@ -9659,7 +9659,7 @@
           "visible": true,
           "pos": {
             "x": -2324.92,
-            "y": 28.82,
+            "y": 29.02,
             "z": 12.84,
             "w": 0
           },
@@ -9693,7 +9693,7 @@
             "app": "default",
             "position": {
               "x": -2324.92,
-              "y": 28.82,
+              "y": 29.02,
               "z": 12.84,
               "w": 0
             },
@@ -9703,7 +9703,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1,
+              "x": 0.93333,
               "y": 1,
               "z": 1
             },
@@ -9731,7 +9731,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2324.49,
+            "x": -2324.64,
             "y": 28.82,
             "z": 12.84,
             "w": 0
@@ -9765,7 +9765,7 @@
             "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
             "app": "default",
             "position": {
-              "x": -2324.49,
+              "x": -2324.64,
               "y": 28.82,
               "z": 12.84,
               "w": 0
@@ -9776,7 +9776,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.43,
+              "x": 0.28,
               "y": 1,
               "z": 1
             },
@@ -9849,7 +9849,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.15,
+              "x": 1.14,
               "y": 1,
               "z": 1
             },
@@ -9877,9 +9877,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2323.07,
+            "x": -2323.06,
             "y": 28.82,
-            "z": 15.29,
+            "z": 15.37,
             "w": 0
           },
           "hiddenByParent": false,
@@ -9911,9 +9911,9 @@
             "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
             "app": "default",
             "position": {
-              "x": -2323.07,
+              "x": -2323.06,
               "y": 28.82,
-              "z": 15.29,
+              "z": 15.37,
               "w": 0
             },
             "rotation": {
@@ -9922,9 +9922,9 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.42,
+              "x": 1.58,
               "y": 1,
-              "z": 0.3875
+              "z": 0.3675
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -9995,7 +9995,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1,
+              "x": 0.93,
               "y": 0.1,
               "z": 1
             },
@@ -10024,7 +10024,7 @@
           "visible": true,
           "pos": {
             "x": -2321.94,
-            "y": 28.82,
+            "y": 29.03,
             "z": 12.84,
             "w": 0
           },
@@ -10058,7 +10058,7 @@
             "app": "white_marble",
             "position": {
               "x": -2321.94,
-              "y": 28.82,
+              "y": 29.03,
               "z": 12.84,
               "w": 0
             },
@@ -10068,7 +10068,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1,
+              "x": 0.93,
               "y": 0.1,
               "z": 1
             },
@@ -10141,7 +10141,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1,
+              "x": 0.93,
               "y": 0.1,
               "z": 1
             },
@@ -10169,7 +10169,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2324.92,
+            "x": -2324.71,
             "y": 29.04,
             "z": 12.84,
             "w": 0
@@ -10203,7 +10203,7 @@
             "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
             "app": "white_marble",
             "position": {
-              "x": -2324.92,
+              "x": -2324.71,
               "y": 29.04,
               "z": 12.84,
               "w": 0
@@ -10214,7 +10214,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.43,
+              "x": 0.07,
               "y": 0.1,
               "z": 1
             },
@@ -10242,7 +10242,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2323.07,
+            "x": -2323.06,
             "y": 29.04,
             "z": 12.84,
             "w": 0
@@ -10276,7 +10276,7 @@
             "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
             "app": "white_marble",
             "position": {
-              "x": -2323.07,
+              "x": -2323.06,
               "y": 29.04,
               "z": 12.84,
               "w": 0
@@ -10287,7 +10287,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.15,
+              "x": 1.14,
               "y": 0.1,
               "z": 1
             },
@@ -10315,9 +10315,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2324.49,
+            "x": -2324.64,
             "y": 29.04,
-            "z": 15.29,
+            "z": 15.37,
             "w": 0
           },
           "hiddenByParent": false,
@@ -10349,9 +10349,9 @@
             "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
             "app": "white_marble",
             "position": {
-              "x": -2324.49,
+              "x": -2324.64,
               "y": 29.04,
-              "z": 15.29,
+              "z": 15.37,
               "w": 0
             },
             "rotation": {
@@ -10360,9 +10360,9 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.42,
+              "x": 1.58,
               "y": 0.1,
-              "z": 0.3875
+              "z": 0.3675
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -10433,8 +10433,8 @@
               "roll": 0
             },
             "scale": {
-              "x": 1,
-              "y": 1,
+              "x": 0.93,
+              "y": 0.96333,
               "z": 1
             },
             "rotationRelative": false,
@@ -10506,8 +10506,8 @@
               "roll": 0
             },
             "scale": {
-              "x": 1,
-              "y": 1,
+              "x": 0.93,
+              "y": 0.93,
               "z": 1
             },
             "rotationRelative": false,
@@ -12568,7 +12568,7 @@
           "visible": true,
           "pos": {
             "x": -2336.466,
-            "y": 15.612,
+            "y": 15.54,
             "z": 12.826,
             "w": 0
           },
@@ -12599,10 +12599,10 @@
             "dataType": "Device",
             "modulePath": "entity/device",
             "spawnData": "base\\gameplay\\devices\\doors\\final\\single_door_hinged.ent",
-            "app": "doors_single_kitsch_h_hinged",
+            "app": "doors_single_hinged_e_frosted",
             "position": {
               "x": -2336.466,
-              "y": 15.612,
+              "y": 15.54,
               "z": 12.826,
               "w": 0
             },
@@ -12671,8 +12671,8 @@
           "spawnable": {
             "dataType": "Device",
             "modulePath": "entity/device",
-            "spawnData": "base\\gameplay\\devices\\doors\\final\\single_door_hinged.ent",
-            "app": "doors_single_hinged_e_frosted",
+            "spawnData": "base\\gameplay\\devices\\doors\\final\\single_door.ent",
+            "app": "doors_single_neokitsch_l",
             "position": {
               "x": -2323.1,
               "y": 28.93,

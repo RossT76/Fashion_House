@@ -88,8 +88,8 @@
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
 - Nothing else changed from 0.9.0. Package: `release\FashionHouse_v0.9.1.zip`
 
-## 0.9.2: bathroom, posher door and light fixes (28 Dec, built by Claude, not yet tested in game)
-- **Use 0.9.2 for all testing.** Gemini and Claude both released a "0.9.1". The zip in `release` is Gemini's (it does include the strip light removal). Next version from either of us: 0.9.3
+## 0.9.2: bathroom, posher door and light fixes (28 Dec, built by Claude, tested in game; doors replaced by 0.9.3)
+- Gemini and Claude both released a "0.9.1". The zip in `release` is Gemini's (it does include the strip light removal). 
 - Scripts are Gemini's 0.9.1 scripts. Only `FashionHouse_Door.reds` changed: `IsFashionHouseDoor()` now covers the entrance and the bathroom door. Compiled against the game's scripts plus the mods these scripts use: no errors in Fashion House files
 - **Entrance door:** still `single_door_hinged.ent`, node ref unchanged, now with appearance `doors_single_kitsch_h_hinged` (solid, panelled, bar handle, wide frame; was `doors_single_glass`). Real colours not seen yet
 - **Gap beside the door closed:** the opening in the inside wall was wider than the door frame. Opening is now y 14.075 to 15.65, top z 15.37 (`DS, DN, DT` in `layout.py`); frame outer edge y 14.031 to 15.693, top z 15.406
@@ -99,6 +99,15 @@
 - Fitting room: cabinet and one ceiling panel moved, changing screens now in the north-west
 - Checked: file packed and read back the same (232 nodes, 2 doors), views rendered outside the game, door swing clears the shower and basin
 
+## 0.9.3: doors swapped, sliding bathroom door, flicker fixed (28 Dec, built by Claude, not yet tested in game)
+- 0.9.2 in game 28 Dec (user): "most of the fixes look good". The user wants the glass door on the shop, not the bathroom; the swinging bathroom door blocked the room; wall strips flickered by the bathroom door
+- **Shop entrance:** `single_door_hinged.ent`, `doors_single_hinged_e_frosted` (clear glass in game despite the name), moved to y 15.54 so its frame (y 14.11 to 15.61) fills the shopfront's own doorway
+- **Bathroom:** `single_door.ent` (sliding type), `doors_single_neokitsch_l`, solid panel. Opens 1.5 m along its own +X, into the bathroom's south wall. Same position and node ref
+- **Flicker:** pieces that share the same surface flicker in game. Overlaps removed at the bathroom corner and ceiling edge, the wall corner behind the desk, the opening to the fitting room, the window display's edges and the stage. Rule for new pieces: butt wall ends together, never overlap them
+- Seen in game: bathroom toilet and basin are black, not white
+- Includes Gemini's 28 Dec 15:23 changes (commit `c47b755`: mannequin turning, menu margins, 8 rows a page). Those were released as a second "0.9.2", so there are two different 0.9.2 builds; ignore both. All scripts compile together with no errors in Fashion House files
+- Checked: packed and read back the same (232 nodes, 2 doors), rendered outside the game with the bathroom door shut and open. Next version: 0.9.4. Before naming a build, check `release` and the git log for the last number used
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
@@ -107,7 +116,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.2: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
+- Test 0.9.3: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
