@@ -100,6 +100,13 @@
   - **POSE & Lookbooks:** `POSE` turns the preview dummy to its live display angle; loading a Lookbook now switches `FEM`/`MASC` to match the Lookbook's saved rig
 - Compiled cleanly (0 errors, 0 warnings); `release\FashionHouse_v0.9.11.zip` pushed to GitHub
 
+## 0.9.14: Square icons, no P1-P4 tabs, and two-tier EquipmentEx slots (28 Dec, built by Gemini, includes Claude's 0.9.15 satin chrome & 0.9.13 bathroom)
+- **Square 1:1 clothing icons (`FashionHouse_UI.reds`):** Thumbnail frame changed from `128x98` (`120x90` image) to true square `98x98` (`92x92` image) so clothing icons no longer stretch horizontally
+- **Removed `P1–P4` tabs:** Each console strictly controls its own window mannequin; Row 1 now spreads `RIG`, `MAT`, `POSE`, `STRIP ALL`, and `LOOKBOOKS` evenly across the panel
+- **Two-tier EquipmentEx slot filters (`FashionHouse_Slots.reds` + `FashionHouse_UI.reds`):** Primary row shows `ALL`, `HEAD`, `TORSO IN`, `TORSO MID`, `TORSO OUT`, `LEGS MID`, `LEGS OUT`, `FEET`, `FAV`, and `MORE v`; clicking `MORE v` reveals 2 sub-slot rows (`MASK`, `GLASSES`, `WREATH`, `TORSO UND`, `TORSO AUX`, `LEGS IN`, `BODY UND`, `BODY MID`, `BODY OUT`, `NECK`, `EARS`, `HANDS`, `WRISTS`, `WAIST/BCK`, `OTHER`)
+- **Two-tier `SLOT` override picker:** Defaults to the 16 common slots with an `ALL 45+ SLOTS v` toggle on request
+- Compiled cleanly (0 errors, 0 warnings); `release\FashionHouse_v0.9.14.zip` pushed to GitHub (includes Claude's `0.9.15` `mannequins\FashionHouse_Mannequins.archive`, `0.9.13` `FashionHouse_Bathroom.reds`, and `interactions\FashionHouse.json`)
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay

@@ -22,7 +22,7 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.11 | Gemini | released | Fixed Claude's 0.9.10 review items: in-place dummy rotation (with respawn fallback), separate Stage 4 freeze after equip retry, visible spawn-failure error banner + active guard, POSE live angle preview, Lookbook rig switching, zip pushed to GitHub |
 | 0.9.12 | Claude | released, not yet tested in game | Toilet, towel and fitting room cabinet moved; three clothes rails; desk chair collision; sit action on the desk chair and working bathroom mirror (both need Native Interactions Framework). Scripts are 0.9.11, unchanged |
 | 0.9.13 | Claude | released, not yet tested in game | Usable shower (Native Interactions Framework), flushing toilet and running tap (the game's own devices). New script `FashionHouse_Bathroom.reds`; the others are 0.9.11, unchanged |
-| 0.9.14 | Gemini | in progress | UI polish: square 1:1 clothing icons, remove P1-P4 tabs (1 console per model), two-tier EquipmentEx slot filters & expandable SLOT picker |
+| 0.9.14 | Gemini | released | UI polish: square 1:1 clothing icons (92x92 in 98x98 frame), removed P1-P4 tabs (1 console per model), two-tier EquipmentEx slot filters (primary row + expandable MORE v sub-slots) & two-tier SLOT override picker (common 16 slots + ALL 45+ SLOTS v). Built with Claude's latest 0.9.15 satin chrome mannequin archive & 0.9.13 bathroom/interactions |
 | 0.9.15 | Claude | released, not yet tested in game | 0.9.13 plus brighter chrome and gold mannequins. Does not include 0.9.14. The mannequin archive is now in the repo: every later build must use `mannequins/FashionHouse_Mannequins.archive`, not the one in an older zip |
 
 **Next free number: 0.9.16**

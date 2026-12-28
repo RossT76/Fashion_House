@@ -1,4 +1,4 @@
-// Fashion House — Idempotent EquipmentEx NPC Slot Registration & Category Helpers
+// Fashion House — Idempotent EquipmentEx NPC Slot Registration & Two-Tier Category Helpers
 // Uses module EquipmentEx so ExtraSlotConfig is directly accessible (same pattern as EquipmentEx_NPCs.reds).
 
 module EquipmentEx
@@ -37,14 +37,32 @@ public class RegisterFHOutfitSlotsToNPCs extends ScriptableTweak {
 public abstract class FHSlotHelper {
   public static func GetCategoryName(cat: Int32) -> String {
     switch cat {
-      case 0: return "ALL";
-      case 1: return "HEAD";
-      case 2: return "NECK";
-      case 3: return "UPPER";
-      case 4: return "LOWER";
-      case 5: return "HANDS";
-      case 6: return "FEET";
-      case 7: return "FULL";
+      // Primary row (0..7)
+      case 0:  return "ALL";
+      case 1:  return "HEAD";
+      case 2:  return "TORSO IN";
+      case 3:  return "TORSO MID";
+      case 4:  return "TORSO OUT";
+      case 5:  return "LEGS MID";
+      case 6:  return "LEGS OUT";
+      case 7:  return "FEET";
+      // Expanded row A (8..15)
+      case 8:  return "MASK";
+      case 9:  return "GLASSES";
+      case 10: return "WREATH";
+      case 11: return "TORSO UND";
+      case 12: return "TORSO AUX";
+      case 13: return "LEGS IN";
+      case 14: return "BODY UND";
+      case 15: return "BODY MID";
+      // Expanded row B (16..22)
+      case 16: return "BODY OUT";
+      case 17: return "NECK";
+      case 18: return "EARS";
+      case 19: return "HANDS";
+      case 20: return "WRISTS";
+      case 21: return "WAIST/BCK";
+      case 22: return "OTHER";
     };
     return "ALL";
   }
@@ -54,6 +72,30 @@ public abstract class FHSlotHelper {
     let outfitSlots = OutfitConfig.OutfitSlots();
     for s in outfitSlots {
       ArrayPush(result, s.slotID);
+    };
+    return result;
+  }
+
+  public static func IsCommonSlot(slotID: TweakDBID) -> Bool {
+    let s = UTF8StrLower(FHSlotHelper.GetSlotShortName(slotID));
+    return Equals(s, "head")
+      || Equals(s, "mask") || Equals(s, "face")
+      || Equals(s, "glasses") || Equals(s, "eyes")
+      || Equals(s, "wreath")
+      || Equals(s, "torsounder") || Equals(s, "torsoinner") || Equals(s, "torsomiddle")
+      || Equals(s, "torsoouter") || Equals(s, "torsoaux")
+      || Equals(s, "legsinner") || Equals(s, "legsmiddle") || Equals(s, "legsouter")
+      || Equals(s, "feet")
+      || Equals(s, "bodyunder") || Equals(s, "bodymiddle") || Equals(s, "bodyouter");
+  }
+
+  public static func GetCommonOutfitSlotIDs() -> array<TweakDBID> {
+    let result: array<TweakDBID>;
+    let outfitSlots = OutfitConfig.OutfitSlots();
+    for s in outfitSlots {
+      if FHSlotHelper.IsCommonSlot(s.slotID) {
+        ArrayPush(result, s.slotID);
+      };
     };
     return result;
   }
@@ -72,29 +114,42 @@ public abstract class FHSlotHelper {
   public static func GetCategoryForSlot(slotID: TweakDBID) -> Int32 {
     let s = UTF8StrLower(FHSlotHelper.GetSlotShortName(slotID));
 
-    if StrContains(s, "head") || StrContains(s, "balaclava") || StrContains(s, "mask")
-    || StrContains(s, "glasses") || StrContains(s, "eye") || StrContains(s, "wreath")
-    || StrContains(s, "ear") {
-      return 1;
+    // Head & Face
+    if Equals(s, "head") || StrContains(s, "balaclava") { return 1; };
+    if StrContains(s, "mask") || Equals(s, "face") { return 8; };
+    if StrContains(s, "glasses") || Equals(s, "eyes") { return 9; };
+    if StrContains(s, "wreath") { return 10; };
+
+    // Torso layers
+    if StrContains(s, "torsounder") { return 11; };
+    if StrContains(s, "torsoinner") || Equals(s, "chest") { return 2; };
+    if StrContains(s, "torsomiddle") || Equals(s, "torso") { return 3; };
+    if StrContains(s, "torsoouter") { return 4; };
+    if StrContains(s, "torsoaux") { return 12; };
+
+    // Legs layers
+    if StrContains(s, "legsinner") || StrContains(s, "underwearbottom") { return 13; };
+    if StrContains(s, "legsmiddle") || Equals(s, "legs") { return 5; };
+    if StrContains(s, "legsouter") { return 6; };
+
+    // Feet
+    if Equals(s, "feet") || StrContains(s, "toe") { return 7; };
+
+    // Full Body layers
+    if StrContains(s, "bodyunder") || StrContains(s, "underweartop") { return 14; };
+    if StrContains(s, "bodymiddle") { return 15; };
+    if StrContains(s, "bodyouter") || Equals(s, "outfit") { return 16; };
+
+    // Accessories
+    if StrContains(s, "neck") { return 17; };
+    if StrContains(s, "ear") { return 18; };
+    if StrContains(s, "hand") || StrContains(s, "finger") { return 19; };
+    if StrContains(s, "wrist") || StrContains(s, "elbow") { return 20; };
+    if StrContains(s, "waist") || StrContains(s, "back") || StrContains(s, "shoulder")
+    || StrContains(s, "thigh") || StrContains(s, "knee") || StrContains(s, "ankle") {
+      return 21;
     };
-    if StrContains(s, "neck") {
-      return 2;
-    };
-    if StrContains(s, "torso") || StrContains(s, "chest") || StrContains(s, "back")
-    || StrContains(s, "shoulder") {
-      return 3;
-    };
-    if StrContains(s, "leg") || StrContains(s, "waist") || StrContains(s, "thigh")
-    || StrContains(s, "knee") || StrContains(s, "underwearbottom") {
-      return 4;
-    };
-    if StrContains(s, "hand") || StrContains(s, "finger") || StrContains(s, "wrist")
-    || StrContains(s, "elbow") {
-      return 5;
-    };
-    if StrContains(s, "feet") || StrContains(s, "ankle") || StrContains(s, "toe") {
-      return 6;
-    };
-    return 7;
+
+    return 22;
   }
 }

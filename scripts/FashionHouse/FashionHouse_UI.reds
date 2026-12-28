@@ -231,9 +231,9 @@ public class FHActionButton {
     border.SetOpacity(0.60);
     border.Reparent(root);
 
-    // Left 128x98 preview thumbnail box
+    // Left 98x98 square 1:1 preview thumbnail box (matches Cyberpunk's square clothing icons)
     let thumbBox = new inkCanvas();
-    thumbBox.SetSize(128.0, 98.0);
+    thumbBox.SetSize(98.0, 98.0);
     thumbBox.SetMargin(inkMargin(10.0, 8.0, 0.0, 0.0));
     thumbBox.Reparent(root);
 
@@ -252,8 +252,8 @@ public class FHActionButton {
 
     if IsDefined(iconRec) {
       let img = new inkImage();
-      img.SetSize(120.0, 90.0);
-      img.SetMargin(inkMargin(4.0, 4.0, 0.0, 0.0));
+      img.SetSize(92.0, 92.0);
+      img.SetMargin(inkMargin(3.0, 3.0, 0.0, 0.0));
       img.SetFitToContent(false);
       img.SetContentHAlign(inkEHorizontalAlign.Fill);
       img.SetContentVAlign(inkEVerticalAlign.Fill);
@@ -279,8 +279,8 @@ public class FHActionButton {
     lbl.SetFontStyle(n"Semi-Bold");
     lbl.SetFontSize(36);
     lbl.SetTintColor(HDRColor(0.96, 0.93, 0.86, 1.0));
-    lbl.SetMargin(inkMargin(156.0, 14.0, 16.0, 0.0));
-    lbl.SetSize(w - 172.0, 44.0);
+    lbl.SetMargin(inkMargin(126.0, 14.0, 16.0, 0.0));
+    lbl.SetSize(w - 142.0, 44.0);
     lbl.SetText(titleText);
     lbl.Reparent(root);
 
@@ -290,8 +290,8 @@ public class FHActionButton {
     sub.SetFontStyle(n"Medium");
     sub.SetFontSize(26);
     sub.SetTintColor(HDRColor(0.80, 0.68, 0.34, 1.0));
-    sub.SetMargin(inkMargin(156.0, 62.0, 16.0, 0.0));
-    sub.SetSize(w - 172.0, 34.0);
+    sub.SetMargin(inkMargin(126.0, 62.0, 16.0, 0.0));
+    sub.SetSize(w - 142.0, 34.0);
     sub.SetText(subText);
     sub.Reparent(root);
 
@@ -323,6 +323,8 @@ public class FashionHousePopup extends InGamePopup {
   private let m_searchQuery: String;
   private let m_page: Int32;
   private let m_viewMode: Int32; // 0 = Catalog, 1 = Lookbooks, 2 = Slot Override
+  private let m_slotsExpanded: Bool;
+  private let m_overrideAllSlots: Bool;
   private let m_overrideItemStr: String;
   private let m_overrideItemName: String;
   private let m_filtered: array<ref<FHClothingItem>>;
@@ -473,6 +475,8 @@ public class FashionHousePopup extends InGamePopup {
     this.m_searchQuery = "";
     this.m_page = 0;
     this.m_viewMode = 0;
+    this.m_slotsExpanded = false;
+    this.m_overrideAllSlots = false;
 
     this.RefreshFiltered();
     this.RebuildUI();
@@ -511,6 +515,10 @@ public class FashionHousePopup extends InGamePopup {
     return super.OnGlobalReleaseInput(evt);
   }
 
+  private func GetPageSize() -> Int32 {
+    return this.m_slotsExpanded ? 6 : 8;
+  }
+
   private func RefreshFiltered() -> Void {
     let brands = this.m_catalog.GetBrands();
     let brand = "ALL BRANDS";
@@ -518,7 +526,7 @@ public class FashionHousePopup extends InGamePopup {
       brand = brands[this.m_brandIndex];
     };
     this.m_filtered = this.m_catalog.Filter(this.m_category, brand, this.m_searchQuery, this.m_favoritesOnly);
-    let pageSize = 8;
+    let pageSize = this.GetPageSize();
     let maxPage = (ArraySize(this.m_filtered) - 1) / pageSize;
     if maxPage < 0 { maxPage = 0; };
     if this.m_page > maxPage { this.m_page = maxPage; };
@@ -621,18 +629,13 @@ public class FashionHousePopup extends InGamePopup {
 
     this.AddBtn(hdr, "CANCEL", 240.0, 66.0, 34, "cancel", 0, "", false);
 
-    // Row 1: Mannequin Selector + Rig / Finish / Display Pose / Strip / Lookbooks
+    // Row 1: Rig / Finish / Display Pose / Strip / Lookbooks (1 console = 1 mannequin; no P1-P4 tabs)
     let r1 = this.MakeRow(12.0);
-    let i = 0;
-    while i < 4 {
-      this.AddBtn(r1, s"P\(i + 1)", 128.0, 72.0, 34, "mannequin", i, "", this.m_selectedMannequin == i);
-      i += 1;
-    };
-    this.AddBtn(r1, s"RIG: \(genderLabel)", 230.0, 72.0, 30, "gender", 0, "", false);
-    this.AddBtn(r1, s"MAT: \(finishLabel)", 280.0, 72.0, 30, "finish", 0, "", false);
-    this.AddBtn(r1, s"POSE: \(poseLabel)", 310.0, 72.0, 30, "pose", 0, "", false);
-    this.AddBtn(r1, "STRIP", 185.0, 72.0, 30, "strip", 0, "", false);
-    this.AddBtn(r1, "LOOKS", 245.0, 72.0, 30, "mode_lb", 0, "", this.m_viewMode == 1);
+    this.AddBtn(r1, s"RIG: \(genderLabel)", 340.0, 72.0, 32, "gender", 0, "", false);
+    this.AddBtn(r1, s"MAT: \(finishLabel)", 390.0, 72.0, 32, "finish", 0, "", false);
+    this.AddBtn(r1, s"POSE: \(poseLabel)", 410.0, 72.0, 32, "pose", 0, "", false);
+    this.AddBtn(r1, "STRIP ALL", 320.0, 72.0, 32, "strip", 0, "", false);
+    this.AddBtn(r1, "LOOKBOOKS", 360.0, 72.0, 32, "mode_lb", 0, "", this.m_viewMode == 1);
 
     // Mode 1: Lookbook Manager
     if this.m_viewMode == 1 {
@@ -669,17 +672,34 @@ public class FashionHousePopup extends InGamePopup {
     this.AddBtn(r2, curBrand, 500.0, 74.0, 30, "brand_next", 0, "", this.m_brandIndex > 0);
     this.AddBtn(r2, ">", 84.0, 74.0, 36, "brand_next", 0, "", false);
 
-    // Row 3: 7 Clean Categories + Favourites
-    let r3 = this.MakeRow(10.0);
+    // Row 3: Primary EquipmentEx Slot Filters + FAV + Expandable MORE SLOTS toggle
+    let r3 = this.MakeRow(8.0);
     let c = 0;
     while c <= 7 {
-      this.AddBtn(r3, FHSlotHelper.GetCategoryName(c), 196.0, 64.0, 30, "cat", c, "", !this.m_favoritesOnly && this.m_category == c);
+      this.AddBtn(r3, FHSlotHelper.GetCategoryName(c), 182.0, 62.0, 26, "cat", c, "", !this.m_favoritesOnly && this.m_category == c);
       c += 1;
     };
-    this.AddBtn(r3, "FAV", 220.0, 64.0, 30, "fav_only", 0, "", this.m_favoritesOnly);
+    this.AddBtn(r3, "FAV", 142.0, 62.0, 26, "fav_only", 0, "", this.m_favoritesOnly);
+    this.AddBtn(r3, this.m_slotsExpanded ? "LESS ^" : "MORE v", 198.0, 62.0, 26, "slots_toggle", 0, "", this.m_slotsExpanded || this.m_category >= 8);
 
-    // Paginated Clothing List with lazy-loaded 120x90 icons (9 spacious rows/page)
-    let pageSize = 8;
+    // Optional Expanded Sub-Slots (shown on request)
+    if this.m_slotsExpanded {
+      let r3a = this.MakeRow(8.0);
+      let ca = 8;
+      while ca <= 15 {
+        this.AddBtn(r3a, FHSlotHelper.GetCategoryName(ca), 226.0, 56.0, 24, "cat", ca, "", !this.m_favoritesOnly && this.m_category == ca);
+        ca += 1;
+      };
+      let r3b = this.MakeRow(8.0);
+      let cb = 16;
+      while cb <= 22 {
+        this.AddBtn(r3b, FHSlotHelper.GetCategoryName(cb), 260.0, 56.0, 24, "cat", cb, "", !this.m_favoritesOnly && this.m_category == cb);
+        cb += 1;
+      };
+    };
+
+    // Paginated Clothing List with square 1:1 icons (8 rows/page, or 6 when extra slots expanded)
+    let pageSize = this.GetPageSize();
     let total = ArraySize(this.m_filtered);
     let totalPages = total > 0 ? ((total - 1) / pageSize) + 1 : 1;
     let startIdx = this.m_page * pageSize;
@@ -796,24 +816,25 @@ public class FashionHousePopup extends InGamePopup {
 
   private func BuildSlotOverrideView() -> Void {
     let topRow = this.MakeRow(18.0);
-    this.AddBtn(topRow, "< BACK TO CATALOG", 440.0, 70.0, 32, "mode_cat", 0, "", false);
+    this.AddBtn(topRow, "< BACK TO CATALOG", 420.0, 70.0, 30, "mode_cat", 0, "", false);
+    this.AddBtn(topRow, this.m_overrideAllSlots ? "COMMON SLOTS ^" : "ALL 45+ SLOTS v", 380.0, 70.0, 28, "override_all_toggle", 0, "", this.m_overrideAllSlots);
     let lbl = new inkText();
     lbl.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
-    lbl.SetFontSize(34);
+    lbl.SetFontSize(30);
     lbl.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
-    lbl.SetText(s"PICK EQUIPMENTEX SLOT FOR: \(this.m_overrideItemName)");
+    lbl.SetText(s"SLOT FOR: \(this.m_overrideItemName)");
     lbl.Reparent(topRow);
 
-    let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
+    let slots = this.m_overrideAllSlots ? FHSlotHelper.GetAllOutfitSlotIDs() : FHSlotHelper.GetCommonOutfitSlotIDs();
     let row = this.MakeRow(12.0);
     let col = 0;
     let i = 0;
-    while i < ArraySize(allSlots) {
+    while i < ArraySize(slots) {
       if col == 5 {
         row = this.MakeRow(12.0);
         col = 0;
       };
-      let sid = allSlots[i];
+      let sid = slots[i];
       let sName = FHSlotHelper.GetSlotShortName(sid);
       this.AddBtn(row, sName, 365.0, 64.0, 26, "equip_override", i, TDBID.ToStringDEBUG(sid), false);
       col += 1;
@@ -962,6 +983,18 @@ public class FashionHousePopup extends InGamePopup {
       this.m_favoritesOnly = !this.m_favoritesOnly;
       this.m_page = 0;
       this.RefreshFiltered();
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "slots_toggle") {
+      this.m_slotsExpanded = !this.m_slotsExpanded;
+      this.m_page = 0;
+      this.RefreshFiltered();
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "override_all_toggle") {
+      this.m_overrideAllSlots = !this.m_overrideAllSlots;
       this.RebuildUI();
       return true;
     };
