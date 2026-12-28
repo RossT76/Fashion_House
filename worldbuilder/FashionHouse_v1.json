@@ -8716,6 +8716,955 @@
             "castRayTracedLocalShadows": 1,
             "occluderType": 0
           }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.7,
+            "y": 25.34,
+            "z": 12.84,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_1",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\industrial\\equipment\\cloth_display_stand\\cloth_display_stand_a_wood.mesh",
+            "app": "default",
+            "position": {
+              "x": -2327.7,
+              "y": 25.34,
+              "z": 12.84,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 0.9
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.14,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_1_1_fa",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2327.14,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 185,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.364,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_1_2_fe",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_e.mesh",
+            "app": "default",
+            "position": {
+              "x": -2327.364,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 176,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.588,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_1_3_fc",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_c.mesh",
+            "app": "default",
+            "position": {
+              "x": -2327.588,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 182,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.812,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_1_4_fb",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2327.812,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 174,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2328.036,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_1_5_fd",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_d.mesh",
+            "app": "default",
+            "position": {
+              "x": -2328.036,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 184,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2328.26,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_1_6_fe",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_e.mesh",
+            "app": "default",
+            "position": {
+              "x": -2328.26,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 178,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2325.2,
+            "y": 25.34,
+            "z": 12.84,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_2",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\industrial\\equipment\\cloth_display_stand\\cloth_display_stand_a_wood.mesh",
+            "app": "default",
+            "position": {
+              "x": -2325.2,
+              "y": 25.34,
+              "z": 12.84,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 0.9
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2324.64,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_2_1_ma",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_male\\clothes_hanging_male_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2324.64,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 185,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2324.92,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_2_2_me",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_male\\clothes_hanging_male_e.mesh",
+            "app": "default",
+            "position": {
+              "x": -2324.92,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 176,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2325.2,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_2_3_mc",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_male\\clothes_hanging_male_c.mesh",
+            "app": "default",
+            "position": {
+              "x": -2325.2,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 182,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2325.48,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_2_4_md",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_male\\clothes_hanging_male_d.mesh",
+            "app": "default",
+            "position": {
+              "x": -2325.48,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 174,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2325.76,
+            "y": 25.34,
+            "z": 14.6508,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_2_5_mb",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_male\\clothes_hanging_male_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2325.76,
+              "y": 25.34,
+              "z": 14.6508,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 184,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
         }
       ]
     },
@@ -9336,7 +10285,7 @@
           "visible": true,
           "pos": {
             "x": -2322.34,
-            "y": 27.05,
+            "y": 27.385,
             "z": 12.84,
             "w": 0
           },
@@ -9370,7 +10319,7 @@
             "app": "default",
             "position": {
               "x": -2322.34,
-              "y": 27.05,
+              "y": 27.385,
               "z": 12.84,
               "w": 0
             },
@@ -9742,6 +10691,444 @@
             "rotation": {
               "pitch": 0,
               "yaw": 18,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2326.6,
+            "y": 26.46,
+            "z": 12.852,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_3",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\industrial\\equipment\\cloth_display_stand\\cloth_display_stand_a_wood.mesh",
+            "app": "default",
+            "position": {
+              "x": -2326.6,
+              "y": 26.46,
+              "z": 12.852,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 0.9
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2326.04,
+            "y": 26.46,
+            "z": 14.6628,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_3_1_fd",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_d.mesh",
+            "app": "default",
+            "position": {
+              "x": -2326.04,
+              "y": 26.46,
+              "z": 14.6628,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 185,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2326.32,
+            "y": 26.46,
+            "z": 14.6628,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_3_2_mc",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_male\\clothes_hanging_male_c.mesh",
+            "app": "default",
+            "position": {
+              "x": -2326.32,
+              "y": 26.46,
+              "z": 14.6628,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 176,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2326.6,
+            "y": 26.46,
+            "z": 14.6628,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_3_3_fb",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2326.6,
+              "y": 26.46,
+              "z": 14.6628,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 182,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2326.88,
+            "y": 26.46,
+            "z": 14.6628,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_3_4_me",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_male\\clothes_hanging_male_e.mesh",
+            "app": "default",
+            "position": {
+              "x": -2326.88,
+              "y": 26.46,
+              "z": 14.6628,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 174,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.16,
+            "y": 26.46,
+            "z": 14.6628,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Rail_3_5_fa",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_hanging_female\\clothes_hanging_female_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2327.16,
+              "y": 26.46,
+              "z": 14.6628,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 184,
               "roll": 0
             },
             "scale": {
@@ -10388,7 +11775,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.33,
+            "x": -2322.695,
             "y": 31.8,
             "z": 12.84,
             "w": 0
@@ -10422,7 +11809,7 @@
             "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\rich_toilet\\rich_toilet_a.mesh",
             "app": "default",
             "position": {
-              "x": -2322.33,
+              "x": -2322.695,
               "y": 31.8,
               "z": 12.84,
               "w": 0
@@ -10461,7 +11848,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.33,
+            "x": -2322.695,
             "y": 31.68,
             "z": 13.27,
             "w": 0
@@ -10495,7 +11882,7 @@
             "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\rich_toilet\\rich_toilet_a_seat.mesh",
             "app": "default",
             "position": {
-              "x": -2322.33,
+              "x": -2322.695,
               "y": 31.68,
               "z": 13.27,
               "w": 0
@@ -10534,7 +11921,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.33,
+            "x": -2322.695,
             "y": 31.68,
             "z": 13.373,
             "w": 0
@@ -10568,7 +11955,7 @@
             "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\rich_toilet\\rich_toilet_a_cover.mesh",
             "app": "default",
             "position": {
-              "x": -2322.33,
+              "x": -2322.695,
               "y": 31.68,
               "z": 13.373,
               "w": 0
@@ -10828,7 +12215,7 @@
           "pos": {
             "x": -2321.94,
             "y": 29.85,
-            "z": 14.46,
+            "z": 14.54,
             "w": 0
           },
           "hiddenByParent": false,
@@ -10862,7 +12249,7 @@
             "position": {
               "x": -2321.94,
               "y": 29.85,
-              "z": 14.46,
+              "z": 14.54,
               "w": 0
             },
             "rotation": {
@@ -10871,9 +12258,9 @@
               "roll": 90
             },
             "scale": {
-              "x": 1,
+              "x": 2.1,
               "y": 1,
-              "z": 0.78
+              "z": 0.8
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -11118,8 +12505,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2323.05,
-            "y": 31.8,
+            "x": -2324.7,
+            "y": 29.79,
             "z": 14.19,
             "w": 0
           },
@@ -11152,14 +12539,14 @@
             "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\towel_rack\\towel_rack_b.mesh",
             "app": "default",
             "position": {
-              "x": -2323.05,
-              "y": 31.8,
+              "x": -2324.7,
+              "y": 29.79,
               "z": 14.19,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 180,
+              "yaw": -90,
               "roll": 0
             },
             "scale": {
@@ -11191,8 +12578,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2323.05,
-            "y": 31.7,
+            "x": -2324.6,
+            "y": 29.79,
             "z": 14.36,
             "w": 0
           },
@@ -11225,14 +12612,14 @@
             "spawnData": "base\\environment\\decoration\\textiles\\bathwear\\towel\\towel_a_hanging.mesh",
             "app": "default",
             "position": {
-              "x": -2323.05,
-              "y": 31.7,
+              "x": -2324.6,
+              "y": 29.79,
               "z": 14.36,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 180,
+              "yaw": -90,
               "roll": 0
             },
             "scale": {
@@ -11258,6 +12645,157 @@
             "castLocalShadows": 1,
             "castRayTracedGlobalShadows": 1,
             "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.985,
+            "y": 29.85,
+            "z": 14.54,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldDeviceNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Mirror_Device",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": true,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Entity Template",
+            "modulePath": "entity/entityTemplate",
+            "spawnData": "base\\gameplay\\devices\\mirrors\\smart_mirror.ent",
+            "app": "default",
+            "position": {
+              "x": -2321.985,
+              "y": 29.85,
+              "z": 14.54,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
+            },
+            "rotationRelative": false,
+            "primaryRange": 100,
+            "secondaryRange": 120,
+            "nodeRef": "$/fashion_house/bathroom_mirror_device",
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "deviceClassName": "GenericDeviceControllerPS",
+            "deviceConnections": [],
+            "persistent": false,
+            "controllerComponent": "",
+            "instanceDataChanges": {},
+            "defaultComponentData": {},
+            "componentOverridesByName": {},
+            "componentHelpers": {},
+            "previewed": true,
+            "showPositionMarker": false,
+            "showDoorsHelper": true,
+            "showSpeakerHelper": false,
+            "showSpeakerRangeSphere": false,
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.981,
+            "y": 29.85,
+            "z": 14.54,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Mirror_Reflection",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\items\\quest\\q000__misc\\q000_miror_plane.mesh",
+            "app": "mirror_clear",
+            "position": {
+              "x": -2321.981,
+              "y": 29.85,
+              "z": 14.54,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 90.0,
+              "yaw": -90.0,
+              "roll": 0.0
+            },
+            "scale": {
+              "x": 1.29,
+              "y": 1.0,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "$/fashion_house/bathroom_mirror_mesh",
+            "windImpulseEnabled": false,
+            "castShadows": 0,
+            "castLocalShadows": 0,
+            "castRayTracedGlobalShadows": 0,
+            "castRayTracedLocalShadows": 0,
             "occluderType": 0
           }
         }

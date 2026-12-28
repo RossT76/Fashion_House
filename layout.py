@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.9. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.12. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -13,6 +13,8 @@ BA=D+'furniture\\bathroom\\'
 M.update({'toilet':BA+'rich_toilet\\rich_toilet_a.mesh','seat':BA+'rich_toilet\\rich_toilet_a_seat.mesh','lid':BA+'rich_toilet\\rich_toilet_a_cover.mesh','shower':BA+'neokitsh_shower\\neokitsch_shower_a.mesh','tap':BA+'taps\\kitsch_tap_sink_b.mesh',
 'mirror':BA+'mirror\\mirror_a.mesh','rack':BA+'towel_rack\\towel_rack_b.mesh','towel':D+'textiles\\bathwear\\towel\\towel_a_hanging.mesh','basinl':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_left.mesh','basinr':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_right.mesh',
 'glass':K+'glass_wall_end_a_h200.mesh','tray':K+'shower_floor_a_middle_w100.mesh','panel1':K+'ceiling_light_l100_bb.mesh'})
+HG=D+'textiles\\clothes\\clothes_hanging_'
+M.update({'rail':D+'industrial\\equipment\\cloth_display_stand\\cloth_display_stand_a_wood.mesh',**{x+c:f'{HG}{n}\\clothes_hanging_{n}_{c}.mesh' for x,n in(('f','female'),('m','male')) for c in 'abcde'}})
 F,C=12.84,16.84                       # floor, ceiling
 W,E,NE=-2336.92,-2321.92,-2324.92     # west edge, back wall, notch (gate shop) wall
 S,NS,N=10.82,16.82,25.82              # south wall, notch north side, line between showroom and fitting room
@@ -80,11 +82,20 @@ g='30_Fitting_Room'; SX,SY=-2330.92,32.6
 P(g,'Stage_Top','floor3',SX+1.5,SY+1.5,13.06)
 for n,x,y,yaw,l in(('S',SX+1.5,SY-1.5,0,3),('N',SX-1.5,SY+1.5,180,3),('W',SX-1.5,SY-1.48,-90,2.96),('E',SX+1.5,SY+1.48,90,2.96)): low(g,f'Stage_Side_{n}',x,y,F,yaw,l,.17,'marble')
 P(g,'Fit_Sofa','sofa',SX,28.0,F,0); P(g,'Fit_Table','table',SX,29.65,F)
-P(g,'Fit_Cabinet_W','cabbig',W+.58,28.93,F,-90); P(g,'Fit_Cabinet_E','cab',E-.42,27.05,F,90)
+P(g,'Fit_Cabinet_W','cabbig',W+.58,28.93,F,-90); P(g,'Fit_Cabinet_E','cab',E-.42,27.385,F,90)   # centred between the dividing wall (y 26.04) and the bathroom (y 28.73)
 P(g,'Glow_Vase_1','vaseglow',SX-2.45,32.3,F); P(g,'Glow_Vase_2','vaseglow',SX+2.25,32.3,F)
 x,y=-2334.4,31.0                      # folding screen: a changing corner in the north-west
 for i,a in enumerate((18,-18,18)):
     P(g,f'Changing_Screen_{i+1}','screen' if i%2==0 else 'screenb',x,y,F,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
+# Clothes rails. The stand runs along its own Y and hangers hook on at the top. Clothes stick out 0.36 m each side, so keep the rail 0.42 m from a wall
+RZ=.9                                 # stand height scale: rail at 1.8 m
+def rail(g,name,x,y,yaw,clothes):
+    P(g,name,'rail',x,y,F+(FU if y>N else 0),yaw,(1,1,RZ)); a=math.radians(yaw); n=len(clothes)
+    for i,c in enumerate(clothes):
+        d=(i-(n-1)/2)*1.12/(n-1); P(g,f'{name}_{i+1}_{c}',c,x-d*math.sin(a),y+d*math.cos(a),F+(FU if y>N else 0)+2.012*RZ,yaw+90+(5,-4,2,-6,4,-2,3)[i%7])
+rail('20_Showroom','Rail_1',-2327.7,NW-.42,90,('fa','fe','fc','fb','fd','fe'))
+rail('20_Showroom','Rail_2',-2325.2,NW-.42,90,('ma','me','mc','md','mb'))
+rail(g,'Rail_3',-2326.6,26.04+.42,90,('fd','mc','fb','me','fa'))
 g='35_Bathroom'                       # north-east corner: x -2324.92 to -2321.92, y 28.82 to 31.82. Wood outside, white marble inside
 BX,BY=-2324.70,29.13; IE,IN=E-.02,B1-.02; BD=-2322.67; BC=15.64; wm='white_marble'   # inside faces, door hinge, ceiling
 # The door is made for a 40 cm wall (casing y +-0.2, frame to +-0.231), so the wall is that thick: faces y 28.73 and 29.13.
@@ -95,13 +106,17 @@ P(g,'Bath_West','wall3',NE,OY+.02,F,-90,((B1-OY-.02)/3,1,1))
 sk=lambda l:(l/3,.1,1)               # inner skin and ceiling stop 1 cm inside the wood walls, so no edge shows outside
 P(g,'Bath_In_West','wall3',BX,B1,F,90,sk(B1-BY+.01),wm); P(g,'Bath_In_East','wall3',IE,BY-.01,F,-90,sk(B1-BY+.01),wm); P(g,'Bath_In_North','wall3',E,IN,F,0,sk(E-BX+.01),wm)
 P(g,'Bath_Floor','floor3',E,B1,F+.022,0,((E-BX+.01)/3,(B1-28.93)/3,1),'black_marble'); P(g,'Bath_Ceiling','ceil3',E,B1,BC,0,((E-BX+.01)/3,(B1-BY+.01)/3,1))
-P(g,'Toilet','toilet',-2322.33,IN,F,180); P(g,'Toilet_Seat','seat',-2322.33,IN-.12,F+.43,180); P(g,'Toilet_Lid','lid',-2322.33,IN-.12,F+.533,180)
-# two closed ends make a whole sink; the l100 piece is an open-ended middle section
-P(g,'Basin_L','basinl',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_Tap','tap',IE,29.85,F+1.02,90); P(g,'Basin_Mirror','mirror',IE,29.85,F+1.62,90,(1,1,.78),'default',0,90)
 SG=-2323.45                           # shower: north-west corner of the bathroom, open on its south side
+TX=(SG+IE)/2                          # toilet: centred between the shower glass and the wall
+P(g,'Toilet','toilet',TX,IN,F,180); P(g,'Toilet_Seat','seat',TX,IN-.12,F+.43,180); P(g,'Toilet_Lid','lid',TX,IN-.12,F+.533,180)
+# two closed ends make a whole sink; the l100 piece is an open-ended middle section
+P(g,'Basin_L','basinl',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_Tap','tap',IE,29.85,F+1.02,90); MZ=F+1.70; MR=IE-.045                 # working mirror: frame, then the game's mirror device and reflection just in front of the frame's own dark glass (0.035 out)
+P(g,'Basin_Mirror','mirror',IE,29.85,MZ,90,(2.1,1,.8),'default',0,90)
+X=[dict(name='Bath_Mirror_Device',data='base\\gameplay\\devices\\mirrors\\smart_mirror.ent',app='default',ref='$/fashion_house/bathroom_mirror_device',pos=(MR,29.85,MZ),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
+   dict(name='Bath_Mirror_Reflection',data='base\\items\\quest\\q000__misc\\q000_miror_plane.mesh',app='mirror_clear',ref='$/fashion_house/bathroom_mirror_mesh',pos=(MR+.004,29.85,MZ),yaw=-90,pitch=90,scale=(1.29,1.0,1),kind='Static Mesh')]
 # tray: drain along the open edge; glass: high end against the wall
 P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,IN,F+.02,180,(1,(IN-30.45)/2,.7)); P(g,'Shower_Column','shower',BX,30.95,F+.55,-90)
-P(g,'Towel_Rack','rack',-2323.05,IN,F+1.35,180); P(g,'Towel','towel',-2323.05,IN-.10,F+1.52,180)
+P(g,'Towel_Rack','rack',BX,29.79,F+1.35,-90); P(g,'Towel','towel',BX+.10,29.79,F+1.52,-90)   # wall between the door and the shower
 g='40_Lights'
 P(g,'Panel_Bath','panel1',-2323.0+.265,30.6,BC-.01,0,(1,1,1),'warm_white')
 for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('F3',-2324.2,28.65),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
@@ -118,6 +133,12 @@ def apply(src,dst):
     ent['spawnable']['app']='doors_single_hinged_e_frosted'; ent['pos']['y']=ED; ent['spawnable']['position']['y']=ED   # glass; clear in game despite the name
     # sliding door: opens 1.5 m along its own +X (east), into the bathroom's south wall
     d=copy.deepcopy(ent); d['name']='FashionHouse_Bathroom_Door'; d['pos']=dict(x=BD,y=28.93,z=12.83,w=0); d['spawnable'].update(spawnData='base\\gameplay\\devices\\doors\\final\\single_door.ent',app='doors_single_neokitsch_l',nodeRef='$/fashion_house/bathroom_door',position=dict(d['pos']),rotation=dict(pitch=0.0,yaw=0.0,roll=0.0)); door[0]['childs']=[ent,d]
+    for q in X:   # pieces that the mirror action switches on and off, so they carry a node ref
+        c=copy.deepcopy(leaf if q['kind']=='Static Mesh' else ent); x,y,z=q['pos']; c['name']='FH_'+q['name']; c['pos']=dict(x=x,y=y,z=z,w=0); p=c['spawnable']
+        p.update(spawnData=q['data'],app=q['app'],nodeRef=q['ref'],dataType=q['kind'],position=dict(c['pos']),rotation=dict(pitch=float(q['pitch']),yaw=float(q['yaw']),roll=0.0),scale=dict(zip('xyz',q['scale'])))
+        if q['kind']=='Static Mesh': p.update(castShadows=0,castLocalShadows=0,castRayTracedGlobalShadows=0,castRayTracedLocalShadows=0)
+        else: p.update(modulePath='entity/entityTemplate',deviceClassName='GenericDeviceControllerPS')
+        G['35_Bathroom']['childs'].append(c)
     w['childs']=[G[k] for k in sorted(G)]+door; json.dump(w,open(dst,'w',encoding='utf-8'),indent=2); return w
 if __name__=='__main__':
     a=sys.argv[1:] or [r"N:\Mods\Cyberpunk 2077\Fashion House\worldbuilder\FashionHouse_v1.json"]; apply(a[0],a[-1]); names=[q[0]+q[1] for q in O]; assert len(set(names))==len(names); print(len(O),'pieces')

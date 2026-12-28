@@ -149,6 +149,18 @@
 - **Shower glass:** high end now against the wall
 - Checked: packed and read back the same (232 nodes, 2 doors), scripts compile with no errors in Fashion House files, rendered outside the game
 
+## 0.9.12: bathroom moves, clothes rails, sit and mirror actions (28 Dec, built by Claude, not yet tested in game)
+- Scripts are Gemini's 0.9.11, unchanged
+- **Moved (user, 28 Dec):** toilet centred between the shower glass and the wall (x -2322.695); towel and rack on the west wall between the door and the shower (y 29.79); fitting room cabinet centred on its wall (y 27.385)
+- **Clothes rails:** `cloth_display_stand_a_wood.mesh` (1.38 m long, scaled to 1.8 m high) with `clothes_hanging_female_a..e` and `clothes_hanging_male_a..e`. Two in the showroom on the north wall (x -2327.7 and -2325.2, y 25.34), one in the fitting room (x -2326.6, y 26.46), outside the preview camera's view. `rail()` in `layout.py` builds one. Clothes stick out 0.36 m each side: keep a rail 0.42 m from a wall
+- **Desk chair:** collision added (seat and back)
+- **Actions use Native Interactions Framework**, now required for them: `interactions\FashionHouse.json`, installed to `cyber_engine_tweaks\mods\nativeInteractions\projects`. Edit that file, not the framework
+  - Chair: V sits facing the OPPOSITE way to `workspotRotation.yaw` (checked against seats in two other mods and BREW). `z` is the floor, position is the middle of the seat
+  - Mirror: V faces the same way as the yaw. It needs two placed pieces with node refs: `smart_mirror.ent` as a plain `worldEntityNode` (`$/fashion_house/bathroom_mirror_device`) and `q000_miror_plane.mesh`, appearance `mirror_clear`, no shadows (`$/fashion_house/bathroom_mirror_mesh`). Not listed in `custom_devices.devices`, same as two working mods
+  - The game's smart mirror is 1.3 x 1.0 m, so the frame is now 1.33 x 1.10 m (was 1.30 x 0.52)
+- **`pack.py`** (new) builds the archive anywhere: `python pack.py <repo> <WolvenKit.CLI.dll 9.1.1> <work folder>`. It takes its templates from the packed sector, so the old template files on C: are not needed. An unchanged layout gave back the same room
+- Checked: packed and read back (258 nodes, 2 doors), only the pieces above changed, rendered outside the game with no clashes. `ClothingStore.blend` matches; its rails and clothes have stand-in colours, real ones not seen yet
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
@@ -157,7 +169,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.9: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
+- Test 0.9.12: chair, mirror, rails, designer preview, outfits saved after a restart, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
