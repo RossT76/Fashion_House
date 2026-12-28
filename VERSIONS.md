@@ -11,6 +11,7 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 |---|---|---|---|
 | 0.9.1 | Gemini and Claude | clash, do not use | Two different builds had this number |
 | 0.9.2 | Claude and Gemini | clash, do not use | Two different builds had this number |
-| 0.9.3 | Claude | released, not yet tested in game | Glass shop door, sliding bathroom door, flicker fixed, plus Gemini's menu and mannequin-turning changes |
+| 0.9.3 | Claude and Gemini | clash, do not use | Two different builds had this number |
+| 0.9.4 | Claude | released, not yet tested in game | Glass shop door, sliding bathroom door and flicker fix (Claude) plus the separate preview model and menu (Gemini) |
 
-**Next free number: 0.9.4**
+**Next free number: 0.9.5**

@@ -11,9 +11,9 @@ __pycache__/
 *.blend2
 *.blend@
 
-# Release zips are shared from 0.9.3 on; older ones stay on the PC only
+# Release zips are shared from 0.9.4 on; older ones stay on the PC only
 release/FashionHouse_v0.[0-8]*.zip
-release/FashionHouse_v0.9.[0-2].zip
+release/FashionHouse_v0.9.[0-3].zip
 release/FashionHouse_Mannequins_v1.zip
 
 # OS junk

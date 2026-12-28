@@ -1,7 +1,7 @@
 # Clothing store (started 27 Dec 2026)
 
 - **Mod folder:** save everything for this mod in `N:\Mods\Cyberpunk 2077\Fashion House` (user, 27 Dec). A copy of these notes goes there as `clothing-store.md`
-- **Shared working location (user, 28 Dec):** `https://github.com/RossT76/Fashion_House`, branch `main`. The mod folder above is its copy on the PC. Claude is connected to the repo and pushes its own changes, including the Blender file. Everyone: run `git status` and `git pull` before starting, commit and push when done, and never overwrite the other's unpushed work. **Version numbers:** claim the next one in `VERSIONS.md` and push before starting work; never replace a released zip. Release zips are in the repo from 0.9.3 on. `backups` is not (`.gitignore`)
+- **Shared working location (user, 28 Dec):** `https://github.com/RossT76/Fashion_House`, branch `main`. The mod folder above is its copy on the PC. Claude is connected to the repo and pushes its own changes, including the Blender file. Everyone: run `git status` and `git pull` before starting, commit and push when done, and never overwrite the other's unpushed work. **Version numbers:** claim the next one in `VERSIONS.md` and push before starting work; never replace a released zip. Release zips are in the repo from 0.9.4 on. `backups` is not (`.gitignore`)
 - **Working Blender file:** `N:\Mods\Cyberpunk 2077\Fashion House\blender\ClothingStore.blend` (copied 27 Dec; the original below is kept as a backup)
 - **Spot:** x -2337.35, y 14.90, z 12.85 (Downtown, City Center)
 - **Snapshot:** `N:\Mods\Cyberpunk 2077\CP77BlenderWorldBuilder\snapshots\ClothingStore\ClothingStore.blend`, built 27 Dec, 35 m around and 18 m up and down
@@ -113,7 +113,12 @@
 - **Flicker:** pieces that share the same surface flicker in game. Overlaps removed at the bathroom corner and ceiling edge, the wall corner behind the desk, the opening to the fitting room, the window display's edges and the stage. Rule for new pieces: butt wall ends together, never overlap them
 - Seen in game: bathroom toilet and basin are black, not white
 - Includes Gemini's 28 Dec 15:23 changes (commit `c47b755`: mannequin turning, menu margins, 8 rows a page). Those were released as a second "0.9.2", so there are two different 0.9.2 builds; ignore both. All scripts compile together with no errors in Fashion House files
-- Checked: packed and read back the same (232 nodes, 2 doors), rendered outside the game with the bathroom door shut and open. Next version: 0.9.4. Before naming a build, check `release` and the git log for the last number used
+- Checked: packed and read back the same (232 nodes, 2 doors), rendered outside the game with the bathroom door shut and open. Version numbers: see `VERSIONS.md`
+
+## 0.9.4: both 0.9.3 builds combined (28 Dec, built by Claude, not yet tested in game)
+- Claude and Gemini each released a different 0.9.1, 0.9.2 and 0.9.3. **Use 0.9.4.** It has Claude's 0.9.3 room and doors and Gemini's 0.9.3 preview model
+- One line in `BuildStageOverlays` (`FashionHouse_UI.reds`) rewritten: redscript 0.5.31 rejected `ArraySize()` on a function result. The installed compiler probably accepts it, as it does the same pattern in EquipmentEx
+- All scripts compile with no errors in Fashion House files. The preview model has not been seen in game
 
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
@@ -123,7 +128,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.3: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
+- Test 0.9.4: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

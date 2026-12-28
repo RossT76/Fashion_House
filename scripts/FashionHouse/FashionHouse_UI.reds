@@ -504,7 +504,11 @@ public class FashionHousePopup extends InGamePopup {
     let genderLabel = isMale ? "MASC" : "FEM";
     let finishLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetFinishName(this.m_prev.GetDraftFinishIndex()) : "WHITE";
     let poseLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetPoseName(this.m_prev.GetDraftPoseIndex()) : "FRONT";
-    let pieceCount = IsDefined(this.m_prev) ? ArraySize(this.m_prev.GetDraftEntries()) : 0;
+    let draftEntries: array<ref<FHSlotEntry>>;
+    if IsDefined(this.m_prev) {
+      draftEntries = this.m_prev.GetDraftEntries();
+    };
+    let pieceCount = ArraySize(draftEntries);
 
     if IsDefined(this.m_stageHeader) {
       this.m_stageHeader.RemoveAllChildren();
