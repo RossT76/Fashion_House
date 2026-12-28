@@ -1,0 +1,11 @@
+# Fashion House shop mannequins (female and male)
+# Finishes (appearance names): white, black, chrome, gold
+Character.FashionHouse_Mannequin_Female:
+  $base: Character.NightlifeWoman
+  entityTemplatePath: fashion_house\mannequins\fh_mannequin_female.ent
+  appearanceName: white
+
+Character.FashionHouse_Mannequin_Male:
+  $base: Character.NightlifeMale
+  entityTemplatePath: fashion_house\mannequins\fh_mannequin_male.ent
+  appearanceName: white
