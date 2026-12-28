@@ -357,6 +357,15 @@ protected cb func OnPreviewInitialized() -> Bool {
 }
 
 @wrapMethod(WardrobeSetPreviewGameController)
+protected cb func OnGlobalRelease(e: ref<inkPointerEvent>) -> Bool {
+  // Let FashionHousePopup handle ESC / cancel so both popups always close cleanly together
+  if this.fhPreviewOwned && e.IsAction(n"cancel") {
+    return false;
+  };
+  return wrappedMethod(e);
+}
+
+@wrapMethod(WardrobeSetPreviewGameController)
 protected cb func OnUninitialize() -> Bool {
   if this.fhPreviewOwned {
     this.fhPreviewOwned = false;

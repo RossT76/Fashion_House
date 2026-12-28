@@ -481,6 +481,19 @@ public class FashionHousePopup extends InGamePopup {
     };
   }
 
+  // Override InGamePopup's IsTopPopup() gate so ESC / cancel ALWAYS closes both the Designer UI and preview
+  protected cb func OnGlobalReleaseInput(evt: ref<inkPointerEvent>) -> Bool {
+    if (evt.IsAction(n"cancel") || evt.IsAction(n"UI_Cancel") || evt.IsAction(n"back")) && !evt.IsHandled() {
+      if IsDefined(this.m_prev) {
+        this.m_prev.ClosePreview();
+      };
+      this.Close();
+      evt.Handle();
+      return true;
+    };
+    return super.OnGlobalReleaseInput(evt);
+  }
+
   private func RefreshFiltered() -> Void {
     let brands = this.m_catalog.GetBrands();
     let brand = "ALL BRANDS";
