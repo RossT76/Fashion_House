@@ -86,6 +86,9 @@ public class FashionHouseSystem extends ScriptableSystem {
   private let m_previewIndex: Int32;
   private let m_previewYawDeg: Float;
   private let m_backupSnapshot: ref<FHDraftSnapshot>;
+  private let m_hasSavedPlayerPose: Bool;
+  private let m_savedPlayerPos: Vector4;
+  private let m_savedPlayerYaw: Float;
 
   public func SetGameController(ctrl: wref<inkGameController>) -> Void {
     this.m_gameController = ctrl;
@@ -249,8 +252,49 @@ public class FashionHouseSystem extends ScriptableSystem {
     this.m_backupSnapshot = snap;
     this.m_previewActive = true;
     this.m_previewIndex = index;
-    this.m_previewYawDeg = -90.0; // Face East (+X) directly toward V at the console
+    this.m_previewYawDeg = -90.0; // Face East (+X) directly toward V inside the studio
+
+    // Save V's position once per menu open, then frame V facing the mannequin in the left half of the screen
+    this.FrameCameraOnMannequin(index);
     this.ApplyPreviewRotation();
+  }
+
+  private func FrameCameraOnMannequin(index: Int32) -> Void {
+    let gi = this.GetGameInstance();
+    let player = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
+    if !IsDefined(player) {
+      return;
+    };
+    if !this.m_hasSavedPlayerPose {
+      this.m_savedPlayerPos = player.GetWorldPosition();
+      this.m_savedPlayerYaw = player.GetWorldYaw();
+      this.m_hasSavedPlayerPose = true;
+    };
+    // Stand 3.3m East of the mannequin, shifted +0.85m North (+Y = right when facing West) so the
+    // full-body mannequin sits squarely in the LEFT viewport while the catalog fills the RIGHT half.
+    let manPos = this.GetMannequinPosition(index);
+    let viewPos = Vector4(-2331.95, manPos.Y + 0.85, 12.84, 1.0);
+    GameInstance.GetTeleportationFacility(gi).Teleport(player, viewPos, this.MakeYawAngles(90.0));
+    let fpp = player.GetFPPCameraComponent();
+    if IsDefined(fpp) {
+      fpp.ResetPitch();
+    };
+  }
+
+  private func RestorePlayerCamera() -> Void {
+    if !this.m_hasSavedPlayerPose {
+      return;
+    };
+    this.m_hasSavedPlayerPose = false;
+    let gi = this.GetGameInstance();
+    let player = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
+    if IsDefined(player) {
+      GameInstance.GetTeleportationFacility(gi).Teleport(
+        player,
+        this.m_savedPlayerPos,
+        this.MakeYawAngles(this.m_savedPlayerYaw)
+      );
+    };
   }
 
   public func IsPreviewSessionActive() -> Bool {
@@ -279,23 +323,34 @@ public class FashionHouseSystem extends ScriptableSystem {
     this.ApplyPreviewRotation();
   }
 
-  private func ApplyPreviewRotation() -> Void {
-    if !this.m_previewActive {
-      return;
-    };
-    let m = this.GetMannequin(this.m_previewIndex);
+  private func TeleportMannequinWithUnfreeze(index: Int32, yawDeg: Float) -> Void {
+    let m = this.GetMannequin(index);
     if !IsDefined(m) || !m.spawned {
       return;
     };
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
+      // Unfreeze time dilation so the engine actually applies the new rotation immediately
+      npc.UnsetIndividualTimeDilation();
       GameInstance.GetTeleportationFacility(gi).Teleport(
         npc,
-        this.GetMannequinPosition(this.m_previewIndex),
-        this.MakeYawAngles(this.m_previewYawDeg)
+        this.GetMannequinPosition(index),
+        this.MakeYawAngles(yawDeg)
+      );
+      m.applyToken += 1;
+      GameInstance.GetDelaySystem(gi).DelayCallback(
+        FHApplyMannequinCallback.Create(this, index, m.applyToken, 3),
+        0.25
       );
     };
+  }
+
+  private func ApplyPreviewRotation() -> Void {
+    if !this.m_previewActive {
+      return;
+    };
+    this.TeleportMannequinWithUnfreeze(this.m_previewIndex, this.m_previewYawDeg);
   }
 
   public func CommitPreviewSession() -> Void {
@@ -311,16 +366,9 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     let m = this.GetMannequin(idx);
     if IsDefined(m) && m.spawned {
-      let gi = this.GetGameInstance();
-      let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
-      if IsDefined(npc) && npc.IsAttached() {
-        GameInstance.GetTeleportationFacility(gi).Teleport(
-          npc,
-          this.GetMannequinPosition(idx),
-          this.MakeYawAngles(this.GetPoseYawDeg(m.poseIndex))
-        );
-      };
+      this.TeleportMannequinWithUnfreeze(idx, this.GetPoseYawDeg(m.poseIndex));
     };
+    this.RestorePlayerCamera();
   }
 
   public func CancelPreviewSession() -> Void {
@@ -341,6 +389,7 @@ public class FashionHouseSystem extends ScriptableSystem {
       m.entries = this.CloneEntries(snap.entries);
       this.SpawnMannequin(idx);
     };
+    this.RestorePlayerCamera();
   }
 
   public func GetPanelPosition(index: Int32) -> Vector4 {
@@ -503,6 +552,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     let ds = GameInstance.GetDelaySystem(gi);
 
     if stage == 1 {
+      npc.UnsetIndividualTimeDilation();
       StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Invulnerable");
       let finishApp = FashionHouseSystem.GetFinishCName(m.finishIndex);
       if NotEquals(npc.GetCurrentAppearanceName(), finishApp) {
@@ -582,10 +632,11 @@ public class FashionHouseSystem extends ScriptableSystem {
       this.SaveMannequins();
     };
 
-    // Instant live equip on the spawned mannequin
+    // Instant live equip on the spawned mannequin (unfreeze first so mesh attaches immediately)
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
+      npc.UnsetIndividualTimeDilation();
       let ts = GameInstance.GetTransactionSystem(gi);
       let tid = TDBID.Create(itemStr);
       let itemID = ItemID.FromTDBID(tid);
@@ -593,11 +644,11 @@ public class FashionHouseSystem extends ScriptableSystem {
         ts.RemoveItemFromSlot(npc, slotID);
         ts.GiveItem(npc, itemID, 1);
         ts.AddItemToSlot(npc, slotID, itemID, true);
-        // The item can need a moment to arrive, so check again shortly and refit it if it did not attach
+        // Settle pass and re-freeze after garment attaches
         m.applyToken += 1;
         GameInstance.GetDelaySystem(gi).DelayCallback(
           FHApplyMannequinCallback.Create(this, index, m.applyToken, 3),
-          0.35
+          0.45
         );
       };
     } else if !m.spawned {
@@ -626,7 +677,13 @@ public class FashionHouseSystem extends ScriptableSystem {
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
+      npc.UnsetIndividualTimeDilation();
       GameInstance.GetTransactionSystem(gi).RemoveItemFromSlot(npc, slotID);
+      m.applyToken += 1;
+      GameInstance.GetDelaySystem(gi).DelayCallback(
+        FHApplyMannequinCallback.Create(this, index, m.applyToken, 3),
+        0.35
+      );
     };
   }
 

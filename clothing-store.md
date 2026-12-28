@@ -77,6 +77,12 @@
 - **Lazy-loaded clothing preview icons (`FashionHouse_UI.reds`):** 8-per-page neo-kitsch rows with `46x46` `inkImage` thumbnails resolved lazily via `IconPath -> IconsNameResolver -> itemRec.Icon()` (zero preload/VRAM spike, `FH` fallback if unmapped)
 - Compiled cleanly via `scc_lib.dll` against game bundle + EquipmentEx + Virtual Atelier + Codeware + ArchiveXL + TweakXL + RedFileSystem (0 errors, 0 warnings); packaged in `release\FashionHouse_v0.9.0.zip`
 
+## 0.9.1: Full-screen 4K UI, auto-framed front preview & unfreeze fix (28 Dec, built by Gemini)
+- **Full-screen 3840×2160 layout (`FashionHouse_UI.reds`):** Cyberpunk's InkUI virtual canvas is `3840×2160` (which is why the `980px` panel sat in the corner). Now uses the full screen: Left half (`1720×2040`) = gold-framed live 3D model stage with header & turntable bar; Right half (`1960×2040`) = spacious 4K-scaled neo-kitsch catalog (9 rows/page, `36pt` text)
+- **Fixed overflowing clothing icons:** Switched `inkImage` content alignment to `Fill` with explicit `120×90` size inside `128×98` thumbnail boxes so icons scale cleanly into their frames
+- **Auto-framed front preview & unfreeze fix (`FashionHouse_Mannequins.reds`):** Opening a console saves V's spot, steps V to `X = -2331.95, Y = manY + 0.85`, levels camera pitch (`ResetPitch()`), and calls `UnsetIndividualTimeDilation()` before rotating or equipping/unequipping so both the turntable spin and newly equipped clothes apply immediately on screen (then re-freezes after `0.25–0.45 s`). Closing restores V's exact position/yaw
+- Compiled cleanly (0 errors, 0 warnings); packaged in `release\FashionHouse_v0.9.1.zip`
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay

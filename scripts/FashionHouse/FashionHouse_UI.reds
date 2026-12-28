@@ -1,6 +1,6 @@
-// Fashion House — Native Codeware InkUI Clothing Designer (High-Fashion Neo-Kitsch)
-// Left half stays open to frame the front-facing, rotatable 3D preview mannequin with turntable controls;
-// Right half hosts the icon-enabled 30,000+ item catalog with Draft -> Apply / Cancel / Lookbook flow.
+// Fashion House — Full-Screen 4K-Scaled Native Codeware InkUI Clothing Designer (3840x2160 virtual canvas)
+// Left half (1700x2040): Open framed 3D model stage with header & turntable spin bar
+// Right half (1960x2040): Spacious neo-kitsch catalog with properly scaled clothing preview icons & Draft -> Apply/Cancel
 
 module FashionHouse.UI
 import Codeware.UI.*
@@ -70,7 +70,7 @@ protected cb func OnInitialize() -> Bool {
 public class FHBorder extends inkBorder {}
 
 public abstract class FHIconHelper {
-  // Lazily resolves a single clothing item's UIIcon_Record (only called for the 8 visible rows on the current page)
+  // Lazily resolves a single clothing item's UIIcon_Record (only called for the visible rows on the current page)
   public static func ResolveClothingIcon(tid: TweakDBID, isMale: Bool) -> ref<UIIcon_Record> {
     let itemRec = TweakDBInterface.GetItemRecord(tid);
     if !IsDefined(itemRec) {
@@ -134,29 +134,29 @@ public class FHActionButton {
     bg.SetAnchor(inkEAnchor.Fill);
     if active {
       bg.SetTintColor(HDRColor(0.83, 0.69, 0.22, 1.0)); // Champagne Gold
-      bg.SetOpacity(0.30);
+      bg.SetOpacity(0.32);
     } else {
       bg.SetTintColor(HDRColor(0.08, 0.07, 0.10, 1.0)); // Deep Obsidian
-      bg.SetOpacity(0.90);
+      bg.SetOpacity(0.92);
     };
     bg.Reparent(root);
 
     let border = new FHBorder();
     border.SetAnchor(inkEAnchor.Fill);
-    border.SetThickness(active ? 2.0 : 1.0);
+    border.SetThickness(active ? 3.0 : 1.5);
     if active {
-      border.SetTintColor(HDRColor(0.92, 0.78, 0.32, 1.0));
+      border.SetTintColor(HDRColor(0.94, 0.80, 0.34, 1.0));
     } else {
       border.SetTintColor(HDRColor(0.45, 0.38, 0.22, 1.0));
     };
-    border.SetOpacity(active ? 0.95 : 0.55);
+    border.SetOpacity(active ? 0.95 : 0.60);
     border.Reparent(root);
 
     let lbl = new inkText();
     lbl.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
     lbl.SetFontStyle(active ? n"Semi-Bold" : n"Medium");
     lbl.SetFontSize(fontSize);
-    lbl.SetTintColor(active ? HDRColor(0.99, 0.95, 0.84, 1.0) : HDRColor(0.86, 0.82, 0.74, 1.0));
+    lbl.SetTintColor(active ? HDRColor(0.99, 0.96, 0.86, 1.0) : HDRColor(0.88, 0.84, 0.76, 1.0));
     lbl.SetAnchor(inkEAnchor.Fill);
     lbl.SetHorizontalAlignment(textHorizontalAlignment.Center);
     lbl.SetVerticalAlignment(textVerticalAlignment.Center);
@@ -172,7 +172,7 @@ public class FHActionButton {
     return b;
   }
 
-  // Taller catalog item button with a lazy-loaded 48x48 clothing preview icon on the left
+  // Spacious 4K catalog row with a properly scaled, non-overflowing 120x96 clothing preview icon
   public static func MakeItemRow(
     parent: ref<inkCompoundWidget>,
     titleText: String,
@@ -200,44 +200,42 @@ public class FHActionButton {
     let bg = new inkRectangle();
     bg.SetAnchor(inkEAnchor.Fill);
     bg.SetTintColor(HDRColor(0.08, 0.07, 0.10, 1.0));
-    bg.SetOpacity(0.92);
+    bg.SetOpacity(0.93);
     bg.Reparent(root);
 
     let border = new FHBorder();
     border.SetAnchor(inkEAnchor.Fill);
-    border.SetThickness(1.0);
+    border.SetThickness(1.5);
     border.SetTintColor(HDRColor(0.45, 0.38, 0.22, 1.0));
-    border.SetOpacity(0.55);
+    border.SetOpacity(0.60);
     border.Reparent(root);
 
-    // Left 46x46 preview icon frame
+    // Left 128x98 preview thumbnail box
     let thumbBox = new inkCanvas();
-    thumbBox.SetSize(46.0, 46.0);
-    thumbBox.SetMargin(inkMargin(6.0, 4.0, 0.0, 0.0));
+    thumbBox.SetSize(128.0, 98.0);
+    thumbBox.SetMargin(inkMargin(10.0, 8.0, 0.0, 0.0));
     thumbBox.Reparent(root);
 
     let thumbBg = new inkRectangle();
     thumbBg.SetAnchor(inkEAnchor.Fill);
     thumbBg.SetTintColor(HDRColor(0.04, 0.03, 0.05, 1.0));
-    thumbBg.SetOpacity(0.95);
+    thumbBg.SetOpacity(0.96);
     thumbBg.Reparent(thumbBox);
 
     let thumbBorder = new FHBorder();
     thumbBorder.SetAnchor(inkEAnchor.Fill);
-    thumbBorder.SetThickness(1.0);
-    thumbBorder.SetTintColor(HDRColor(0.65, 0.54, 0.24, 1.0));
-    thumbBorder.SetOpacity(0.60);
+    thumbBorder.SetThickness(1.5);
+    thumbBorder.SetTintColor(HDRColor(0.68, 0.56, 0.25, 1.0));
+    thumbBorder.SetOpacity(0.65);
     thumbBorder.Reparent(thumbBox);
 
     if IsDefined(iconRec) {
       let img = new inkImage();
-      img.SetAnchor(inkEAnchor.Fill);
-      img.SetMargin(inkMargin(2.0, 2.0, 2.0, 2.0));
-      img.SetContentHAlign(inkEHorizontalAlign.Center);
-      img.SetContentVAlign(inkEVerticalAlign.Center);
-      img.SetTileHAlign(inkEHorizontalAlign.Center);
-      img.SetTileVAlign(inkEVerticalAlign.Center);
+      img.SetSize(120.0, 90.0);
+      img.SetMargin(inkMargin(4.0, 4.0, 0.0, 0.0));
       img.SetFitToContent(false);
+      img.SetContentHAlign(inkEHorizontalAlign.Fill);
+      img.SetContentVAlign(inkEVerticalAlign.Fill);
       img.SetAtlasResource(iconRec.AtlasResourcePath());
       img.SetTexturePart(iconRec.AtlasPartName());
       img.Reparent(thumbBox);
@@ -245,8 +243,8 @@ public class FHActionButton {
       let fallback = new inkText();
       fallback.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
       fallback.SetFontStyle(n"Bold");
-      fallback.SetFontSize(18);
-      fallback.SetTintColor(HDRColor(0.65, 0.54, 0.24, 1.0));
+      fallback.SetFontSize(34);
+      fallback.SetTintColor(HDRColor(0.68, 0.56, 0.25, 1.0));
       fallback.SetAnchor(inkEAnchor.Fill);
       fallback.SetHorizontalAlignment(textHorizontalAlignment.Center);
       fallback.SetVerticalAlignment(textVerticalAlignment.Center);
@@ -258,10 +256,10 @@ public class FHActionButton {
     let lbl = new inkText();
     lbl.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
     lbl.SetFontStyle(n"Semi-Bold");
-    lbl.SetFontSize(21);
-    lbl.SetTintColor(HDRColor(0.95, 0.92, 0.85, 1.0));
-    lbl.SetMargin(inkMargin(62.0, 5.0, 10.0, 0.0));
-    lbl.SetSize(w - 72.0, 24.0);
+    lbl.SetFontSize(36);
+    lbl.SetTintColor(HDRColor(0.96, 0.93, 0.86, 1.0));
+    lbl.SetMargin(inkMargin(156.0, 14.0, 16.0, 0.0));
+    lbl.SetSize(w - 172.0, 44.0);
     lbl.SetText(titleText);
     lbl.Reparent(root);
 
@@ -269,10 +267,10 @@ public class FHActionButton {
     let sub = new inkText();
     sub.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
     sub.SetFontStyle(n"Medium");
-    sub.SetFontSize(16);
-    sub.SetTintColor(HDRColor(0.76, 0.65, 0.34, 1.0));
-    sub.SetMargin(inkMargin(62.0, 29.0, 10.0, 0.0));
-    sub.SetSize(w - 72.0, 20.0);
+    sub.SetFontSize(26);
+    sub.SetTintColor(HDRColor(0.80, 0.68, 0.34, 1.0));
+    sub.SetMargin(inkMargin(156.0, 62.0, 16.0, 0.0));
+    sub.SetSize(w - 172.0, 34.0);
     sub.SetText(subText);
     sub.Reparent(root);
 
@@ -290,6 +288,7 @@ public class FashionHousePopup extends InGamePopup {
   private let m_sys: ref<FashionHouseSystem>;
   private let m_catalog: ref<FHCatalog>;
   private let m_panel: wref<inkVerticalPanel>;
+  private let m_stageHeader: wref<inkVerticalPanel>;
   private let m_turntablePanel: wref<inkVerticalPanel>;
   private let m_searchInput: ref<HubTextInput>;
   private let m_buttons: array<ref<FHActionButton>>;
@@ -319,12 +318,11 @@ public class FashionHousePopup extends InGamePopup {
     return self;
   }
 
-  // Codeware shows no mouse pointer unless the popup asks for one; without this nothing in the menu can be clicked
   public func UseCursor() -> Bool {
     return true;
   }
 
-  // Keep world unblurred, un-blacked-out, and live so the player inspects the front-facing preview model in real time
+  // Keep world unblurred, un-blacked-out, and live so the framed preview model shines through the left stage
   protected func SetBackgroundBlur() -> Void {}
   protected func ResetBackgroundBlur() -> Void {}
   protected func SetTimeDilation() -> Void {}
@@ -333,7 +331,6 @@ public class FashionHousePopup extends InGamePopup {
   protected func SetUIContext() -> Void {
     let uiSystem: ref<UISystem> = GameInstance.GetUISystem(this.GetGame());
     uiSystem.PushGameContext(UIGameContext.ModalPopup);
-    // Intentionally omit RequestNewVisualState(n"inkModalPopupState") so the 3D world does not turn black
   }
 
   protected func ResetUIContext() -> Void {
@@ -341,52 +338,76 @@ public class FashionHousePopup extends InGamePopup {
     uiSystem.PopGameContext(UIGameContext.ModalPopup);
   }
 
-  protected func CreateVignette() -> Void {
-    // No dark vignette covering the preview model
-  }
+  protected func CreateVignette() -> Void {}
 
+  // Cyberpunk 2077 InkUI virtual resolution is 3840 x 2160
   protected func CreateContainer() -> Void {
     let root = this.GetRootCompoundWidget();
 
-    // Right-hand Clothing Designer panel
-    let container = new inkCanvas();
-    container.SetName(n"fh_container");
-    container.SetAnchor(inkEAnchor.TopRight);
-    container.SetAnchorPoint(Vector2(1.0, 0.0));
-    container.SetMargin(inkMargin(0.0, 42.0, 46.0, 0.0));
-    container.SetSize(Vector2(980.0, 995.0));
-    container.Reparent(root);
-    this.m_container = container;
-    this.SetContainerWidget(container);
+    // ---- LEFT HALF: Open Framed 3D Model Stage (1720 x 2040) ----
+    let stageFrame = new inkCanvas();
+    stageFrame.SetName(n"fh_stage_frame");
+    stageFrame.SetAnchor(inkEAnchor.TopLeft);
+    stageFrame.SetAnchorPoint(Vector2(0.0, 0.0));
+    stageFrame.SetMargin(inkMargin(60.0, 60.0, 0.0, 0.0));
+    stageFrame.SetSize(Vector2(1720.0, 2040.0));
+    stageFrame.Reparent(root);
 
-    // Bottom-left Preview Turntable bar (leaves the left viewport wide open to view the model)
-    let ttBox = new inkCanvas();
-    ttBox.SetName(n"fh_turntable");
-    ttBox.SetAnchor(inkEAnchor.BottomLeft);
-    ttBox.SetAnchorPoint(Vector2(0.0, 1.0));
-    ttBox.SetMargin(inkMargin(46.0, 0.0, 0.0, 46.0));
-    ttBox.SetSize(Vector2(690.0, 96.0));
-    ttBox.Reparent(root);
+    let stageBorder = new FHBorder();
+    stageBorder.SetAnchor(inkEAnchor.Fill);
+    stageBorder.SetThickness(3.0);
+    stageBorder.SetTintColor(HDRColor(0.83, 0.69, 0.22, 1.0));
+    stageBorder.SetOpacity(0.70);
+    stageBorder.Reparent(stageFrame);
+
+    // Top bar inside Left Stage (status caption)
+    let hdrBar = new inkCanvas();
+    hdrBar.SetAnchor(inkEAnchor.TopLeft);
+    hdrBar.SetSize(Vector2(1720.0, 110.0));
+    hdrBar.Reparent(stageFrame);
+
+    let hdrBg = new inkRectangle();
+    hdrBg.SetAnchor(inkEAnchor.Fill);
+    hdrBg.SetTintColor(HDRColor(0.05, 0.04, 0.06, 1.0));
+    hdrBg.SetOpacity(0.84);
+    hdrBg.Reparent(hdrBar);
+
+    let hdrPanel = new inkVerticalPanel();
+    hdrPanel.SetAnchor(inkEAnchor.Fill);
+    hdrPanel.SetMargin(inkMargin(28.0, 18.0, 28.0, 14.0));
+    hdrPanel.Reparent(hdrBar);
+    this.m_stageHeader = hdrPanel;
+
+    // Bottom Turntable Bar inside Left Stage
+    let ttBar = new inkCanvas();
+    ttBar.SetAnchor(inkEAnchor.BottomLeft);
+    ttBar.SetAnchorPoint(Vector2(0.0, 1.0));
+    ttBar.SetSize(Vector2(1720.0, 150.0));
+    ttBar.Reparent(stageFrame);
 
     let ttBg = new inkRectangle();
     ttBg.SetAnchor(inkEAnchor.Fill);
     ttBg.SetTintColor(HDRColor(0.05, 0.04, 0.06, 1.0));
     ttBg.SetOpacity(0.88);
-    ttBg.Reparent(ttBox);
-
-    let ttBorder = new FHBorder();
-    ttBorder.SetAnchor(inkEAnchor.Fill);
-    ttBorder.SetThickness(2.0);
-    ttBorder.SetTintColor(HDRColor(0.83, 0.69, 0.22, 1.0));
-    ttBorder.SetOpacity(0.80);
-    ttBorder.Reparent(ttBox);
+    ttBg.Reparent(ttBar);
 
     let ttPanel = new inkVerticalPanel();
     ttPanel.SetAnchor(inkEAnchor.Fill);
-    ttPanel.SetMargin(inkMargin(14.0, 10.0, 14.0, 10.0));
-    ttPanel.SetChildMargin(inkMargin(0.0, 0.0, 0.0, 6.0));
-    ttPanel.Reparent(ttBox);
+    ttPanel.SetMargin(inkMargin(28.0, 22.0, 28.0, 22.0));
+    ttPanel.SetChildMargin(inkMargin(0.0, 0.0, 0.0, 12.0));
+    ttPanel.Reparent(ttBar);
     this.m_turntablePanel = ttPanel;
+
+    // ---- RIGHT HALF: Full-Height Neo-Kitsch Catalog Panel (1960 x 2040) ----
+    let container = new inkCanvas();
+    container.SetName(n"fh_container");
+    container.SetAnchor(inkEAnchor.TopRight);
+    container.SetAnchorPoint(Vector2(1.0, 0.0));
+    container.SetMargin(inkMargin(0.0, 60.0, 60.0, 0.0));
+    container.SetSize(Vector2(1960.0, 2040.0));
+    container.Reparent(root);
+    this.m_container = container;
+    this.SetContainerWidget(container);
   }
 
   protected cb func OnCreate() -> Void {
@@ -395,20 +416,20 @@ public class FashionHousePopup extends InGamePopup {
     let bg = new inkRectangle();
     bg.SetAnchor(inkEAnchor.Fill);
     bg.SetTintColor(HDRColor(0.05, 0.04, 0.06, 1.0));
-    bg.SetOpacity(0.93);
+    bg.SetOpacity(0.94);
     bg.Reparent(this.m_container);
 
     let frame = new FHBorder();
     frame.SetAnchor(inkEAnchor.Fill);
-    frame.SetThickness(2.5);
-    frame.SetTintColor(HDRColor(0.83, 0.69, 0.22, 1.0)); // Neo-kitsch gold frame
-    frame.SetOpacity(0.88);
+    frame.SetThickness(3.5);
+    frame.SetTintColor(HDRColor(0.83, 0.69, 0.22, 1.0));
+    frame.SetOpacity(0.90);
     frame.Reparent(this.m_container);
 
     let panel = new inkVerticalPanel();
     panel.SetAnchor(inkEAnchor.Fill);
-    panel.SetMargin(inkMargin(20.0, 16.0, 20.0, 16.0));
-    panel.SetChildMargin(inkMargin(0.0, 0.0, 0.0, 7.0));
+    panel.SetMargin(inkMargin(36.0, 30.0, 36.0, 28.0));
+    panel.SetChildMargin(inkMargin(0.0, 0.0, 0.0, 14.0));
     panel.Reparent(this.m_container);
     this.m_panel = panel;
   }
@@ -429,7 +450,7 @@ public class FashionHousePopup extends InGamePopup {
     this.m_page = 0;
     this.m_viewMode = 0;
 
-    // Start draft preview session (turns mannequin to face V and snapshots backup for Cancel)
+    // Frame V's camera on the mannequin & turn mannequin to face V
     this.m_sys.BeginPreviewSession(this.m_selectedMannequin);
 
     this.RefreshFiltered();
@@ -437,7 +458,6 @@ public class FashionHousePopup extends InGamePopup {
   }
 
   protected cb func OnHide() -> Void {
-    // If closed via ESC / without clicking Apply, safely revert the uncommitted draft
     if IsDefined(this.m_sys) && this.m_sys.IsPreviewSessionActive() {
       this.m_sys.CancelPreviewSession();
     };
@@ -455,7 +475,7 @@ public class FashionHousePopup extends InGamePopup {
       brand = brands[this.m_brandIndex];
     };
     this.m_filtered = this.m_catalog.Filter(this.m_category, brand, this.m_searchQuery, this.m_favoritesOnly);
-    let pageSize = 8;
+    let pageSize = 9;
     let maxPage = (ArraySize(this.m_filtered) - 1) / pageSize;
     if maxPage < 0 { maxPage = 0; };
     if this.m_page > maxPage { this.m_page = maxPage; };
@@ -474,34 +494,44 @@ public class FashionHousePopup extends InGamePopup {
     return row;
   }
 
-  private func BuildTurntableBar(m: ref<FHMannequinState>) -> Void {
-    if !IsDefined(this.m_turntablePanel) {
-      return;
-    };
-    this.m_turntablePanel.RemoveAllChildren();
-
+  private func BuildStageOverlays(m: ref<FHMannequinState>) -> Void {
     let genderLabel = (IsDefined(m) && m.isMale) ? "MASC" : "FEM";
     let finishLabel = IsDefined(m) ? FashionHouseSystem.GetFinishName(m.finishIndex) : "WHITE";
+    let poseLabel = IsDefined(m) ? FashionHouseSystem.GetPoseName(m.poseIndex) : "FRONT";
     let pieceCount = IsDefined(m) ? ArraySize(m.entries) : 0;
 
-    let cap = new inkText();
-    cap.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
-    cap.SetFontStyle(n"Semi-Bold");
-    cap.SetFontSize(20);
-    cap.SetTintColor(HDRColor(0.90, 0.76, 0.30, 1.0));
-    cap.SetText(s"PREVIEWING WINDOW \(this.m_selectedMannequin + 1)  •  \(genderLabel)  •  \(finishLabel)  •  \(pieceCount) PIECES");
-    cap.Reparent(this.m_turntablePanel);
+    if IsDefined(this.m_stageHeader) {
+      this.m_stageHeader.RemoveAllChildren();
+      let h1 = new inkText();
+      h1.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+      h1.SetFontStyle(n"Bold");
+      h1.SetFontSize(42);
+      h1.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
+      h1.SetText(s"WINDOW MANNEQUIN \(this.m_selectedMannequin + 1)  •  LIVE DRAFT");
+      h1.Reparent(this.m_stageHeader);
 
-    let row = new inkHorizontalPanel();
-    row.SetChildMargin(inkMargin(0.0, 0.0, 6.0, 0.0));
-    row.Reparent(this.m_turntablePanel);
+      let h2 = new inkText();
+      h2.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+      h2.SetFontStyle(n"Medium");
+      h2.SetFontSize(28);
+      h2.SetTintColor(HDRColor(0.84, 0.80, 0.72, 1.0));
+      h2.SetText(s"RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   WINDOW POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
+      h2.Reparent(this.m_stageHeader);
+    };
 
-    this.AddBtn(row, "< -45", 104.0, 38.0, 20, "rot_l", 0, "", false);
-    this.AddBtn(row, "FRONT", 106.0, 38.0, 20, "rot_front", 0, "", false);
-    this.AddBtn(row, "SIDE L", 104.0, 38.0, 20, "rot_side_l", 0, "", false);
-    this.AddBtn(row, "BACK", 104.0, 38.0, 20, "rot_back", 0, "", false);
-    this.AddBtn(row, "SIDE R", 104.0, 38.0, 20, "rot_side_r", 0, "", false);
-    this.AddBtn(row, "+45 >", 104.0, 38.0, 20, "rot_r", 0, "", false);
+    if IsDefined(this.m_turntablePanel) {
+      this.m_turntablePanel.RemoveAllChildren();
+      let row = new inkHorizontalPanel();
+      row.SetChildMargin(inkMargin(0.0, 0.0, 14.0, 0.0));
+      row.Reparent(this.m_turntablePanel);
+
+      this.AddBtn(row, "< -45°", 265.0, 96.0, 34, "rot_l", 0, "", false);
+      this.AddBtn(row, "FRONT", 265.0, 96.0, 34, "rot_front", 0, "", false);
+      this.AddBtn(row, "SIDE L", 265.0, 96.0, 34, "rot_side_l", 0, "", false);
+      this.AddBtn(row, "BACK", 265.0, 96.0, 34, "rot_back", 0, "", false);
+      this.AddBtn(row, "SIDE R", 265.0, 96.0, 34, "rot_side_r", 0, "", false);
+      this.AddBtn(row, "+45° >", 265.0, 96.0, 34, "rot_r", 0, "", false);
+    };
   }
 
   private func RebuildUI() -> Void {
@@ -512,35 +542,35 @@ public class FashionHousePopup extends InGamePopup {
     let isMale = IsDefined(m) && m.isMale;
     let genderLabel = isMale ? "MASC" : "FEM";
 
-    this.BuildTurntableBar(m);
+    this.BuildStageOverlays(m);
 
-    // Header
-    let hdr = this.MakeRow(12.0);
+    // Header (inner width = 1888 px)
+    let hdr = this.MakeRow(16.0);
     let title = new inkText();
     title.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
     title.SetFontStyle(n"Bold");
-    title.SetFontSize(32);
-    title.SetTintColor(HDRColor(0.90, 0.76, 0.30, 1.0));
+    title.SetFontSize(52);
+    title.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
     title.SetText(s"FASHION HOUSE  |  CLOTHING DESIGNER  (\(this.m_catalog.GetTotalCount()))");
-    title.SetSize(780.0, 38.0);
+    title.SetSize(1630.0, 68.0);
     title.Reparent(hdr);
 
-    this.AddBtn(hdr, "CANCEL", 120.0, 36.0, 20, "cancel", 0, "", false);
+    this.AddBtn(hdr, "CANCEL", 240.0, 66.0, 34, "cancel", 0, "", false);
 
-    // Row 1: Window Slot + Rig / Finish / Display Pose / Strip / Lookbooks
-    let r1 = this.MakeRow(5.0);
+    // Row 1: Mannequin Selector + Rig / Finish / Display Pose / Strip / Lookbooks
+    let r1 = this.MakeRow(12.0);
     let i = 0;
     while i < 4 {
-      this.AddBtn(r1, s"P\(i + 1)", 68.0, 38.0, 20, "mannequin", i, "", this.m_selectedMannequin == i);
+      this.AddBtn(r1, s"P\(i + 1)", 128.0, 72.0, 34, "mannequin", i, "", this.m_selectedMannequin == i);
       i += 1;
     };
     let finishLabel = IsDefined(m) ? FashionHouseSystem.GetFinishName(m.finishIndex) : "WHITE";
     let poseLabel = IsDefined(m) ? FashionHouseSystem.GetPoseName(m.poseIndex) : "FRONT";
-    this.AddBtn(r1, s"RIG: \(genderLabel)", 110.0, 38.0, 18, "gender", 0, "", false);
-    this.AddBtn(r1, s"MAT: \(finishLabel)", 140.0, 38.0, 18, "finish", 0, "", false);
-    this.AddBtn(r1, s"POSE: \(poseLabel)", 150.0, 38.0, 18, "pose", 0, "", false);
-    this.AddBtn(r1, "STRIP", 82.0, 38.0, 18, "strip", 0, "", false);
-    this.AddBtn(r1, "LOOKS", 104.0, 38.0, 18, "mode_lb", 0, "", this.m_viewMode == 1);
+    this.AddBtn(r1, s"RIG: \(genderLabel)", 230.0, 72.0, 30, "gender", 0, "", false);
+    this.AddBtn(r1, s"MAT: \(finishLabel)", 280.0, 72.0, 30, "finish", 0, "", false);
+    this.AddBtn(r1, s"POSE: \(poseLabel)", 310.0, 72.0, 30, "pose", 0, "", false);
+    this.AddBtn(r1, "STRIP", 185.0, 72.0, 30, "strip", 0, "", false);
+    this.AddBtn(r1, "LOOKS", 245.0, 72.0, 30, "mode_lb", 0, "", this.m_viewMode == 1);
 
     // Mode 1: Lookbook Manager
     if this.m_viewMode == 1 {
@@ -557,37 +587,37 @@ public class FashionHousePopup extends InGamePopup {
     };
 
     // Row 2: Search Input + Brand Filter
-    let r2 = this.MakeRow(8.0);
+    let r2 = this.MakeRow(14.0);
     let searchBox = HubTextInput.Create();
     searchBox.SetDefaultText("Search clothes, IDs, or brands...");
     searchBox.SetText(this.m_searchQuery);
-    searchBox.SetWidth(420.0);
+    searchBox.SetWidth(790.0);
     searchBox.Reparent(r2);
     this.m_searchInput = searchBox;
 
-    this.AddBtn(r2, "SEARCH", 105.0, 40.0, 20, "search_go", 0, "", false);
-    this.AddBtn(r2, "CLR", 65.0, 40.0, 20, "search_clr", 0, "", false);
+    this.AddBtn(r2, "SEARCH", 200.0, 74.0, 32, "search_go", 0, "", false);
+    this.AddBtn(r2, "CLR", 130.0, 74.0, 32, "search_clr", 0, "", false);
 
     let brands = this.m_catalog.GetBrands();
     let curBrand = (this.m_brandIndex >= 0 && this.m_brandIndex < ArraySize(brands)) ? brands[this.m_brandIndex] : "ALL BRANDS";
-    if StrLen(curBrand) > 18 {
-      curBrand = StrLeft(curBrand, 17) + ".";
+    if StrLen(curBrand) > 22 {
+      curBrand = StrLeft(curBrand, 21) + ".";
     };
-    this.AddBtn(r2, "<", 42.0, 40.0, 22, "brand_prev", 0, "", false);
-    this.AddBtn(r2, curBrand, 220.0, 40.0, 18, "brand_next", 0, "", this.m_brandIndex > 0);
-    this.AddBtn(r2, ">", 42.0, 40.0, 22, "brand_next", 0, "", false);
+    this.AddBtn(r2, "<", 84.0, 74.0, 36, "brand_prev", 0, "", false);
+    this.AddBtn(r2, curBrand, 500.0, 74.0, 30, "brand_next", 0, "", this.m_brandIndex > 0);
+    this.AddBtn(r2, ">", 84.0, 74.0, 36, "brand_next", 0, "", false);
 
     // Row 3: 7 Clean Categories + Favourites
-    let r3 = this.MakeRow(6.0);
+    let r3 = this.MakeRow(10.0);
     let c = 0;
     while c <= 7 {
-      this.AddBtn(r3, FHSlotHelper.GetCategoryName(c), 96.0, 34.0, 19, "cat", c, "", !this.m_favoritesOnly && this.m_category == c);
+      this.AddBtn(r3, FHSlotHelper.GetCategoryName(c), 196.0, 64.0, 30, "cat", c, "", !this.m_favoritesOnly && this.m_category == c);
       c += 1;
     };
-    this.AddBtn(r3, "FAV", 110.0, 34.0, 19, "fav_only", 0, "", this.m_favoritesOnly);
+    this.AddBtn(r3, "FAV", 220.0, 64.0, 30, "fav_only", 0, "", this.m_favoritesOnly);
 
-    // Paginated Clothing List with lazy-loaded 46x46 icons (8 items/page)
-    let pageSize = 8;
+    // Paginated Clothing List with lazy-loaded 120x90 icons (9 spacious rows/page)
+    let pageSize = 9;
     let total = ArraySize(this.m_filtered);
     let totalPages = total > 0 ? ((total - 1) / pageSize) + 1 : 1;
     let startIdx = this.m_page * pageSize;
@@ -597,67 +627,67 @@ public class FashionHousePopup extends InGamePopup {
     let idx = startIdx;
     while idx < endIdx {
       let item = this.m_filtered[idx];
-      let row = this.MakeRow(6.0);
+      let row = this.MakeRow(12.0);
       let isFav = this.m_catalog.IsFavorite(item.idStr);
       let slotShort = FHSlotHelper.GetSlotShortName(item.defaultSlot);
 
       let dispName = item.displayName;
-      if StrLen(dispName) > 48 {
-        dispName = StrLeft(dispName, 47) + ".";
+      if StrLen(dispName) > 54 {
+        dispName = StrLeft(dispName, 53) + ".";
       };
       let subText = s"\(slotShort)  •  \(item.brand)";
-      if StrLen(subText) > 58 {
-        subText = StrLeft(subText, 57) + ".";
+      if StrLen(subText) > 64 {
+        subText = StrLeft(subText, 63) + ".";
       };
 
       let iconRec = FHIconHelper.ResolveClothingIcon(item.recordID, isMale);
       let itemBtn = FHActionButton.MakeItemRow(
         row, dispName, subText, iconRec,
-        745.0, 54.0,
+        1520.0, 114.0,
         "equip", idx, item.idStr,
         this, n"OnFHButtonClick"
       );
       ArrayPush(this.m_buttons, itemBtn);
 
-      this.AddBtn(row, "SLOT", 92.0, 54.0, 18, "slot_pick", idx, item.idStr, false);
-      this.AddBtn(row, isFav ? "FAV" : "+", 62.0, 54.0, 18, "fav_toggle", idx, item.idStr, isFav);
+      this.AddBtn(row, "SLOT", 190.0, 114.0, 30, "slot_pick", idx, item.idStr, false);
+      this.AddBtn(row, isFav ? "FAV" : "+", 140.0, 114.0, 32, "fav_toggle", idx, item.idStr, isFav);
       idx += 1;
     };
 
     // Pagination bar
-    let pRow = this.MakeRow(12.0);
-    this.AddBtn(pRow, "< PREV", 140.0, 36.0, 20, "page_prev", 0, "", false);
+    let pRow = this.MakeRow(18.0);
+    this.AddBtn(pRow, "< PREV PAGE", 320.0, 68.0, 32, "page_prev", 0, "", false);
     let pText = new inkText();
     pText.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
-    pText.SetFontSize(22);
-    pText.SetTintColor(HDRColor(0.86, 0.82, 0.74, 1.0));
+    pText.SetFontSize(34);
+    pText.SetTintColor(HDRColor(0.88, 0.84, 0.76, 1.0));
     pText.SetHorizontalAlignment(textHorizontalAlignment.Center);
     pText.SetVerticalAlignment(textVerticalAlignment.Center);
-    pText.SetSize(610.0, 36.0);
+    pText.SetSize(1190.0, 68.0);
     pText.SetText(s"PAGE \(this.m_page + 1) / \(totalPages)   (\(total) MATCHES)");
     pText.Reparent(pRow);
-    this.AddBtn(pRow, "NEXT >", 140.0, 36.0, 20, "page_next", 0, "", false);
+    this.AddBtn(pRow, "NEXT PAGE >", 320.0, 68.0, 32, "page_next", 0, "", false);
 
     // Currently Equipped strip
     let eqTitle = new inkText();
     eqTitle.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
     eqTitle.SetFontStyle(n"Semi-Bold");
-    eqTitle.SetFontSize(19);
-    eqTitle.SetTintColor(HDRColor(0.90, 0.76, 0.30, 1.0));
-    eqTitle.SetText(s"EQUIPPED ON DRAFT (CLICK TO REMOVE):");
+    eqTitle.SetFontSize(30);
+    eqTitle.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
+    eqTitle.SetText("EQUIPPED ON DRAFT (CLICK TO REMOVE):");
     eqTitle.Reparent(this.m_panel);
 
     if IsDefined(m) {
-      let eqRow = this.MakeRow(6.0);
+      let eqRow = this.MakeRow(10.0);
       let shown = 0;
       let ei = 0;
       while ei < ArraySize(m.entries) && shown < 10 {
         if shown == 5 {
-          eqRow = this.MakeRow(6.0);
+          eqRow = this.MakeRow(10.0);
         };
         let ent = m.entries[ei];
         let shortS = FHSlotHelper.GetSlotShortName(ent.slotID);
-        this.AddBtn(eqRow, s"× \(shortS)", 180.0, 32.0, 17, "unequip", ei, ent.slotStr, true);
+        this.AddBtn(eqRow, s"× \(shortS)", 365.0, 56.0, 28, "unequip", ei, ent.slotStr, true);
         shown += 1;
         ei += 1;
       };
@@ -668,23 +698,23 @@ public class FashionHousePopup extends InGamePopup {
   }
 
   private func BuildFooterBar() -> Void {
-    let fRow = this.MakeRow(10.0);
-    this.AddBtn(fRow, s"APPLY TO WINDOW \(this.m_selectedMannequin + 1)", 420.0, 44.0, 22, "apply_window", 0, "", true);
-    this.AddBtn(fRow, "SAVE LOOKBOOK", 240.0, 44.0, 20, "save_lb", 0, "", false);
-    this.AddBtn(fRow, "CANCEL DRAFT", 240.0, 44.0, 20, "cancel", 0, "", false);
+    let fRow = this.MakeRow(18.0);
+    this.AddBtn(fRow, s"APPLY TO WINDOW \(this.m_selectedMannequin + 1)", 860.0, 84.0, 38, "apply_window", 0, "", true);
+    this.AddBtn(fRow, "SAVE LOOKBOOK", 495.0, 84.0, 34, "save_lb", 0, "", false);
+    this.AddBtn(fRow, "CANCEL DRAFT", 495.0, 84.0, 34, "cancel", 0, "", false);
   }
 
   private func BuildLookbookView() -> Void {
-    let topRow = this.MakeRow(10.0);
-    this.AddBtn(topRow, "< BACK TO CATALOG", 260.0, 40.0, 21, "mode_cat", 0, "", false);
-    this.AddBtn(topRow, s"+ SAVE CURRENT DRAFT AS LOOK", 360.0, 40.0, 21, "save_lb", 0, "", true);
+    let topRow = this.MakeRow(18.0);
+    this.AddBtn(topRow, "< BACK TO CATALOG", 480.0, 74.0, 34, "mode_cat", 0, "", false);
+    this.AddBtn(topRow, "+ SAVE CURRENT DRAFT AS LOOK", 680.0, 74.0, 34, "save_lb", 0, "", true);
 
     let lbs = this.m_sys.GetLookbooks();
     if ArraySize(lbs) == 0 {
       let empty = new inkText();
       empty.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
-      empty.SetFontSize(24);
-      empty.SetTintColor(HDRColor(0.75, 0.72, 0.65, 1.0));
+      empty.SetFontSize(38);
+      empty.SetTintColor(HDRColor(0.78, 0.74, 0.66, 1.0));
       empty.SetText("No saved Lookbooks yet. Dress a model and click SAVE LOOKBOOK.");
       empty.Reparent(this.m_panel);
       return;
@@ -694,35 +724,35 @@ public class FashionHousePopup extends InGamePopup {
     while i < ArraySize(lbs) && i < 12 {
       let lb = lbs[i];
       let rig = lb.isMale ? "MASC" : "FEM";
-      let row = this.MakeRow(8.0);
-      this.AddBtn(row, s"LOAD: \(lb.name)  [\(rig) | \(ArraySize(lb.entries)) pieces]", 760.0, 40.0, 21, "apply_lb", i, "", false);
-      this.AddBtn(row, "DELETE", 130.0, 40.0, 20, "del_lb", i, "", false);
+      let row = this.MakeRow(14.0);
+      this.AddBtn(row, s"LOAD: \(lb.name)  [\(rig) | \(ArraySize(lb.entries)) pieces]", 1580.0, 74.0, 34, "apply_lb", i, "", false);
+      this.AddBtn(row, "DELETE", 280.0, 74.0, 32, "del_lb", i, "", false);
       i += 1;
     };
   }
 
   private func BuildSlotOverrideView() -> Void {
-    let topRow = this.MakeRow(10.0);
-    this.AddBtn(topRow, "< BACK TO CATALOG", 240.0, 38.0, 20, "mode_cat", 0, "", false);
+    let topRow = this.MakeRow(18.0);
+    this.AddBtn(topRow, "< BACK TO CATALOG", 440.0, 70.0, 32, "mode_cat", 0, "", false);
     let lbl = new inkText();
     lbl.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
-    lbl.SetFontSize(22);
+    lbl.SetFontSize(34);
     lbl.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
     lbl.SetText(s"PICK EQUIPMENTEX SLOT FOR: \(this.m_overrideItemName)");
     lbl.Reparent(topRow);
 
     let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
-    let row = this.MakeRow(6.0);
+    let row = this.MakeRow(12.0);
     let col = 0;
     let i = 0;
     while i < ArraySize(allSlots) {
       if col == 5 {
-        row = this.MakeRow(6.0);
+        row = this.MakeRow(12.0);
         col = 0;
       };
       let sid = allSlots[i];
       let sName = FHSlotHelper.GetSlotShortName(sid);
-      this.AddBtn(row, sName, 180.0, 34.0, 16, "equip_override", i, TDBID.ToStringDEBUG(sid), false);
+      this.AddBtn(row, sName, 365.0, 64.0, 26, "equip_override", i, TDBID.ToStringDEBUG(sid), false);
       col += 1;
       i += 1;
     };
