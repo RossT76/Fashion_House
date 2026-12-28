@@ -184,6 +184,13 @@
 - **Every build must use `mannequins\FashionHouse_Mannequins.archive`** from the repo, not the copy in an older zip
 - Package is 0.9.13 plus this; Gemini's 0.9.14 was in progress at the time
 
+## 0.9.16: floor step and the sunk person outside (28 Dec, built by Claude, not yet tested in game)
+- Built on Gemini's 0.9.14, so it has everything so far. Scripts unchanged
+- **Floor step (user's screenshot, 28 Dec):** the fitting room floor is 12 mm higher since 0.9.9. The showroom's last 3 m of floor (y 22.82 to 25.82) now rise by 12 mm (`TILT` in `layout.py`), so both sides meet
+- **People sunk in the pavement outside:** a base-game `worldAISpotNode` (node 2 in `exterior_-37_0_0_0`, workspot `generic__stand_ground__wait__01`, facing the shop) sits at (-2345.506, 15.287, 12.621); the pavement there is at z 12.768. Raised with `nodeMutations` in `FashionHouse.archive.xl`. The position from the user's screenshot agrees to about 1 m
+- The crowd data (`worldTrafficCompiledNode` in `exterior_-10_-1_0_2`) keeps its own copy of the old position. If people still stand sunk, delete node 2 instead
+- The lips icon over some of them comes from the mod Night City Delights (`hotscenes`), which marks joytoys already standing there
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
@@ -192,7 +199,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.15: chrome and gold, shower, toilet, tap, chair, mirror, rails, designer preview, outfits saved after a restart, both doors
+- Test 0.9.16: floor opening, person outside the window, chrome and gold, shower, toilet, tap, chair, mirror, rails, designer preview, outfits saved after a restart, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
