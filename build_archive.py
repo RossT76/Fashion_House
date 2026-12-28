@@ -133,7 +133,7 @@ def main():
     add_box_collider("01_Collisions / FH_Ceiling_S", (-2331.07, 13.57, 17.09), (6.35, 3.25, 0.25))
     add_box_collider("01_Collisions / FH_Floor_M", (-2329.47, 21.36, 12.59), (7.95, 4.54, 0.25))
     add_box_collider("01_Collisions / FH_Ceiling_M", (-2329.47, 21.36, 17.09), (7.95, 4.54, 0.25))
-    add_box_collider("01_Collisions / FH_Floor_N", (-2329.42, 30.55, 12.59), (7.9, 4.65, 0.25))
+    add_box_collider("01_Collisions / FH_Floor_N", (-2329.42, 30.55, 12.602), (7.9, 4.65, 0.25))
     add_box_collider("01_Collisions / FH_Ceiling_N", (-2329.42, 30.55, 17.09), (7.9, 4.65, 0.25))
     add_box_collider("01_Collisions / FH_Wall_South", (-2331.07, 10.62, 14.84), (6.35, 0.2, 2.2))
     add_box_collider("01_Collisions / FH_Wall_Notch_West", (-2324.72, 13.62, 14.84), (0.2, 3.2, 2.2))
@@ -154,12 +154,13 @@ def main():
     add_box_collider("01_Collisions / FH_Cabinet_2", (-2330.64, 11.21, 14.14), (0.68, 0.39, 1.3))
     add_box_collider("01_Collisions / FH_Cabinet_3", (-2327.44, 11.21, 14.14), (0.68, 0.39, 1.3))
     add_box_collider("01_Collisions / FH_Cabinet_West", (-2336.36, 28.925, 14.14), (0.56, 1.575, 1.3))
-    add_box_collider("01_Collisions / FH_Cabinet_East", (-2322.33, 27.43, 14.14), (0.41, 0.69, 1.3))
+    add_box_collider("01_Collisions / FH_Cabinet_East", (-2322.33, 27.05, 14.14), (0.41, 0.69, 1.3))
+    add_box_collider("01_Collisions / FH_Window_Infill", (-2336.26, 25.62, 14.84), (0.05, 0.16, 2.0))
     add_box_collider("01_Collisions / FH_Bath_West", (-2324.81, 30.32, 14.84), (0.11, 1.5, 2.0))
-    add_box_collider("01_Collisions / FH_Bath_South_W", (-2324.76, 28.93, 14.84), (0.16, 0.11, 2.0))
-    add_box_collider("01_Collisions / FH_Bath_South_E", (-2322.495, 28.93, 14.84), (0.575, 0.11, 2.0))
+    add_box_collider("01_Collisions / FH_Bath_South_W", (-2324.545, 28.93, 14.84), (0.375, 0.2, 2.0))
+    add_box_collider("01_Collisions / FH_Bath_South_E", (-2322.295, 28.93, 14.84), (0.375, 0.2, 2.0))
     add_box_collider("01_Collisions / FH_Bath_Toilet", (-2322.33, 31.5, 13.105), (0.22, 0.3, 0.265))
-    add_box_collider("01_Collisions / FH_Bath_Basin", (-2322.23, 29.75, 13.28), (0.29, 0.65, 0.44))
+    add_box_collider("01_Collisions / FH_Bath_Basin", (-2322.23, 29.85, 13.28), (0.29, 0.65, 0.44))
     add_box_collider("01_Collisions / FH_Bath_Glass", (-2323.45, 31.125, 13.89), (0.03, 0.675, 1.05))
     add_box_collider("01_Collisions / FH_Sofa", (-2330.92, 28.025, 13.09), (1.76, 0.425, 0.25))
     add_box_collider("01_Collisions / FH_Table", (-2330.92, 29.65, 13.05), (0.68, 0.68, 0.21))
@@ -223,7 +224,7 @@ def main():
         ("FH_Light_Fit_2", (-2330.92, 28.8, 16.5), 800.0, 8.0),
         ("FH_Light_Fit_3", (-2324.2, 27.4, 16.5), 600.0, 6.0),
         ("FH_Light_Bath", (-2323.0, 30.1, 15.35), 450.0, 4.0),
-        ("FH_Light_Basin", (-2322.35, 29.75, 15.0), 120.0, 2.5),
+        ("FH_Light_Basin", (-2322.35, 29.85, 15.0), 120.0, 2.5),
         ("FH_Light_Stage", (-2330.92, 32.2, 16.4), 1100.0, 8.0),
         ("FH_Light_Window_1", (-2336.0, 17.7, 15.72), 150.0, 4.0),
         ("FH_Light_Window_2", (-2336.0, 19.5, 15.72), 150.0, 4.0),

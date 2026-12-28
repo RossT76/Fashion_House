@@ -1,9 +1,9 @@
-"""Fashion House layout 0.9.8. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.9. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
 D='base\\environment\\decoration\\'; LR=D+'furniture\\living_room\\'
-M={'wall3':K+'wall_l300_aa.mesh','wall1':K+'wall_l100_aa.mesh','low3':K+'wall_l300_h100_aa.mesh','high3':K+'wall_l300_h200_aa.mesh','walldoor':K+'wall_door_single_l300_aa.mesh','floor6':K+'floor_l300_h600_aa.mesh','floor3':K+'floor_l300_h300_aa.mesh','floor2':K+'floor_l200_h300_aa.mesh',
+M={'wall3':K+'wall_l300_aa.mesh','wall1':K+'wall_l100_aa.mesh','low3':K+'wall_l300_h100_aa.mesh','casing':D+'doors\\swinging\\door_swinging_casing_single_a.mesh','walldoor':K+'wall_door_single_l300_aa.mesh','floor6':K+'floor_l300_h600_aa.mesh','floor3':K+'floor_l300_h300_aa.mesh','floor2':K+'floor_l200_h300_aa.mesh',
 'ceil6':K+'ceiling_l300_h600_aa.mesh','ceil3':K+'ceiling_l300_h300_aa.mesh','ceil2':K+'ceiling_l200_h300_aa.mesh','pillar':K+'deco_pillar_l60_h400_aa.mesh','panel':K+'ceiling_light_l300_bb.mesh',
 'desk':D+'furniture\\office\\neokitsch_desk\\neokitsch_desk_a.mesh','chair':D+'furniture\\office\\rich_office_chair\\rich_office_chair_a.mesh','sofa':LR+'neokitsch_sofa\\neokitsch_sofa_a.mesh','sofa2':LR+'neokitsch_sofa\\neokitsch_sofa_b.mesh',
 'table':LR+'neokitsch_low_table\\neokitsch_low_table_a.mesh','cab':LR+'rich_asian_wardrobe\\rich_asian_wardrobe_01_a.mesh','cabbig':LR+'rich_asian_wardrobe\\rich_asian_wardrobe_01_d.mesh','screen':LR+'rich_asian_screen_01\\rich_asian_screen_01_a.mesh','screenb':LR+'rich_asian_screen_01\\rich_asian_screen_01_b.mesh',
@@ -26,13 +26,13 @@ def turned(g,name,m,x,y,z,yaw,s,app='default'):
     # for 3 m kit walls that only show their far side: put that side at (x,y), facing the same way as a wall3 with this yaw
     a=math.radians(yaw); l=3*s[0]; t=.2*s[1]; P(g,name,m,x-l*math.cos(a)-t*math.sin(a),y-l*math.sin(a)+t*math.cos(a),z,(yaw+180+180)%360-180,s,app)
 def low(g,name,x,y,z,yaw,l,h,app='default',sy=.1): turned(g,name,'low3',x,y,z,yaw,(l/3,sy,h),app)
-g='10_Floor_Ceiling'
+g='10_Floor_Ceiling'; FU=.012        # fitting room floor sits 12 mm higher: the pavement slab outside reaches z 12.847 in its south-west corner
 for x in(-2333.92,-2330.92,-2327.92,-2324.92,-2321.92):
     for m,k,z in(('floor','Floor',F),('ceil','Ceiling',C)):
         if x!=E: P(g,f'{k}_S_{x:.0f}',m+'6',x,NS,z)
-        P(g,f'{k}_M1_{x:.0f}',m+'6',x,22.82,z); P(g,f'{k}_M2_{x:.0f}',m+'3',x,N,z); P(g,f'{k}_N_{x:.0f}',m+'6',x,B1,z)
+        P(g,f'{k}_M1_{x:.0f}',m+'6',x,22.82,z); P(g,f'{k}_M2_{x:.0f}',m+'3',x,N,z); P(g,f'{k}_N_{x:.0f}',m+'6',x,B1,z+FU*(k=='Floor'))
         if W<x-3+.01 or 1:
-            if x!=E: P(g,f'{k}_Bay_{x:.0f}',m+'3',x,B2,z)
+            if x!=E: P(g,f'{k}_Bay_{x:.0f}',m+'3',x,B2,z+FU*(k=='Floor'))
 g='11_Walls'
 for x in(-2336.92,-2333.92,-2330.92,-2327.92): P(g,f'South_{x:.0f}','wall3',x,S,F,180)
 for y,l in((10.82,3),(13.82,2.8)): P(g,f'Notch_West_{y:.0f}','wall3',NE,y,F,-90,(l/3,1,1))   # second one butts against Notch_North
@@ -53,12 +53,14 @@ ED=15.54; DS,DN,DT=ED-1.39,ED+.03,12.826+2.46   # entrance hinge (frame fills th
 # Panel: 3 m wide, hole x -2.307 to -0.693, hole top 2.557. It starts below the floor so that the top still reaches the ceiling.
 HX=(DN-DS)/1.614; HZ=1.09; HM=(DN+DS)/2; HL,HR=HM-1.5*HX,HM+1.5*HX
 turned(g,'Front_Door_Panel','walldoor',FRONT,HR,DT-2.557*HZ,90,(HX,.1,HZ))
+P(g,'Front_Door_Casing','casing',-2336.466,ED-.68,12.826,90)   # the game puts this door's own casing in the wrong place when the door is turned, so the script hides that one
 P(g,'Front_South','wall3',FRONT,HL,F,90,((HL-S)/3,.1,1)); P(g,'Front_Door_To_Window','wall1',FRONT,17.0,F,90,(17.0-HR,.1,1))
 g='13_Window_Display'; L=NW-16.80
 for i in range(3):
     P(g,f'Soffit_{i}','ceil2',POD-.02,NW-i*L/3,15.905,0,((POD-.02-FRONT)/2,(L/3-.02*(i==2))/3,1)); low(g,f'Fascia_{i}',POD,NW-i*L/3,15.905,90,L/3,C-15.905)
     R=NW-16.29; low(g,f'Riser_{i}',POD,NW-i*R/3,F,90,R/3,.53,'marble')
 low(g,'Fascia_End',POD-.02,16.80,15.905,0,POD-.02-FRONT,C-15.905); low(g,'Riser_End',POD-.02,16.29,F,0,POD-.02-FRONT,.53,'marble')
+P(g,'Window_Infill','wall1',-2336.21,NW+.01,F,90,(NW+.01-25.40,.1,1),'marble')   # closes the slit between the window column (ends y 25.47) and the side wall
 P(g,'Podium_End','floor2',POD,NW,13.42,0,(1,(NW-25.29)/3,1),'black_marble')
 g='20_Showroom'
 for i,x in enumerate((-2333.84,-2330.64,-2327.44)): P(g,f'Cabinet_{i+1}','cab',x,11.23,F)
@@ -78,31 +80,31 @@ g='30_Fitting_Room'; SX,SY=-2330.92,32.6
 P(g,'Stage_Top','floor3',SX+1.5,SY+1.5,13.06)
 for n,x,y,yaw,l in(('S',SX+1.5,SY-1.5,0,3),('N',SX-1.5,SY+1.5,180,3),('W',SX-1.5,SY-1.48,-90,2.96),('E',SX+1.5,SY+1.48,90,2.96)): low(g,f'Stage_Side_{n}',x,y,F,yaw,l,.17,'marble')
 P(g,'Fit_Sofa','sofa',SX,28.0,F,0); P(g,'Fit_Table','table',SX,29.65,F)
-P(g,'Fit_Cabinet_W','cabbig',W+.58,28.93,F,-90); P(g,'Fit_Cabinet_E','cab',E-.42,27.43,F,90)
+P(g,'Fit_Cabinet_W','cabbig',W+.58,28.93,F,-90); P(g,'Fit_Cabinet_E','cab',E-.42,27.05,F,90)
 P(g,'Glow_Vase_1','vaseglow',SX-2.45,32.3,F); P(g,'Glow_Vase_2','vaseglow',SX+2.25,32.3,F)
 x,y=-2334.4,31.0                      # folding screen: a changing corner in the north-west
 for i,a in enumerate((18,-18,18)):
     P(g,f'Changing_Screen_{i+1}','screen' if i%2==0 else 'screenb',x,y,F,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
 g='35_Bathroom'                       # north-east corner: x -2324.92 to -2321.92, y 28.82 to 31.82. Wood outside, white marble inside
-BX,BY=-2324.70,29.04; IE,IN=E-.02,B1-.02; BD=-2323.10; BC=15.64; wm='white_marble'   # inside faces, door hinge, ceiling
-P(g,'Bath_West','wall3',NE,29.02,F,-90,(2.8/3,1,1))   # butts against Bath_South_W; overlapping wall ends flicker in game
-dw,de,dt=BD-1.54,BD+.04,12.83+2.54   # door opening, 4 cm inside the frame (neokitsch_l sliding: x -1.581 to 0.081 from the hinge, top 2.58)
-# full size so the grain matches; the extra is hidden 1 cm behind the side walls and above the ceiling
-P(g,'Bath_South_W','wall1',dw,28.82,F,0,(dw-NE,1,1)); P(g,'Bath_South_E','wall1',E,28.82,F,0,(E-de,1,1)); turned(g,'Bath_South_Top','high3',E+.01,28.83,dt,0,(1,.9,1))
+BX,BY=-2324.70,29.13; IE,IN=E-.02,B1-.02; BD=-2322.67; BC=15.64; wm='white_marble'   # inside faces, door hinge, ceiling
+# The door is made for a 40 cm wall (casing y +-0.2, frame to +-0.231), so the wall is that thick: faces y 28.73 and 29.13.
+# Each face is one flat 3 m panel with a door hole. When open, the door leaf slides through the back wall into the empty shell (to x -2321.17).
+OY=28.73; BZ=1.03; bz=15.37-2.557*BZ
+turned(g,'Bath_Door_Panel','walldoor',E,OY,bz,0,(1,.1,BZ)); turned(g,'Bath_Door_Panel_In','walldoor',NE+.015,BY,bz,180,(.99,.1,BZ),wm)
+P(g,'Bath_West','wall3',NE,OY+.02,F,-90,((B1-OY-.02)/3,1,1))
 sk=lambda l:(l/3,.1,1)               # inner skin and ceiling stop 1 cm inside the wood walls, so no edge shows outside
 P(g,'Bath_In_West','wall3',BX,B1,F,90,sk(B1-BY+.01),wm); P(g,'Bath_In_East','wall3',IE,BY-.01,F,-90,sk(B1-BY+.01),wm); P(g,'Bath_In_North','wall3',E,IN,F,0,sk(E-BX+.01),wm)
-P(g,'Bath_In_South_W','wall1',BX-.01,BY,F,180,(dw-BX+.01,.1,1),wm); P(g,'Bath_In_South_E','wall1',de,BY,F,180,(E-de,.1,1),wm); P(g,'Bath_In_South_Top','wall1',dw,BY,dt,180,(de-dw,.1,(C-dt)/4),wm)
-P(g,'Bath_Floor','floor3',E,B1,F+.01,0,((E-BX+.01)/3,(B1-28.93)/3,1),'black_marble'); P(g,'Bath_Ceiling','ceil3',E,B1,BC,0,((E-BX+.01)/3,(B1-BY+.01)/3,1))
+P(g,'Bath_Floor','floor3',E,B1,F+.022,0,((E-BX+.01)/3,(B1-28.93)/3,1),'black_marble'); P(g,'Bath_Ceiling','ceil3',E,B1,BC,0,((E-BX+.01)/3,(B1-BY+.01)/3,1))
 P(g,'Toilet','toilet',-2322.33,IN,F,180); P(g,'Toilet_Seat','seat',-2322.33,IN-.12,F+.43,180); P(g,'Toilet_Lid','lid',-2322.33,IN-.12,F+.533,180)
 # two closed ends make a whole sink; the l100 piece is an open-ended middle section
-P(g,'Basin_L','basinl',IE,29.75,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.75,F+.88,90,(.88,.6,1)); P(g,'Basin_Tap','tap',IE,29.75,F+1.02,90); P(g,'Basin_Mirror','mirror',IE,29.75,F+1.62,90,(1,1,.78),'default',0,90)
+P(g,'Basin_L','basinl',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_Tap','tap',IE,29.85,F+1.02,90); P(g,'Basin_Mirror','mirror',IE,29.85,F+1.62,90,(1,1,.78),'default',0,90)
 SG=-2323.45                           # shower: north-west corner of the bathroom, open on its south side
-# drain along the open edge
-P(g,'Shower_Tray','tray',BX,IN,F+.03,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,30.45,F+.02,0,(1,(IN-30.45)/2,.7)); P(g,'Shower_Column','shower',BX,30.95,F+.55,-90)
+# tray: drain along the open edge; glass: high end against the wall
+P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,IN,F+.02,180,(1,(IN-30.45)/2,.7)); P(g,'Shower_Column','shower',BX,30.95,F+.55,-90)
 P(g,'Towel_Rack','rack',-2323.05,IN,F+1.35,180); P(g,'Towel','towel',-2323.05,IN-.10,F+1.52,180)
 g='40_Lights'
 P(g,'Panel_Bath','panel1',-2323.0+.265,30.6,BC-.01,0,(1,1,1),'warm_white')
-for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('F3',-2324.2,28.75),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
+for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('F3',-2324.2,28.65),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
 for i,y in enumerate((13.6,15.0)): P(g,f'Desk_Pendant_{i+1}','pendant',-2327.0,y,C)
 # the strip's glowing face is local -Y; from 3 m away the game shows only that side, so it must face the room
 for n,x,y,yaw in(('S1',-2332.24,S+.03,180),('S2',-2329.04,S+.03,180),('N1',-2326.7,NW-.03,0),('N2',-2323.7,NW-.03,0)): P(g,f'Wall_Strip_{n}','strip',x,y,14.0,yaw,(1,1,1),'gold_on')

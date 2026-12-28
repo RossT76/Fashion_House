@@ -276,7 +276,7 @@
           "pos": {
             "x": -2333.92,
             "y": 31.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -310,7 +310,7 @@
             "position": {
               "x": -2333.92,
               "y": 31.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -349,7 +349,7 @@
           "pos": {
             "x": -2333.92,
             "y": 34.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -383,7 +383,7 @@
             "position": {
               "x": -2333.92,
               "y": 34.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -1006,7 +1006,7 @@
           "pos": {
             "x": -2330.92,
             "y": 31.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -1040,7 +1040,7 @@
             "position": {
               "x": -2330.92,
               "y": 31.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -1079,7 +1079,7 @@
           "pos": {
             "x": -2330.92,
             "y": 34.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -1113,7 +1113,7 @@
             "position": {
               "x": -2330.92,
               "y": 34.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -1736,7 +1736,7 @@
           "pos": {
             "x": -2327.92,
             "y": 31.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -1770,7 +1770,7 @@
             "position": {
               "x": -2327.92,
               "y": 31.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -1809,7 +1809,7 @@
           "pos": {
             "x": -2327.92,
             "y": 34.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -1843,7 +1843,7 @@
             "position": {
               "x": -2327.92,
               "y": 34.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -2466,7 +2466,7 @@
           "pos": {
             "x": -2324.92,
             "y": 31.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -2500,7 +2500,7 @@
             "position": {
               "x": -2324.92,
               "y": 31.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -2539,7 +2539,7 @@
           "pos": {
             "x": -2324.92,
             "y": 34.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -2573,7 +2573,7 @@
             "position": {
               "x": -2324.92,
               "y": 34.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -3123,7 +3123,7 @@
           "pos": {
             "x": -2321.92,
             "y": 31.82,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -3157,7 +3157,7 @@
             "position": {
               "x": -2321.92,
               "y": 31.82,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -5665,6 +5665,79 @@
         {
           "visible": true,
           "pos": {
+            "x": -2336.466,
+            "y": 14.86,
+            "z": 12.826,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Front_Door_Casing",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\doors\\swinging\\door_swinging_casing_single_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.466,
+              "y": 14.86,
+              "z": 12.826,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
             "x": -2336.36,
             "y": 13.5403,
             "z": 12.84,
@@ -6620,6 +6693,79 @@
               "x": 0.70667,
               "y": 0.1,
               "z": 0.53
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.21,
+            "y": 25.77,
+            "z": 12.84,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Window_Infill",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
+            "app": "marble",
+            "position": {
+              "x": -2336.21,
+              "y": 25.77,
+              "z": 12.84,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.37,
+              "y": 0.1,
+              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -9190,7 +9336,7 @@
           "visible": true,
           "pos": {
             "x": -2322.34,
-            "y": 27.43,
+            "y": 27.05,
             "z": 12.84,
             "w": 0
           },
@@ -9224,7 +9370,7 @@
             "app": "default",
             "position": {
               "x": -2322.34,
-              "y": 27.43,
+              "y": 27.05,
               "z": 12.84,
               "w": 0
             },
@@ -9659,7 +9805,153 @@
           "visible": true,
           "pos": {
             "x": -2324.92,
-            "y": 29.02,
+            "y": 28.75,
+            "z": 12.73629,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Door_Panel",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_door_single_l300_aa.mesh",
+            "app": "default",
+            "position": {
+              "x": -2324.92,
+              "y": 28.75,
+              "z": 12.73629,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -180,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 0.1,
+              "z": 1.03
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.935,
+            "y": 29.11,
+            "z": 12.73629,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Door_Panel_In",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_door_single_l300_aa.mesh",
+            "app": "white_marble",
+            "position": {
+              "x": -2321.935,
+              "y": 29.11,
+              "z": 12.73629,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.99,
+              "y": 0.1,
+              "z": 1.03
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2324.92,
+            "y": 28.75,
             "z": 12.84,
             "w": 0
           },
@@ -9693,7 +9985,7 @@
             "app": "default",
             "position": {
               "x": -2324.92,
-              "y": 29.02,
+              "y": 28.75,
               "z": 12.84,
               "w": 0
             },
@@ -9703,227 +9995,8 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.93333,
+              "x": 1.02333,
               "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2324.64,
-            "y": 28.82,
-            "z": 12.84,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Bath_South_W",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
-            "app": "default",
-            "position": {
-              "x": -2324.64,
-              "y": 28.82,
-              "z": 12.84,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 0,
-              "roll": 0
-            },
-            "scale": {
-              "x": 0.28,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2321.92,
-            "y": 28.82,
-            "z": 12.84,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Bath_South_E",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
-            "app": "default",
-            "position": {
-              "x": -2321.92,
-              "y": 28.82,
-              "z": 12.84,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 0,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1.14,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2324.91,
-            "y": 29.01,
-            "z": 15.37,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Bath_South_Top",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l300_h200_aa.mesh",
-            "app": "default",
-            "position": {
-              "x": -2324.91,
-              "y": 29.01,
-              "z": 15.37,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": -180,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 0.9,
               "z": 1
             },
             "rotationRelative": false,
@@ -9995,7 +10068,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.93,
+              "x": 0.9,
               "y": 0.1,
               "z": 1
             },
@@ -10024,7 +10097,7 @@
           "visible": true,
           "pos": {
             "x": -2321.94,
-            "y": 29.03,
+            "y": 29.12,
             "z": 12.84,
             "w": 0
           },
@@ -10058,7 +10131,7 @@
             "app": "white_marble",
             "position": {
               "x": -2321.94,
-              "y": 29.03,
+              "y": 29.12,
               "z": 12.84,
               "w": 0
             },
@@ -10068,7 +10141,7 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.93,
+              "x": 0.9,
               "y": 0.1,
               "z": 1
             },
@@ -10169,228 +10242,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2324.71,
-            "y": 29.04,
-            "z": 12.84,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Bath_In_South_W",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
-            "app": "white_marble",
-            "position": {
-              "x": -2324.71,
-              "y": 29.04,
-              "z": 12.84,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 180,
-              "roll": 0
-            },
-            "scale": {
-              "x": 0.07,
-              "y": 0.1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2323.06,
-            "y": 29.04,
-            "z": 12.84,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Bath_In_South_E",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
-            "app": "white_marble",
-            "position": {
-              "x": -2323.06,
-              "y": 29.04,
-              "z": 12.84,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 180,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1.14,
-              "y": 0.1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2324.64,
-            "y": 29.04,
-            "z": 15.37,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Bath_In_South_Top",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_wall_l100_aa.mesh",
-            "app": "white_marble",
-            "position": {
-              "x": -2324.64,
-              "y": 29.04,
-              "z": 15.37,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 180,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1.58,
-              "y": 0.1,
-              "z": 0.3675
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
             "x": -2321.92,
             "y": 31.82,
-            "z": 12.85,
+            "z": 12.862,
             "w": 0
           },
           "hiddenByParent": false,
@@ -10424,7 +10278,7 @@
             "position": {
               "x": -2321.92,
               "y": 31.82,
-              "z": 12.85,
+              "z": 12.862,
               "w": 0
             },
             "rotation": {
@@ -10507,7 +10361,7 @@
             },
             "scale": {
               "x": 0.93,
-              "y": 0.93,
+              "y": 0.9,
               "z": 1
             },
             "rotationRelative": false,
@@ -10754,7 +10608,7 @@
           "visible": true,
           "pos": {
             "x": -2321.94,
-            "y": 29.75,
+            "y": 29.85,
             "z": 13.72,
             "w": 0
           },
@@ -10788,7 +10642,7 @@
             "app": "default",
             "position": {
               "x": -2321.94,
-              "y": 29.75,
+              "y": 29.85,
               "z": 13.72,
               "w": 0
             },
@@ -10827,7 +10681,7 @@
           "visible": true,
           "pos": {
             "x": -2321.94,
-            "y": 29.75,
+            "y": 29.85,
             "z": 13.72,
             "w": 0
           },
@@ -10861,7 +10715,7 @@
             "app": "default",
             "position": {
               "x": -2321.94,
-              "y": 29.75,
+              "y": 29.85,
               "z": 13.72,
               "w": 0
             },
@@ -10900,7 +10754,7 @@
           "visible": true,
           "pos": {
             "x": -2321.94,
-            "y": 29.75,
+            "y": 29.85,
             "z": 13.86,
             "w": 0
           },
@@ -10934,7 +10788,7 @@
             "app": "default",
             "position": {
               "x": -2321.94,
-              "y": 29.75,
+              "y": 29.85,
               "z": 13.86,
               "w": 0
             },
@@ -10973,7 +10827,7 @@
           "visible": true,
           "pos": {
             "x": -2321.94,
-            "y": 29.75,
+            "y": 29.85,
             "z": 14.46,
             "w": 0
           },
@@ -11007,7 +10861,7 @@
             "app": "default",
             "position": {
               "x": -2321.94,
-              "y": 29.75,
+              "y": 29.85,
               "z": 14.46,
               "w": 0
             },
@@ -11047,7 +10901,7 @@
           "pos": {
             "x": -2324.7,
             "y": 31.8,
-            "z": 12.87,
+            "z": 12.886,
             "w": 0
           },
           "hiddenByParent": false,
@@ -11081,7 +10935,7 @@
             "position": {
               "x": -2324.7,
               "y": 31.8,
-              "z": 12.87,
+              "z": 12.886,
               "w": 0
             },
             "rotation": {
@@ -11119,7 +10973,7 @@
           "visible": true,
           "pos": {
             "x": -2323.45,
-            "y": 30.45,
+            "y": 31.8,
             "z": 12.86,
             "w": 0
           },
@@ -11153,13 +11007,13 @@
             "app": "default",
             "position": {
               "x": -2323.45,
-              "y": 30.45,
+              "y": 31.8,
               "z": 12.86,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 0,
+              "yaw": 180,
               "roll": 0
             },
             "scale": {
@@ -12026,7 +11880,7 @@
           "visible": true,
           "pos": {
             "x": -2323.935,
-            "y": 28.75,
+            "y": 28.65,
             "z": 16.83,
             "w": 0
           },
@@ -12060,7 +11914,7 @@
             "app": "gold",
             "position": {
               "x": -2323.935,
-              "y": 28.75,
+              "y": 28.65,
               "z": 16.83,
               "w": 0
             },
@@ -12713,7 +12567,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2323.1,
+            "x": -2322.67,
             "y": 28.93,
             "z": 12.83,
             "w": 0
@@ -12747,7 +12601,7 @@
             "spawnData": "base\\gameplay\\devices\\doors\\final\\single_door.ent",
             "app": "doors_single_neokitsch_l",
             "position": {
-              "x": -2323.1,
+              "x": -2322.67,
               "y": 28.93,
               "z": 12.83,
               "w": 0

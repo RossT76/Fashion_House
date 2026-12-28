@@ -17,6 +17,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.6 | Gemini | released | Fixed Option A on-screen preview: hid crimson bg overlay, added clean obsidian full-screen backdrop, shifted 3D model into left stage (-960px), and stopped stripping body/head mesh items (only strips clothing) |
 | 0.9.7 | Gemini | released | Fixed inability to exit UI: overrode InGamePopup IsTopPopup() gate so ESC/cancel always closes both Designer UI and preview cleanly, and stopped WardrobeSetPreview from swallowing cancel |
 | 0.9.8 | Claude | released, seen in game | Wood grain matched round both doors, shower tray turned round, complete sink (Claude), plus all of Gemini's 0.9.6 and 0.9.7 fixes |
-| 0.9.9 | Claude | in progress | Shop door frame, bathroom door wall, window slit, shower glass, floor patch. Touches only `FashionHouse_Door.reds` in the scripts |
+| 0.9.9 | Claude | released, not yet tested in game | Shop door frame, bathroom door wall, window slit, shower glass, floor patch. In the scripts only `FashionHouse_Door.reds` changed |
 
 **Next free number: 0.9.10**

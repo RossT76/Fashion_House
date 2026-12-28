@@ -130,6 +130,15 @@
 - **Shower tray:** turned round, drain along the open edge
 - Checked: packed and read back the same (233 nodes, 2 doors), rendered outside the game
 
+## 0.9.9: shop door frame, bathroom door wall, window slit (28 Dec, built by Claude, not yet tested in game)
+- 0.9.8 in game 28 Dec (screenshots): loose metal frame outside the shop door, street visible beside the window column, grey patch on the fitting room floor, shower glass back to front, bathroom door frame doubled and its wall uneven
+- **Shop door frame:** the loose frame is the door's own `casing` part (offset -0.68 m along the door). With the door turned 90 degrees the game shows it at the unturned offset, about 1 m out of place. `FashionHouse_Door.reds` hides it (`HideFashionHouseEntranceCasing`) and `layout.py` places a fixed copy (`Front_Door_Casing`). Doors whose casing offset is 0 (`doors_single_glass`) or that are not turned are not affected. The cause is worked out from the photo, not proven
+- **Bathroom door wall:** the sliding door is made for a 40 cm wall; the wall was 22 cm. Now 40 cm (faces y 28.73 and 29.13), each face one flat `wall_door_single_l300_aa` panel. Door moved to (-2322.67, 28.93, 12.83). Open leaf reaches x -2321.17, through the back wall and about 0.4 m past the building's outer face on the alley side
+- **Window slit:** `Window_Infill`, black marble, between the window column (ends y 25.47) and the side wall
+- **Floor patch:** pavement slab `exterior_-19_-1_0_1` node 786 reaches z 12.847 in the fitting room's south-west corner. Fitting room floor raised 12 mm
+- **Shower glass:** high end now against the wall
+- Checked: packed and read back the same (232 nodes, 2 doors), scripts compile with no errors in Fashion House files, rendered outside the game
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
@@ -138,7 +147,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.8: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
+- Test 0.9.9: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
