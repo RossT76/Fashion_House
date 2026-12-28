@@ -402,9 +402,15 @@ public class FHPreviewSystem extends ScriptableSystem {
         if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
           let itemID = ItemID.FromTDBID(tid);
           if ItemID.IsValid(itemID) {
-            ts.RemoveItemFromSlot(npc, e.slotID);
-            ts.GiveItem(npc, itemID, 1);
-            ts.AddItemToSlot(npc, e.slotID, itemID, true);
+            let curObj = ts.GetItemInSlot(npc, e.slotID);
+            if !IsDefined(curObj) || NotEquals(ItemID.GetTDBID(curObj.GetItemID()), tid) {
+              ts.RemoveItemFromSlot(npc, e.slotID);
+              ts.GiveItem(npc, itemID, 1);
+              let ok = ts.AddItemToSlot(npc, e.slotID, itemID, true);
+              if !ok {
+                FTLog(s"[FashionHouse] Preview Stage 2 AddItemToSlot failed: \(e.itemStr) -> \(e.slotStr)");
+              };
+            };
           };
         };
       };
@@ -467,20 +473,13 @@ public class FHPreviewSystem extends ScriptableSystem {
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
+      // Unfreeze now, then equip 0.05s later in Stage 2 so the NPC is running at 1.0x time when AddItemToSlot fires
       npc.UnsetIndividualTimeDilation(n"None");
-      let ts = GameInstance.GetTransactionSystem(gi);
-      let tid = TDBID.Create(itemStr);
-      let itemID = ItemID.FromTDBID(tid);
-      if ItemID.IsValid(itemID) {
-        ts.RemoveItemFromSlot(npc, slotID);
-        ts.GiveItem(npc, itemID, 1);
-        ts.AddItemToSlot(npc, slotID, itemID, true);
-        this.m_dummyToken += 1;
-        GameInstance.GetDelaySystem(gi).DelayCallback(
-          FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 3, 1),
-          0.40
-        );
-      };
+      this.m_dummyToken += 1;
+      GameInstance.GetDelaySystem(gi).DelayCallback(
+        FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 2, 1),
+        0.05
+      );
     };
   }
 

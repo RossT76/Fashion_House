@@ -4,6 +4,39 @@
 module EquipmentEx
 
 public class RegisterFHOutfitSlotsToNPCs extends ScriptableTweak {
+  private func EnsureMannequinSlots(batch: ref<TweakDBBatch>, charID: TweakDBID) -> Void {
+    let characterSlots = TweakDBInterface.GetForeignKeyArray(charID + t".attachmentSlots");
+    let modified = false;
+
+    let baseSlots: array<TweakDBID>;
+    ArrayPush(baseSlots, t"AttachmentSlots.Head");
+    ArrayPush(baseSlots, t"AttachmentSlots.Eyes");
+    ArrayPush(baseSlots, t"AttachmentSlots.Chest");
+    ArrayPush(baseSlots, t"AttachmentSlots.Torso");
+    ArrayPush(baseSlots, t"AttachmentSlots.Legs");
+    ArrayPush(baseSlots, t"AttachmentSlots.Feet");
+    ArrayPush(baseSlots, t"AttachmentSlots.Outfit");
+    for bs in baseSlots {
+      if !ArrayContains(characterSlots, bs) {
+        ArrayPush(characterSlots, bs);
+        modified = true;
+      };
+    };
+
+    let outfitSlots = OutfitConfig.OutfitSlots();
+    for outfitSlot in outfitSlots {
+      if !ArrayContains(characterSlots, outfitSlot.slotID) {
+        ArrayPush(characterSlots, outfitSlot.slotID);
+        modified = true;
+      };
+    };
+
+    if modified {
+      batch.SetFlat(charID + t".attachmentSlots", characterSlots);
+      batch.UpdateRecord(charID);
+    };
+  }
+
   protected func OnApply() -> Void {
     let outfitSlots = OutfitConfig.OutfitSlots();
     if ArraySize(outfitSlots) == 0 {
@@ -11,21 +44,31 @@ public class RegisterFHOutfitSlotsToNPCs extends ScriptableTweak {
     };
 
     let batch = TweakDBManager.StartBatch();
+
+    // Unconditionally register all EquipmentEx + base clothing slots on our custom mannequins
+    // (Crowd base records like Character.NightlifeWoman do not include AttachmentSlots.Chest!)
+    this.EnsureMannequinSlots(batch, t"Character.FashionHouse_Mannequin_Female");
+    this.EnsureMannequinSlots(batch, t"Character.FashionHouse_Mannequin_Male");
+
     for record in TweakDBInterface.GetRecords(n"Character_Record") {
       let character = record as Character_Record;
       if IsDefined(character) {
-        let characterSlots = TweakDBInterface.GetForeignKeyArray(character.GetID() + t".attachmentSlots");
-        if ArrayContains(characterSlots, t"AttachmentSlots.Chest") {
-          let modified = false;
-          for outfitSlot in outfitSlots {
-            if !ArrayContains(characterSlots, outfitSlot.slotID) {
-              ArrayPush(characterSlots, outfitSlot.slotID);
-              modified = true;
+        let cid = character.GetID();
+        if NotEquals(cid, t"Character.FashionHouse_Mannequin_Female")
+        && NotEquals(cid, t"Character.FashionHouse_Mannequin_Male") {
+          let characterSlots = TweakDBInterface.GetForeignKeyArray(cid + t".attachmentSlots");
+          if ArrayContains(characterSlots, t"AttachmentSlots.Chest") {
+            let modified = false;
+            for outfitSlot in outfitSlots {
+              if !ArrayContains(characterSlots, outfitSlot.slotID) {
+                ArrayPush(characterSlots, outfitSlot.slotID);
+                modified = true;
+              };
             };
-          };
-          if modified {
-            batch.SetFlat(character.GetID() + t".attachmentSlots", characterSlots);
-            batch.UpdateRecord(character.GetID());
+            if modified {
+              batch.SetFlat(cid + t".attachmentSlots", characterSlots);
+              batch.UpdateRecord(cid);
+            };
           };
         };
       };
