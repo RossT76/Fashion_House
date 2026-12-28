@@ -19,5 +19,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.8 | Claude | released, seen in game | Wood grain matched round both doors, shower tray turned round, complete sink (Claude), plus all of Gemini's 0.9.6 and 0.9.7 fixes |
 | 0.9.9 | Claude | released, not yet tested in game | Shop door frame, bathroom door wall, window slit, shower glass, floor patch. In the scripts only `FashionHouse_Door.reds` changed |
 | 0.9.10 | Gemini | released | Option B: separate temporary mannequin on north Fitting Room stage (`-2330.92, 32.6, 13.06`, yaw 180) + free camera (`simple_free_camera.ent` at `-2329.67, 28.3, 14.0`, yaw 0, FOV 35), removed `WardrobeSetPreviewGameController` wraps & `fh_studio_bg`, kept 0.9.9 `FashionHouse_Door.reds` |
+| 0.9.11 | Gemini | in progress | Fix Claude's 0.9.10 review items: in-place dummy rotation (with fallback), separate freeze stage after equip retry, visible spawn-failure error & guard, POSE live angle preview, Lookbook rig switching, push zip to GitHub |
 
-**Next free number: 0.9.11**
+**Next free number: 0.9.12**
