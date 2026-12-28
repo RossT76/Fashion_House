@@ -344,13 +344,13 @@ public class FashionHousePopup extends InGamePopup {
   protected func CreateContainer() -> Void {
     let root = this.GetRootCompoundWidget();
 
-    // ---- LEFT HALF: Open Framed 3D Model Stage (1720 x 2040) ----
+    // ---- LEFT HALF: Open Framed 3D Model Stage (1660 x 1984, 88px safe margin for 3D visor curve) ----
     let stageFrame = new inkCanvas();
     stageFrame.SetName(n"fh_stage_frame");
     stageFrame.SetAnchor(inkEAnchor.TopLeft);
     stageFrame.SetAnchorPoint(Vector2(0.0, 0.0));
-    stageFrame.SetMargin(inkMargin(60.0, 60.0, 0.0, 0.0));
-    stageFrame.SetSize(Vector2(1720.0, 2040.0));
+    stageFrame.SetMargin(inkMargin(88.0, 88.0, 0.0, 0.0));
+    stageFrame.SetSize(Vector2(1660.0, 1984.0));
     stageFrame.Reparent(root);
 
     let stageBorder = new FHBorder();
@@ -363,13 +363,13 @@ public class FashionHousePopup extends InGamePopup {
     // Top bar inside Left Stage (status caption)
     let hdrBar = new inkCanvas();
     hdrBar.SetAnchor(inkEAnchor.TopLeft);
-    hdrBar.SetSize(Vector2(1720.0, 110.0));
+    hdrBar.SetSize(Vector2(1660.0, 114.0));
     hdrBar.Reparent(stageFrame);
 
     let hdrBg = new inkRectangle();
     hdrBg.SetAnchor(inkEAnchor.Fill);
     hdrBg.SetTintColor(HDRColor(0.05, 0.04, 0.06, 1.0));
-    hdrBg.SetOpacity(0.84);
+    hdrBg.SetOpacity(0.86);
     hdrBg.Reparent(hdrBar);
 
     let hdrPanel = new inkVerticalPanel();
@@ -382,7 +382,7 @@ public class FashionHousePopup extends InGamePopup {
     let ttBar = new inkCanvas();
     ttBar.SetAnchor(inkEAnchor.BottomLeft);
     ttBar.SetAnchorPoint(Vector2(0.0, 1.0));
-    ttBar.SetSize(Vector2(1720.0, 150.0));
+    ttBar.SetSize(Vector2(1660.0, 146.0));
     ttBar.Reparent(stageFrame);
 
     let ttBg = new inkRectangle();
@@ -398,13 +398,13 @@ public class FashionHousePopup extends InGamePopup {
     ttPanel.Reparent(ttBar);
     this.m_turntablePanel = ttPanel;
 
-    // ---- RIGHT HALF: Full-Height Neo-Kitsch Catalog Panel (1960 x 2040) ----
+    // ---- RIGHT HALF: Full-Height Neo-Kitsch Catalog Panel (1940 x 1984) ----
     let container = new inkCanvas();
     container.SetName(n"fh_container");
     container.SetAnchor(inkEAnchor.TopRight);
     container.SetAnchorPoint(Vector2(1.0, 0.0));
-    container.SetMargin(inkMargin(0.0, 60.0, 60.0, 0.0));
-    container.SetSize(Vector2(1960.0, 2040.0));
+    container.SetMargin(inkMargin(0.0, 88.0, 88.0, 0.0));
+    container.SetSize(Vector2(1940.0, 1984.0));
     container.Reparent(root);
     this.m_container = container;
     this.SetContainerWidget(container);
@@ -475,7 +475,7 @@ public class FashionHousePopup extends InGamePopup {
       brand = brands[this.m_brandIndex];
     };
     this.m_filtered = this.m_catalog.Filter(this.m_category, brand, this.m_searchQuery, this.m_favoritesOnly);
-    let pageSize = 9;
+    let pageSize = 8;
     let maxPage = (ArraySize(this.m_filtered) - 1) / pageSize;
     if maxPage < 0 { maxPage = 0; };
     if this.m_page > maxPage { this.m_page = maxPage; };
@@ -525,12 +525,12 @@ public class FashionHousePopup extends InGamePopup {
       row.SetChildMargin(inkMargin(0.0, 0.0, 14.0, 0.0));
       row.Reparent(this.m_turntablePanel);
 
-      this.AddBtn(row, "< -45°", 265.0, 96.0, 34, "rot_l", 0, "", false);
-      this.AddBtn(row, "FRONT", 265.0, 96.0, 34, "rot_front", 0, "", false);
-      this.AddBtn(row, "SIDE L", 265.0, 96.0, 34, "rot_side_l", 0, "", false);
-      this.AddBtn(row, "BACK", 265.0, 96.0, 34, "rot_back", 0, "", false);
-      this.AddBtn(row, "SIDE R", 265.0, 96.0, 34, "rot_side_r", 0, "", false);
-      this.AddBtn(row, "+45° >", 265.0, 96.0, 34, "rot_r", 0, "", false);
+      this.AddBtn(row, "< -45°", 254.0, 94.0, 34, "rot_l", 0, "", false);
+      this.AddBtn(row, "FRONT", 254.0, 94.0, 34, "rot_front", 0, "", false);
+      this.AddBtn(row, "SIDE L", 254.0, 94.0, 34, "rot_side_l", 0, "", false);
+      this.AddBtn(row, "BACK", 254.0, 94.0, 34, "rot_back", 0, "", false);
+      this.AddBtn(row, "SIDE R", 254.0, 94.0, 34, "rot_side_r", 0, "", false);
+      this.AddBtn(row, "+45° >", 254.0, 94.0, 34, "rot_r", 0, "", false);
     };
   }
 
@@ -544,16 +544,21 @@ public class FashionHousePopup extends InGamePopup {
 
     this.BuildStageOverlays(m);
 
-    // Header (inner width = 1888 px)
+    // Header (inner width = 1868 px) — wrap title in fixed-width canvas so CANCEL aligns cleanly to the right
     let hdr = this.MakeRow(16.0);
+    let titleWrap = new inkCanvas();
+    titleWrap.SetSize(1612.0, 68.0);
+    titleWrap.Reparent(hdr);
+
     let title = new inkText();
     title.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
     title.SetFontStyle(n"Bold");
-    title.SetFontSize(52);
+    title.SetFontSize(50);
     title.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
     title.SetText(s"FASHION HOUSE  |  CLOTHING DESIGNER  (\(this.m_catalog.GetTotalCount()))");
-    title.SetSize(1630.0, 68.0);
-    title.Reparent(hdr);
+    title.SetAnchor(inkEAnchor.CenterLeft);
+    title.SetAnchorPoint(Vector2(0.0, 0.5));
+    title.Reparent(titleWrap);
 
     this.AddBtn(hdr, "CANCEL", 240.0, 66.0, 34, "cancel", 0, "", false);
 
@@ -617,7 +622,7 @@ public class FashionHousePopup extends InGamePopup {
     this.AddBtn(r3, "FAV", 220.0, 64.0, 30, "fav_only", 0, "", this.m_favoritesOnly);
 
     // Paginated Clothing List with lazy-loaded 120x90 icons (9 spacious rows/page)
-    let pageSize = 9;
+    let pageSize = 8;
     let total = ArraySize(this.m_filtered);
     let totalPages = total > 0 ? ((total - 1) / pageSize) + 1 : 1;
     let startIdx = this.m_page * pageSize;

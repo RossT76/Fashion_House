@@ -57,6 +57,7 @@ public class FHApplyMannequinCallback extends DelayCallback {
   public let m_index: Int32;
   public let m_token: Int32;
   public let m_stage: Int32;
+  public let m_yawDeg: Float;
 
   public static func Create(sys: ref<FashionHouseSystem>, index: Int32, token: Int32, stage: Int32) -> ref<FHApplyMannequinCallback> {
     let cb = new FHApplyMannequinCallback();
@@ -64,12 +65,27 @@ public class FHApplyMannequinCallback extends DelayCallback {
     cb.m_index = index;
     cb.m_token = token;
     cb.m_stage = stage;
+    cb.m_yawDeg = 90.0;
+    return cb;
+  }
+
+  public static func CreateRotate(sys: ref<FashionHouseSystem>, index: Int32, token: Int32, stage: Int32, yawDeg: Float) -> ref<FHApplyMannequinCallback> {
+    let cb = new FHApplyMannequinCallback();
+    cb.m_sys = sys;
+    cb.m_index = index;
+    cb.m_token = token;
+    cb.m_stage = stage;
+    cb.m_yawDeg = yawDeg;
     return cb;
   }
 
   public func Call() -> Void {
     if IsDefined(this.m_sys) {
-      this.m_sys.RunApplyStage(this.m_index, this.m_token, this.m_stage);
+      if this.m_stage == 10 || this.m_stage == 11 {
+        this.m_sys.RunRotateStage(this.m_index, this.m_token, this.m_stage, this.m_yawDeg);
+      } else {
+        this.m_sys.RunApplyStage(this.m_index, this.m_token, this.m_stage);
+      };
     };
   }
 }
@@ -331,18 +347,45 @@ public class FashionHouseSystem extends ScriptableSystem {
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
-      // Unfreeze time dilation so the engine actually applies the new rotation immediately
-      npc.UnsetIndividualTimeDilation();
-      GameInstance.GetTeleportationFacility(gi).Teleport(
-        npc,
-        this.GetMannequinPosition(index),
-        this.MakeYawAngles(yawDeg)
-      );
+      // Stage 10: unfreeze now, then teleport 0.05s later so the engine is running at 1.0x time
+      npc.UnsetIndividualTimeDilation(n"None");
       m.applyToken += 1;
       GameInstance.GetDelaySystem(gi).DelayCallback(
-        FHApplyMannequinCallback.Create(this, index, m.applyToken, 3),
-        0.25
+        FHApplyMannequinCallback.CreateRotate(this, index, m.applyToken, 10, yawDeg),
+        0.05
       );
+    };
+  }
+
+  public func RunRotateStage(index: Int32, token: Int32, stage: Int32, yawDeg: Float) -> Void {
+    let m = this.GetMannequin(index);
+    if !IsDefined(m) || !m.spawned || m.applyToken != token {
+      return;
+    };
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
+    if !IsDefined(npc) || !npc.IsAttached() {
+      return;
+    };
+    if stage == 10 {
+      let basePos = this.GetMannequinPosition(index);
+      let nudgePos = Vector4(basePos.X, basePos.Y, basePos.Z + 0.002, 1.0);
+      GameInstance.GetTeleportationFacility(gi).Teleport(npc, nudgePos, this.MakeYawAngles(yawDeg));
+      GameInstance.GetDelaySystem(gi).DelayCallback(
+        FHApplyMannequinCallback.CreateRotate(this, index, token, 11, yawDeg),
+        0.15
+      );
+      return;
+    };
+    if stage == 11 {
+      // Verify the NPC actually rotated; if Teleport ignored yaw on this puppet, respawn with exact orientation
+      let curYaw = npc.GetWorldYaw();
+      let diff = AbsF(AngleDistance(curYaw, yawDeg));
+      if diff > 12.0 {
+        this.SpawnMannequin(index);
+      } else {
+        npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
+      };
     };
   }
 
@@ -552,7 +595,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     let ds = GameInstance.GetDelaySystem(gi);
 
     if stage == 1 {
-      npc.UnsetIndividualTimeDilation();
+      npc.UnsetIndividualTimeDilation(n"None");
       StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Invulnerable");
       let finishApp = FashionHouseSystem.GetFinishCName(m.finishIndex);
       if NotEquals(npc.GetCurrentAppearanceName(), finishApp) {
@@ -636,7 +679,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
-      npc.UnsetIndividualTimeDilation();
+      npc.UnsetIndividualTimeDilation(n"None");
       let ts = GameInstance.GetTransactionSystem(gi);
       let tid = TDBID.Create(itemStr);
       let itemID = ItemID.FromTDBID(tid);
@@ -677,7 +720,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
-      npc.UnsetIndividualTimeDilation();
+      npc.UnsetIndividualTimeDilation(n"None");
       GameInstance.GetTransactionSystem(gi).RemoveItemFromSlot(npc, slotID);
       m.applyToken += 1;
       GameInstance.GetDelaySystem(gi).DelayCallback(
