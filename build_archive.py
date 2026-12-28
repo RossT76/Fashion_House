@@ -154,7 +154,13 @@ def main():
     add_box_collider("01_Collisions / FH_Cabinet_2", (-2330.64, 11.21, 14.14), (0.68, 0.39, 1.3))
     add_box_collider("01_Collisions / FH_Cabinet_3", (-2327.44, 11.21, 14.14), (0.68, 0.39, 1.3))
     add_box_collider("01_Collisions / FH_Cabinet_West", (-2336.36, 28.925, 14.14), (0.56, 1.575, 1.3))
-    add_box_collider("01_Collisions / FH_Cabinet_East", (-2322.48, 27.75, 14.14), (0.56, 1.55, 1.3))
+    add_box_collider("01_Collisions / FH_Cabinet_East", (-2322.33, 27.43, 14.14), (0.41, 0.69, 1.3))
+    add_box_collider("01_Collisions / FH_Bath_West", (-2324.81, 30.32, 14.84), (0.11, 1.5, 2.0))
+    add_box_collider("01_Collisions / FH_Bath_South_W", (-2324.705, 28.93, 14.84), (0.215, 0.11, 2.0))
+    add_box_collider("01_Collisions / FH_Bath_South_E", (-2322.495, 28.93, 14.84), (0.575, 0.11, 2.0))
+    add_box_collider("01_Collisions / FH_Bath_Toilet", (-2322.33, 31.5, 13.105), (0.22, 0.3, 0.265))
+    add_box_collider("01_Collisions / FH_Bath_Basin", (-2322.23, 29.75, 13.28), (0.29, 0.65, 0.44))
+    add_box_collider("01_Collisions / FH_Bath_Glass", (-2323.45, 31.125, 13.89), (0.03, 0.675, 1.05))
     add_box_collider("01_Collisions / FH_Sofa", (-2330.92, 28.025, 13.09), (1.76, 0.425, 0.25))
     add_box_collider("01_Collisions / FH_Table", (-2330.92, 29.65, 13.05), (0.68, 0.68, 0.21))
     add_box_collider("01_Collisions / FH_Sofa_Back_1", (-2322.385, 18.6, 13.09), (0.465, 0.93, 0.25))
@@ -207,10 +213,17 @@ def main():
         ("FH_Light_Show_A3", (-2331.2, 23.1, 16.5), 800.0, 8.0),
         ("FH_Light_Show_B2", (-2325.4, 18.5, 16.5), 900.0, 8.0),
         ("FH_Light_Show_B3", (-2325.4, 23.1, 16.5), 900.0, 8.0),
-        ("FH_Light_Desk", (-2327.0, 14.3, 15.35), 500.0, 6.0),
+        ("FH_Light_Desk_Lamp_1", (-2327.0, 13.6, 15.68), 250.0, 5.0),
+        ("FH_Light_Desk_Lamp_2", (-2327.0, 15.0, 15.68), 250.0, 5.0),
+        ("FH_Light_Strip_S1", (-2332.24, 11.15, 14.8), 120.0, 3.0),
+        ("FH_Light_Strip_S2", (-2329.04, 11.15, 14.8), 120.0, 3.0),
+        ("FH_Light_Strip_N1", (-2326.7, 25.43, 14.8), 120.0, 3.0),
+        ("FH_Light_Strip_N2", (-2323.7, 25.43, 14.8), 120.0, 3.0),
         ("FH_Light_Fit_1", (-2334.9, 28.8, 16.5), 700.0, 7.0),
         ("FH_Light_Fit_2", (-2330.92, 28.8, 16.5), 800.0, 8.0),
-        ("FH_Light_Fit_3", (-2325.0, 28.8, 16.5), 700.0, 7.0),
+        ("FH_Light_Fit_3", (-2324.2, 27.4, 16.5), 600.0, 6.0),
+        ("FH_Light_Bath", (-2323.0, 30.1, 15.35), 450.0, 4.0),
+        ("FH_Light_Basin", (-2322.35, 29.75, 15.0), 120.0, 2.5),
         ("FH_Light_Stage", (-2330.92, 32.2, 16.4), 1100.0, 8.0),
         ("FH_Light_Window_1", (-2336.0, 17.7, 15.72), 150.0, 4.0),
         ("FH_Light_Window_2", (-2336.0, 19.5, 15.72), 150.0, 4.0),

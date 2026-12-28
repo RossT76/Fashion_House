@@ -88,6 +88,17 @@
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
 - Nothing else changed from 0.9.0. Package: `release\FashionHouse_v0.9.1.zip`
 
+## 0.9.2: bathroom, posher door and light fixes (28 Dec, built by Claude, not yet tested in game)
+- **Use 0.9.2 for all testing.** Gemini and Claude both released a "0.9.1". The zip in `release` is Gemini's (it does include the strip light removal). Next version from either of us: 0.9.3
+- Scripts are Gemini's 0.9.1 scripts. Only `FashionHouse_Door.reds` changed: `IsFashionHouseDoor()` now covers the entrance and the bathroom door. Compiled against the game's scripts plus the mods these scripts use: no errors in Fashion House files
+- **Entrance door:** still `single_door_hinged.ent`, node ref unchanged, now with appearance `doors_single_kitsch_h_hinged` (solid, panelled, bar handle, wide frame; was `doors_single_glass`). Real colours not seen yet
+- **Gap beside the door closed:** the opening in the inside wall was wider than the door frame. Opening is now y 14.075 to 15.65, top z 15.37 (`DS, DN, DT` in `layout.py`); frame outer edge y 14.031 to 15.693, top z 15.406
+- **Wall strips:** `neokitsch_lamp_e` glows only on its local -Y side when seen from over 3 m. All four were back to front; now turned to face the room
+- **Desk pendants:** shared one light; each has its own now. Each wall strip also has a soft light
+- **Bathroom** in the fitting room's north-east corner: x -2324.92 to -2321.92, y 28.82 to 31.82, ceiling z 15.64. White marble, black marble floor, toilet, basin, tap, mirror, glass shower, towel. Frosted glass door at (-2323.10, 28.93, 12.83), node ref `$/fashion_house/bathroom_door`. Nothing in it works (decoration), apart from the door
+- Fitting room: cabinet and one ceiling panel moved, changing screens now in the north-west
+- Checked: file packed and read back the same (232 nodes, 2 doors), views rendered outside the game, door swing clears the shower and basin
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
@@ -96,7 +107,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.1: menu clicks, outfits saved after a restart, new rooms, lights
+- Test 0.9.2: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
