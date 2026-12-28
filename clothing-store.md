@@ -113,6 +113,14 @@
 - **Fix (`FashionHouse_Preview.reds`):** `DraftEquipItem` now unfreezes first and schedules Stage 2 (`AddItemToSlot`) `0.05 s` later so the NPC is running at `1.0x` time when garments attach, with `FTLog` if `AddItemToSlot` ever returns `false`
 - Compiled cleanly (0 errors, 0 warnings); `release\FashionHouse_v0.9.17.zip` pushed to GitHub
 
+## 0.9.19: mannequin gender tags put back (28 Dec, built by Claude on Gemini's 0.9.18, not yet tested in game)
+- In game with 0.9.17: menu shows 5 equipped, dummy bare. The 22:31 session's gamelog has no "AddItemToSlot failed" line, so the slots probably accept the items and the garments are not drawn
+- **Likely cause (not proven):** `make_game_files.py` emptied `visualTags` on every mannequin appearance. Base-game nightlife people carry `Male` or `Female` (65 of 65 men, 78 of 79 women) and `Average`. Garments pick a male or female version, so with no gender tag the game may find no version to draw
+- **Fix:** all 8 appearances now have `Male`/`Female` + `Average`. Only the two `.app` files changed; the other 10 files are byte-identical. The `.ent` matches the stock one apart from its appearance list and default
+- **Log lines** (CET `gamelog.log`): Stage2 now shows `gender=`, Stage3 shows `garment=` (the garment's appearance name)
+- If still bare: read those lines first. `attached=true` with an empty gender or garment name means the version choice still fails; `attached=false` means the item never arrived
+- **Every build must use** `mannequins\FashionHouse_Mannequins.archive`, md5 `b889b9eac656891aee1ba96b055b4a71`
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay

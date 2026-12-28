@@ -408,7 +408,7 @@ public class FHPreviewSystem extends ScriptableSystem {
               ts.RemoveItemFromSlot(npc, e.slotID);
               let gave = ts.GiveItem(npc, itemID, 1);
               let ok = ts.AddItemToSlot(npc, e.slotID, itemID);
-              FTLog(s"[FashionHouse] Stage2 slots=\(ArraySize(recSlots)) item=\(e.itemStr) slot=\(e.slotStr) gave=\(gave) add=\(ok)");
+              FTLog(s"[FashionHouse] Stage2 gender=\(NameToString(npc.GetResolvedGenderName())) slots=\(ArraySize(recSlots)) item=\(e.itemStr) slot=\(e.slotStr) gave=\(gave) add=\(ok)");
             };
           };
         };
@@ -420,8 +420,11 @@ public class FHPreviewSystem extends ScriptableSystem {
     if stage == 3 {
       let retried = false;
       for e in this.m_draftEntries {
-        let attached = IsDefined(ts.GetItemInSlot(npc, e.slotID));
-        FTLog(s"[FashionHouse] Stage3 slot=\(e.slotStr) attached=\(attached)");
+        let itemObj = ts.GetItemInSlot(npc, e.slotID);
+        let attached = IsDefined(itemObj);
+        // The garment appearance name shows whether the game picked a male/female version
+        let itemApp = attached ? NameToString(itemObj.GetCurrentAppearanceName()) : "-";
+        FTLog(s"[FashionHouse] Stage3 slot=\(e.slotStr) attached=\(attached) garment=\(itemApp)");
         if !attached {
           let tid = TDBID.Create(e.itemStr);
           if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {

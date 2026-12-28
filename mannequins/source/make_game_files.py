@@ -48,7 +48,7 @@ for g,(s,bn,hn) in T.items():
         if 'cookedAppearanceData' in v: v['cookedAppearanceData']=rp_none=copy.deepcopy(v['cookedAppearanceData']); 
         v['meshProxy']={"DepotPath":{"$type":"ResourcePath","$storage":"uint64","$value":"0"},"Flags":"Soft"}
         a=copy.deepcopy(d0); a['name']=cn(f); a['partsValues']=[];a['partsOverrides']=[];a['partsMasks']=[]; a['resolvedDependencies']=[rp(D+f'fh_mannequin_{g}_{p}.mesh','Soft') for p in('body','head')]; a['looseDependencies']=[]
-        a['proxyMesh']={"DepotPath":{"$type":"ResourcePath","$storage":"uint64","$value":"0"},"Flags":"Soft"}; a['visualTags']={"$type":"redTagList","tags":[]}; a['inheritedVisualTags']={"$type":"redTagList","tags":[]}
+        a['proxyMesh']={"DepotPath":{"$type":"ResourcePath","$storage":"uint64","$value":"0"},"Flags":"Soft"}; a['visualTags']={"$type":"redTagList","tags":[cn('Female' if g=='female' else 'Male'),cn('Average')]}; a['inheritedVisualTags']={"$type":"redTagList","tags":[]}
         a['parametersBuffer']={"$type":"entEntityParametersBuffer","parameterBuffers":[]}
         P=a['compiledData']['Data']; P['Chunks']=[B,H,v]; P['CruidDict']={str(j):x['id'] for j,x in enumerate(P['Chunks'])}
         a['compiledData']['BufferId']=str(500+i)
