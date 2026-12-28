@@ -1,340 +1,342 @@
-# Fashion House - Downtown Personal Stylist Studio (game 2.51)
-streaming:
-  blocks:
-  - fashion_house\all.streamingblock
-  sectors:
-    - path: base\worlds\03_night_city\_compiled\default\exterior_-37_0_0_0.streamingsector
-      expectedNodes: 568
-      nodeDeletions:
-        - index: 266
-          type: worldEntityNode
-          debugName: ''
-          resource: base\gameplay\devices\doors\final\single_door_decorative.ent
-          nodeRef: ''
-          position:
-            x: -2336.466
-            'y': 15.612
-            z: 12.826
-          orientation:
-            i: 0
-            j: 0
-            k: 0.70710678
-            r: 0.70710678
-        - index: 268
-          type: worldEntityNode
-          debugName: ''
-          resource: base\gameplay\devices\doors\final\single_door_decorative.ent
-          nodeRef: ''
-          position:
-            x: -2336.2312
-            'y': 14.114378
-            z: 13.0388098
-          orientation:
-            i: 0
-            j: 0
-            k: -0.70710678
-            r: 0.70710678
-        - index: 317
-          type: worldCookedStaticMeshNode
-          resource: base\environment\vegetation\furniture\terrarium\terr_epiphyte_a.mesh
-          position:
-            x: -2335.013916
-            'y': 20.893400
-            z: 13.679515
-        - index: 332
-          type: worldCookedStaticMeshNode
-          resource: base\environment\vegetation\furniture\terrarium\terr__branch.mesh
-          position:
-            x: -2335.691650
-            'y': 20.510954
-            z: 13.547435
-        - index: 337
-          type: worldCookedStaticMeshNode
-          resource: base\environment\architecture\megabuilding\megabuilding_interior\apartments\vs_apartment\vs_apartment_dimmed_glass_test.mesh
-          position:
-            x: -2335.966797
-            'y': 22.781462
-            z: 14.498601
-        - index: 365
-          type: worldCookedStaticMeshNode
-          resource: base\environment\vegetation\furniture\terrarium\terr__rock.mesh
-          position:
-            x: -2335.299072
-            'y': 21.462126
-            z: 13.333307
-        - index: 366
-          type: worldCookedStaticMeshNode
-          resource: base\environment\vegetation\jungle\asplenium\terr_asplenium.mesh
-          position:
-            x: -2334.989258
-            'y': 20.369352
-            z: 13.521332
-        - index: 374
-          type: worldCookedStaticMeshNode
-          resource: base\environment\vegetation\furniture\terrarium\terr__wood_biglog.mesh
-          position:
-            x: -2335.174561
-            'y': 20.817717
-            z: 13.414139
-        - index: 376
-          type: worldCookedStaticMeshNode
-          resource: base\environment\vegetation\grass\malva\malva_round_big.mesh
-          position:
-            x: -2335.293701
-            'y': 22.343258
-            z: 13.501152
-        - index: 381
-          type: worldCookedStaticMeshNode
-          resource: base\environment\vegetation\grass\malva\malva_round_big.mesh
-          position:
-            x: -2335.431885
-            'y': 21.854029
-            z: 13.486895
-        - index: 492
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_pipe_cover_a_l100_base_a.mesh
-          position:
-            x: -2334.558594
-            'y': 22.810028
-            z: 14.374771
-          expectedInstances: 8
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-            - 3
-            - 4
-            - 5
-            - 6
-            - 7
-        - index: 493
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\common\catwalk\catwalk_c_cover_corner_concave.mesh
-          position:
-            x: -2336.168945
-            'y': 23.038467
-            z: 13.301407
-          expectedInstances: 4
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-            - 3
-        - index: 494
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_pipe_cover_a_h200_l100.mesh
-          position:
-            x: -2334.546143
-            'y': 22.820526
-            z: 13.557640
-          expectedInstances: 8
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-            - 3
-            - 4
-            - 5
-            - 6
-            - 7
-        - index: 495
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_railing_a_bottom_w40_l300_glass_a_end_left.mesh
-          position:
-            x: -2334.551270
-            'y': 19.876068
-            z: 13.397644
-          expectedInstances: 2
-          instanceDeletions:
-            - 0
-            - 1
-        - index: 496
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_pipe_cover_a_l100_base_a.mesh
-          position:
-            x: -2334.559082
-            'y': 22.810028
-            z: 14.414772
-          expectedInstances: 12
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-            - 3
-            - 4
-            - 5
-            - 6
-            - 7
-            - 8
-            - 9
-            - 10
-            - 11
-        - index: 497
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\common\int\int_nkt_apartment_a\int_nkt_apartment_a_neon_light_l300_aa.mesh
-          position:
-            x: -2334.470947
-            'y': 19.827972
-            z: 14.358330
-          expectedInstances: 8
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-            - 3
-            - 4
-            - 5
-            - 6
-            - 7
-        - index: 498
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\common\catwalk\catwalk_c_cover_ad.mesh
-          position:
-            x: -2336.175781
-            'y': 22.155762
-            z: 13.301407
-          expectedInstances: 2
-          instanceDeletions:
-            - 0
-            - 1
-        - index: 499
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_railing_a_bottom_w40_l300_glass_a_end_right.mesh
-          position:
-            x: -2334.552002
-            'y': 21.320160
-            z: 13.397644
-          expectedInstances: 4
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-            - 3
-        - index: 500
-          type: worldInstancedMeshNode
-          resource: base\environment\vegetation\furniture\terrarium\terr__wood_log.mesh
-          position:
-            x: -2334.833496
-            'y': 20.292572
-            z: 13.523994
-          expectedInstances: 2
-          instanceDeletions:
-            - 0
-            - 1
-        - index: 503
-          type: worldInstancedMeshNode
-          resource: base\environment\vegetation\jungle\morus\terr_morus_short.mesh
-          position:
-            x: -2335.428223
-            'y': 22.049286
-            z: 13.521332
-          expectedInstances: 25
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-            - 3
-            - 4
-            - 5
-            - 6
-            - 7
-            - 8
-            - 9
-            - 10
-            - 11
-            - 12
-            - 13
-            - 14
-            - 15
-            - 16
-            - 17
-            - 18
-            - 19
-            - 20
-            - 21
-            - 22
-            - 23
-            - 24
-        - index: 511
-          type: worldInstancedMeshNode
-          resource: base\environment\vegetation\furniture\terrarium\terr_philodendron.mesh
-          position:
-            x: -2334.911865
-            'y': 21.262787
-            z: 13.555374
-          expectedInstances: 2
-          instanceDeletions:
-            - 0
-            - 1
-        - index: 518
-          type: worldInstancedMeshNode
-          resource: base\environment\vegetation\furniture\moss\moss_bottom_plane.mesh
-          position:
-            x: -2335.252441
-            'y': 20.663666
-            z: 13.498734
-          expectedInstances: 3
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-        - index: 519
-          type: worldInstancedMeshNode
-          resource: base\environment\vegetation\grass\malva\malva_line_big.mesh
-          position:
-            x: -2335.445557
-            'y': 21.287811
-            z: 13.532440
-          expectedInstances: 2
-          instanceDeletions:
-            - 0
-            - 1
-        - index: 544
-          type: worldInstancedMeshNode
-          resource: base\environment\architecture\city_center\corporate_plaza\cct_cpz_building_a_a_side_cover_3m.mesh
-          position:
-            x: -2333.606201
-            'y': 25.297089
-            z: 15.999939
-          expectedInstances: 4
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-            - 3
-        - index: 529
-          type: worldInstancedMeshNode
-          expectedInstances: 3
-          instanceDeletions:
-            - 0
-            - 1
-            - 2
-    - path: base\worlds\03_night_city\_compiled\default\exterior_-19_0_0_1.streamingsector
-      expectedNodes: 970
-      nodeDeletions:
-        - index: 157
-          type: worldEntityProxyMeshNode
-        - index: 158
-          type: worldEntityProxyMeshNode
-    - path: base\worlds\03_night_city\_compiled\default\exterior_-3_0_0_4.streamingsector
-      expectedNodes: 430
-      nodeDeletions:
-        - index: 153
-          type: worldStaticOccluderMeshNode
-        - index: 148
-          type: worldStaticOccluderMeshNode
-        - index: 401
-          type: worldInstancedOccluderNode
-        - index: 416
-          type: worldInstancedOccluderNode
-    - path: base\worlds\03_night_city\_compiled\default\exterior_-3_-1_0_4.streamingsector
-      expectedNodes: 696
-      nodeDeletions:
-        - index: 303
-          type: worldStaticOccluderMeshNode
-        - index: 244
-          type: worldStaticOccluderMeshNode
-resource:
-  patch:
-    fashion_house\custom_devices.devices:
-    - base\worlds\03_night_city\_compiled\default\03_night_city.devices
+# Fashion House - Downtown Personal Stylist Studio (game 2.51)
+streaming:
+  blocks:
+  - fashion_house\all.streamingblock
+  sectors:
+    - path: base\worlds\03_night_city\_compiled\default\exterior_-37_0_0_0.streamingsector
+      expectedNodes: 568
+      nodeDeletions:
+        - index: 39
+          type: worldStaticLightNode
+        - index: 266
+          type: worldEntityNode
+          debugName: ''
+          resource: base\gameplay\devices\doors\final\single_door_decorative.ent
+          nodeRef: ''
+          position:
+            x: -2336.466
+            'y': 15.612
+            z: 12.826
+          orientation:
+            i: 0
+            j: 0
+            k: 0.70710678
+            r: 0.70710678
+        - index: 268
+          type: worldEntityNode
+          debugName: ''
+          resource: base\gameplay\devices\doors\final\single_door_decorative.ent
+          nodeRef: ''
+          position:
+            x: -2336.2312
+            'y': 14.114378
+            z: 13.0388098
+          orientation:
+            i: 0
+            j: 0
+            k: -0.70710678
+            r: 0.70710678
+        - index: 317
+          type: worldCookedStaticMeshNode
+          resource: base\environment\vegetation\furniture\terrarium\terr_epiphyte_a.mesh
+          position:
+            x: -2335.013916
+            'y': 20.893400
+            z: 13.679515
+        - index: 332
+          type: worldCookedStaticMeshNode
+          resource: base\environment\vegetation\furniture\terrarium\terr__branch.mesh
+          position:
+            x: -2335.691650
+            'y': 20.510954
+            z: 13.547435
+        - index: 337
+          type: worldCookedStaticMeshNode
+          resource: base\environment\architecture\megabuilding\megabuilding_interior\apartments\vs_apartment\vs_apartment_dimmed_glass_test.mesh
+          position:
+            x: -2335.966797
+            'y': 22.781462
+            z: 14.498601
+        - index: 365
+          type: worldCookedStaticMeshNode
+          resource: base\environment\vegetation\furniture\terrarium\terr__rock.mesh
+          position:
+            x: -2335.299072
+            'y': 21.462126
+            z: 13.333307
+        - index: 366
+          type: worldCookedStaticMeshNode
+          resource: base\environment\vegetation\jungle\asplenium\terr_asplenium.mesh
+          position:
+            x: -2334.989258
+            'y': 20.369352
+            z: 13.521332
+        - index: 374
+          type: worldCookedStaticMeshNode
+          resource: base\environment\vegetation\furniture\terrarium\terr__wood_biglog.mesh
+          position:
+            x: -2335.174561
+            'y': 20.817717
+            z: 13.414139
+        - index: 376
+          type: worldCookedStaticMeshNode
+          resource: base\environment\vegetation\grass\malva\malva_round_big.mesh
+          position:
+            x: -2335.293701
+            'y': 22.343258
+            z: 13.501152
+        - index: 381
+          type: worldCookedStaticMeshNode
+          resource: base\environment\vegetation\grass\malva\malva_round_big.mesh
+          position:
+            x: -2335.431885
+            'y': 21.854029
+            z: 13.486895
+        - index: 492
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_pipe_cover_a_l100_base_a.mesh
+          position:
+            x: -2334.558594
+            'y': 22.810028
+            z: 14.374771
+          expectedInstances: 8
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            - 7
+        - index: 493
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\common\catwalk\catwalk_c_cover_corner_concave.mesh
+          position:
+            x: -2336.168945
+            'y': 23.038467
+            z: 13.301407
+          expectedInstances: 4
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+            - 3
+        - index: 494
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_pipe_cover_a_h200_l100.mesh
+          position:
+            x: -2334.546143
+            'y': 22.820526
+            z: 13.557640
+          expectedInstances: 8
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            - 7
+        - index: 495
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_railing_a_bottom_w40_l300_glass_a_end_left.mesh
+          position:
+            x: -2334.551270
+            'y': 19.876068
+            z: 13.397644
+          expectedInstances: 2
+          instanceDeletions:
+            - 0
+            - 1
+        - index: 496
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_pipe_cover_a_l100_base_a.mesh
+          position:
+            x: -2334.559082
+            'y': 22.810028
+            z: 14.414772
+          expectedInstances: 12
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            - 7
+            - 8
+            - 9
+            - 10
+            - 11
+        - index: 497
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\common\int\int_nkt_apartment_a\int_nkt_apartment_a_neon_light_l300_aa.mesh
+          position:
+            x: -2334.470947
+            'y': 19.827972
+            z: 14.358330
+          expectedInstances: 8
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            - 7
+        - index: 498
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\common\catwalk\catwalk_c_cover_ad.mesh
+          position:
+            x: -2336.175781
+            'y': 22.155762
+            z: 13.301407
+          expectedInstances: 2
+          instanceDeletions:
+            - 0
+            - 1
+        - index: 499
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\common\int\int_mlt_jp_arasaka_a\int_mlt_jp_arasaka_a_railing_a_bottom_w40_l300_glass_a_end_right.mesh
+          position:
+            x: -2334.552002
+            'y': 21.320160
+            z: 13.397644
+          expectedInstances: 4
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+            - 3
+        - index: 500
+          type: worldInstancedMeshNode
+          resource: base\environment\vegetation\furniture\terrarium\terr__wood_log.mesh
+          position:
+            x: -2334.833496
+            'y': 20.292572
+            z: 13.523994
+          expectedInstances: 2
+          instanceDeletions:
+            - 0
+            - 1
+        - index: 503
+          type: worldInstancedMeshNode
+          resource: base\environment\vegetation\jungle\morus\terr_morus_short.mesh
+          position:
+            x: -2335.428223
+            'y': 22.049286
+            z: 13.521332
+          expectedInstances: 25
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            - 7
+            - 8
+            - 9
+            - 10
+            - 11
+            - 12
+            - 13
+            - 14
+            - 15
+            - 16
+            - 17
+            - 18
+            - 19
+            - 20
+            - 21
+            - 22
+            - 23
+            - 24
+        - index: 511
+          type: worldInstancedMeshNode
+          resource: base\environment\vegetation\furniture\terrarium\terr_philodendron.mesh
+          position:
+            x: -2334.911865
+            'y': 21.262787
+            z: 13.555374
+          expectedInstances: 2
+          instanceDeletions:
+            - 0
+            - 1
+        - index: 518
+          type: worldInstancedMeshNode
+          resource: base\environment\vegetation\furniture\moss\moss_bottom_plane.mesh
+          position:
+            x: -2335.252441
+            'y': 20.663666
+            z: 13.498734
+          expectedInstances: 3
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+        - index: 519
+          type: worldInstancedMeshNode
+          resource: base\environment\vegetation\grass\malva\malva_line_big.mesh
+          position:
+            x: -2335.445557
+            'y': 21.287811
+            z: 13.532440
+          expectedInstances: 2
+          instanceDeletions:
+            - 0
+            - 1
+        - index: 544
+          type: worldInstancedMeshNode
+          resource: base\environment\architecture\city_center\corporate_plaza\cct_cpz_building_a_a_side_cover_3m.mesh
+          position:
+            x: -2333.606201
+            'y': 25.297089
+            z: 15.999939
+          expectedInstances: 4
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+            - 3
+        - index: 529
+          type: worldInstancedMeshNode
+          expectedInstances: 3
+          instanceDeletions:
+            - 0
+            - 1
+            - 2
+    - path: base\worlds\03_night_city\_compiled\default\exterior_-19_0_0_1.streamingsector
+      expectedNodes: 970
+      nodeDeletions:
+        - index: 157
+          type: worldEntityProxyMeshNode
+        - index: 158
+          type: worldEntityProxyMeshNode
+    - path: base\worlds\03_night_city\_compiled\default\exterior_-3_0_0_4.streamingsector
+      expectedNodes: 430
+      nodeDeletions:
+        - index: 153
+          type: worldStaticOccluderMeshNode
+        - index: 148
+          type: worldStaticOccluderMeshNode
+        - index: 401
+          type: worldInstancedOccluderNode
+        - index: 416
+          type: worldInstancedOccluderNode
+    - path: base\worlds\03_night_city\_compiled\default\exterior_-3_-1_0_4.streamingsector
+      expectedNodes: 696
+      nodeDeletions:
+        - index: 303
+          type: worldStaticOccluderMeshNode
+        - index: 244
+          type: worldStaticOccluderMeshNode
+resource:
+  patch:
+    fashion_house\custom_devices.devices:
+    - base\worlds\03_night_city\_compiled\default\03_night_city.devices
