@@ -5,7 +5,7 @@
 > **Working Blender file:** `N:\Mods\Cyberpunk 2077\Fashion House\blender\ClothingStore.blend`  
 > **Build log & test notes:** `clothing-store.md`  
 > **Phase 0 technical audit:** `phase0-findings.md`  
-> **Last updated:** 28 Dec 2026 (aligned to v0.8.4)
+> **Last updated:** 28 Dec 2026 (room rules aligned to v0.8.5)
 
 ---
 
@@ -34,7 +34,7 @@ To avoid overwriting each other’s work across sessions:
 
 ### Hard Technical Rules (Everyone)
 1. **EP1 sectors first:** Always take `expectedNodes` and deletion indices from `archive\pc\ep1\ep1_1_nightcity.archive` (never `basegame_3_nightcity.archive` when EP1 contains the sector).
-2. **Room boundary:** Keep the studio interior **west of `X = -2323.0`** so the alley weapon vending kiosk never clips inside.
+2. **Room boundary (changed in 0.8.5):** Keep the notch `x -2324.92 to -2321.92, y 10.82 to 16.82` empty for the back-street shop. The full outline is in the 0.8.5 section of `clothing-store.md`.
 3. **No hotkeys for consoles:** All console styling triggers through in-world `[F]` interaction at the 4 Display Control Consoles.
 4. **Compile before packaging:** Run `N:\Mods\Tools\redscript\Check-Redscript.bat` (0 errors) before building any Vortex-ready `.zip` in `release\`.
 5. **VRAM & stability budget (< 12 GB):** Never preload all catalog textures or spawn excess models at once. Lazy-load clothing preview icons for visible rows/pages only and cap texture/model memory.

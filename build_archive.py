@@ -18,18 +18,20 @@ OUT_ARCHIVE_DIR = os.path.join(BASE_DIR, "archive_build", "out")
 
 
 def euler_deg_to_quat(roll_deg, pitch_deg, yaw_deg):
-    # Cyberpunk / World Builder Euler (roll=X, pitch=Y, yaw=Z) intrinsic ZYX
-    r = math.radians(roll_deg) * 0.5
+    # World Builder / REDengine angles: Yaw(Z) * Pitch(X) * Roll(Y), same as blender_bridge.wb_euler_to_quat.
+    # (Before 0.8.5 pitch and roll were swapped here, which made tilted pieces lean sideways.)
     p = math.radians(pitch_deg) * 0.5
+    r = math.radians(roll_deg) * 0.5
     y = math.radians(yaw_deg) * 0.5
-    cr, sr = math.cos(r), math.sin(r)
     cp, sp = math.cos(p), math.sin(p)
+    cr, sr = math.cos(r), math.sin(r)
     cy, sy = math.cos(y), math.sin(y)
-    qw = cr * cp * cy + sr * sp * sy
-    qx = sr * cp * cy - cr * sp * sy
-    qy = cr * sp * cy + sr * cp * sy
-    qz = cr * cp * sy - sr * sp * cy
-    return {"i": qx, "j": qy, "k": qz, "r": qw}
+    return {
+        "i": cy * sp * cr - sy * cp * sr,
+        "j": cy * cp * sr + sy * sp * cr,
+        "k": sy * cp * cr + cy * sp * sr,
+        "r": cy * cp * cr - sy * sp * sr,
+    }
 
 
 def fnv1a64(s: str) -> str:
@@ -81,7 +83,7 @@ def main():
     out_devices = []
     next_buf_id = 1
 
-    def add_box_collider(label, pos, half_size):
+    def add_box_collider(label, pos, half_size, yaw=0.0):
         nonlocal next_buf_id
         n = copy.deepcopy(coll_tpl)
         n["Data"]["debugName"]["$value"] = label
@@ -94,7 +96,7 @@ def main():
             "y": {"$type": "FixedPoint", "Bits": int(round(pos[1] * 131072.0))},
             "z": {"$type": "FixedPoint", "Bits": int(round(pos[2] * 131072.0))},
         }
-        actor["Orientation"] = {"$type": "Quaternion", "i": 0, "j": 0, "k": 0, "r": 1}
+        actor["Orientation"] = {"$type": "Quaternion", "i": 0, "j": 0, "k": math.sin(math.radians(yaw) / 2), "r": math.cos(math.radians(yaw) / 2)}
         shape = actor["Shapes"][0]
         shape["Size"] = {"$type": "Vector3", "X": half_size[0], "Y": half_size[1], "Z": half_size[2]}
         shape["Rotation"] = {"$type": "Quaternion", "i": 0, "j": 0, "k": 0, "r": 1}
@@ -126,13 +128,41 @@ def main():
         }
         out_nd.append(nd)
 
-    # 0. Solid studio collision boxes (floor, fitting podium, walls, ceiling)
-    add_box_collider("01_Collisions / FH_Floor",      (-2330.11, 18.32, 12.59), (7.31, 8.0, 0.25))
-    add_box_collider("01_Collisions / FH_Stage",      (-2326.50, 18.30, 12.95), (1.5, 1.5, 0.11))
-    add_box_collider("01_Collisions / FH_Wall_North", (-2330.11, 26.02, 14.84), (7.31, 0.2, 2.2))
-    add_box_collider("01_Collisions / FH_Wall_South", (-2330.11, 10.62, 14.84), (7.31, 0.2, 2.2))
-    add_box_collider("01_Collisions / FH_Wall_East",  (-2322.8, 18.32, 14.84), (0.2, 8.0, 2.2))
-    add_box_collider("01_Collisions / FH_Ceiling",    (-2330.11, 18.32, 17.09), (7.31, 8.0, 0.25))
+    # 0. Solid collision boxes: centre, half size, turn in degrees (layout 0.8.5)
+    add_box_collider("01_Collisions / FH_Floor_S", (-2331.07, 13.57, 12.59), (6.35, 3.25, 0.25))
+    add_box_collider("01_Collisions / FH_Ceiling_S", (-2331.07, 13.57, 17.09), (6.35, 3.25, 0.25))
+    add_box_collider("01_Collisions / FH_Floor_M", (-2329.47, 21.36, 12.59), (7.95, 4.54, 0.25))
+    add_box_collider("01_Collisions / FH_Ceiling_M", (-2329.47, 21.36, 17.09), (7.95, 4.54, 0.25))
+    add_box_collider("01_Collisions / FH_Floor_N", (-2329.42, 30.55, 12.59), (7.9, 4.65, 0.25))
+    add_box_collider("01_Collisions / FH_Ceiling_N", (-2329.42, 30.55, 17.09), (7.9, 4.65, 0.25))
+    add_box_collider("01_Collisions / FH_Wall_South", (-2331.07, 10.62, 14.84), (6.35, 0.2, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Notch_West", (-2324.72, 13.62, 14.84), (0.2, 3.2, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Notch_North", (-2323.22, 16.62, 14.84), (1.7, 0.2, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Back", (-2321.72, 24.32, 14.84), (0.2, 7.9, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Mid_W", (-2335.12, 25.9, 14.84), (1.8, 0.14, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Mid_E", (-2325.22, 25.9, 14.84), (3.3, 0.14, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Fit_West", (-2337.12, 29.02, 14.84), (0.2, 2.98, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Fit_NE", (-2323.22, 32.02, 14.84), (1.7, 0.2, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Bay_N", (-2330.92, 35.02, 14.84), (3.18, 0.2, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Front_South", (-2336.46, 12.41, 14.84), (0.1, 1.59, 2.2))
+    add_box_collider("01_Collisions / FH_Wall_Bay_NW", (-2335.561, 33.461, 14.84), (2.2, 0.2, 2.2), 45.0)
+    add_box_collider("01_Collisions / FH_Wall_Bay_NE", (-2326.279, 33.461, 14.84), (2.2, 0.2, 2.2), -45.0)
+    add_box_collider("01_Collisions / FH_Stage", (-2330.92, 32.6, 12.95), (1.5, 1.5, 0.11))
+    add_box_collider("01_Collisions / FH_Desk", (-2327.025, 14.3, 13.24), (0.525, 1.6, 0.4))
+    add_box_collider("01_Collisions / FH_Desk_Return", (-2326.075, 13.025, 13.14), (0.425, 0.325, 0.3))
+    add_box_collider("01_Collisions / FH_Cabinet_1", (-2333.84, 11.21, 14.14), (0.68, 0.39, 1.3))
+    add_box_collider("01_Collisions / FH_Cabinet_2", (-2330.64, 11.21, 14.14), (0.68, 0.39, 1.3))
+    add_box_collider("01_Collisions / FH_Cabinet_3", (-2327.44, 11.21, 14.14), (0.68, 0.39, 1.3))
+    add_box_collider("01_Collisions / FH_Cabinet_West", (-2336.36, 28.925, 14.14), (0.56, 1.575, 1.3))
+    add_box_collider("01_Collisions / FH_Cabinet_East", (-2322.48, 27.75, 14.14), (0.56, 1.55, 1.3))
+    add_box_collider("01_Collisions / FH_Sofa", (-2330.92, 28.025, 13.09), (1.76, 0.425, 0.25))
+    add_box_collider("01_Collisions / FH_Table", (-2330.92, 29.65, 13.05), (0.68, 0.68, 0.21))
+    add_box_collider("01_Collisions / FH_Sofa_Back_1", (-2322.385, 18.6, 13.09), (0.465, 0.93, 0.25))
+    add_box_collider("01_Collisions / FH_Sofa_Back_2", (-2322.385, 21.75, 13.09), (0.465, 0.93, 0.25))
+    add_box_collider("01_Collisions / FH_Console_1", (-2333.75, 18.6, 13.34), (0.23, 0.23, 0.5))
+    add_box_collider("01_Collisions / FH_Console_2", (-2333.75, 20.4, 13.34), (0.23, 0.23, 0.5))
+    add_box_collider("01_Collisions / FH_Console_3", (-2333.75, 22.2, 13.34), (0.23, 0.23, 0.5))
+    add_box_collider("01_Collisions / FH_Console_4", (-2333.75, 24.0, 13.34), (0.23, 0.23, 0.5))
 
     for full_name, sp in items:
         dtype = sp.get("dataType", "")
@@ -170,15 +200,23 @@ def main():
             })
             add_entry(n, pos, quat, (1.0, 1.0, 1.0), 100.0, 85.0, full_name, fixed_hash=nhash, is_device=True)
 
-    # Add 7 bright warm studio interior lights (fitting stage, reception desk, lounge, and 4 display consoles)
+    # Room lights: each one sits under a lamp you can see (layout 0.8.5)
     studio_lights = [
-        ("FH_Light_Stage_Center", (-2326.5, 18.3, 16.0), 1200.0, 14.0),
-        ("FH_Light_Stage_Left",   (-2326.5, 14.5, 16.0), 1000.0, 12.0),
-        ("FH_Light_Stage_Right",  (-2326.5, 22.0, 16.0), 1000.0, 12.0),
-        ("FH_Light_Reception",    (-2331.2, 13.8, 16.0), 1000.0, 12.0),
-        ("FH_Light_Lounge",       (-2329.0, 23.5, 16.0),  900.0, 12.0),
-        ("FH_Light_Consoles_A",   (-2332.5, 19.5, 15.9),  900.0, 10.0),
-        ("FH_Light_Consoles_B",   (-2332.5, 23.1, 15.9),  900.0, 10.0),
+        ("FH_Light_Show_A1", (-2331.2, 13.4, 16.5), 900.0, 8.0),
+        ("FH_Light_Show_A2", (-2331.2, 18.5, 16.5), 900.0, 8.0),
+        ("FH_Light_Show_A3", (-2331.2, 23.1, 16.5), 800.0, 8.0),
+        ("FH_Light_Show_B2", (-2325.4, 18.5, 16.5), 900.0, 8.0),
+        ("FH_Light_Show_B3", (-2325.4, 23.1, 16.5), 900.0, 8.0),
+        ("FH_Light_Desk", (-2327.0, 14.3, 15.35), 500.0, 6.0),
+        ("FH_Light_Fit_1", (-2334.9, 28.8, 16.5), 700.0, 7.0),
+        ("FH_Light_Fit_2", (-2330.92, 28.8, 16.5), 800.0, 8.0),
+        ("FH_Light_Fit_3", (-2325.0, 28.8, 16.5), 700.0, 7.0),
+        ("FH_Light_Stage", (-2330.92, 32.2, 16.4), 1100.0, 8.0),
+        ("FH_Light_Window_1", (-2336.0, 17.7, 15.72), 150.0, 4.0),
+        ("FH_Light_Window_2", (-2336.0, 19.5, 15.72), 150.0, 4.0),
+        ("FH_Light_Window_3", (-2336.0, 21.3, 15.72), 150.0, 4.0),
+        ("FH_Light_Window_4", (-2336.0, 23.1, 15.72), 150.0, 4.0),
+        ("FH_Light_Window_5", (-2336.0, 24.9, 15.72), 150.0, 4.0),
     ]
     for lname, lpos, lintensity, lradius in studio_lights:
         n = copy.deepcopy(light_tpl)

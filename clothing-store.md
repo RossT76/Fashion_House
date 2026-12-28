@@ -1,6 +1,7 @@
 # Clothing store (started 27 Dec 2026)
 
 - **Mod folder:** save everything for this mod in `N:\Mods\Cyberpunk 2077\Fashion House` (user, 27 Dec). A copy of these notes goes there as `clothing-store.md`
+- **Shared working location (user, 28 Dec):** `https://github.com/RossT76/Fashion_House`, branch `main`. The mod folder above is its copy on the PC. Claude uploads through github.com in Chrome, then brings the PC copy level. Files over about 3.8 MB (`ClothingStore.blend`) are too big for that, so Gemini commits and pushes those from the PC. Gemini: run `git status` and `git pull` before starting, and push when done. Release zips and `backups` are not in the repo (`.gitignore`)
 - **Working Blender file:** `N:\Mods\Cyberpunk 2077\Fashion House\blender\ClothingStore.blend` (copied 27 Dec; the original below is kept as a backup)
 - **Spot:** x -2337.35, y 14.90, z 12.85 (Downtown, City Center)
 - **Snapshot:** `N:\Mods\Cyberpunk 2077\CP77BlenderWorldBuilder\snapshots\ClothingStore\ClothingStore.blend`, built 27 Dec, 35 m around and 18 m up and down
@@ -50,10 +51,24 @@
 - `release\FashionHouse_v0.8.3.zip` (Claude) = 0.8.2 with only those numbers corrected. In game 28 Dec: the room is whole
 - Black world behind the menu: the consoles stand inside the main occluder box, so the same fix probably cures it
 
-## 0.8.4: back wall moved in (28 Dec, built by Claude, not yet tested in game)
+## 0.8.4: back wall moved in (28 Dec, built by Claude, seen working in game; layout replaced by 0.8.5)
 - A weapon vending kiosk is built into the back of the building, facing the alley (floor z 11.0, x -2322.80 outwards, y about 9.4 to 13.7). Its two machines came through the shop's back corner
-- Back wall moved from x -2321.92 to -2323.0; last column of floor, ceiling and side walls trimmed to match, with the collision boxes; back pillars and two vases moved by the same 1.08 m. Keep the room west of x -2323.0
+- Back wall moved from x -2321.92 to -2323.0; last column of floor, ceiling and side walls trimmed to match, with the collision boxes; back pillars and two vases moved by the same 1.08 m
 - `worldbuilder\FashionHouse_v1.json`, `build_archive.py` and `archive_build` updated to match; old copies in `backups\before_0.8.4`. `blender\ClothingStore.blend` is now synced to 0.8.4 as well (all 75 static meshes updated + 3 `529` window backdrop panels hidden)
+
+## 0.8.5: new layout and working menu (28 Dec, built by Claude, not yet tested in game)
+- 0.8.4 in game 28 Dec: back corner clean, shop visible behind the menu
+- **The room is no longer a box and the "west of x -2323.0" rule is gone.** Outline (metres): showroom x -2336.92 to -2321.92, y 10.82 to 25.82, minus a notch x -2324.92 to -2321.92, y 10.82 to 16.82 left free for the back-street shop (its gate and vending kiosk). Fitting room in the empty shell to the north: y 25.82 to 31.82, with a bay out to y 34.82
+- The shell was checked: the only occluders in it are ones already deleted (153, 401), and no collision reaches inside
+- Front wall now has an inside surface at x -2336.36, with openings for the door and window. The display has a lowered ceiling (z 15.905) that the building's own spotlights sit in, and a marble front edge
+- Kit note: `int_nkt_apartment_a_wall_*_h100/h200` show only their far (+Y) side; the 4 m walls show both. `low()` in `layout.py` turns them round
+- Lights: every light sits under a visible lamp. The building's leftover display light (node 39 in `exterior_-37_0_0_0`) is deleted; it shone through a mannequin
+- Consoles moved to x -2333.75, against the display. Tablets use `tablet_d_neo_kistch` with `screen_fluff_horizontal`, because a `screen_UI` screen stays black without a device behind it
+- Collision added for desk, cabinets, sofas, table and consoles
+- `build_archive.py` had pitch and roll swapped, so tilted pieces leaned sideways. Now Yaw(Z) * Pitch(X) * Roll(Y), same as `blender_bridge.py`
+- **To change the room:** edit `layout.py`, run it, then run `build_archive.py`. Collision boxes and lights are in `build_archive.py`. Old files: `backups\before_0.8.5`. `ClothingStore.blend` matches 0.8.5
+- **Script changes (Gemini: keep these):** `FashionHousePopup.UseCursor()` returns true (Codeware shows no mouse pointer without it, so nothing could be clicked). Clicks compare `GetCurrentTarget()` with the button itself. `RedFileSystem` gives a mod its folder once per game launch and revokes it on a second request, so nothing was ever saved: all scripts now use `FHStorage.Get()` in the new `FashionHouse_Storage.reds`. After equipping, a second pass refits an item that did not attach
+- Checked with a redscript 0.5.31 compiler against the game's scripts plus the mods these scripts use: no errors in Fashion House files. Not a full check with every installed mod
 
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
@@ -63,7 +78,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.8.4: kiosk no longer shows, menu background visible
+- Test 0.8.5: menu clicks, outfits saved after a restart, new rooms, lights
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

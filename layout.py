@@ -1,0 +1,88 @@
+"""Fashion House layout 0.8.5. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
+import json,copy,math,sys
+K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
+D='base\\environment\\decoration\\'; LR=D+'furniture\\living_room\\'
+M={'wall3':K+'wall_l300_aa.mesh','wall1':K+'wall_l100_aa.mesh','low3':K+'wall_l300_h100_aa.mesh','floor6':K+'floor_l300_h600_aa.mesh','floor3':K+'floor_l300_h300_aa.mesh','floor2':K+'floor_l200_h300_aa.mesh',
+'ceil6':K+'ceiling_l300_h600_aa.mesh','ceil3':K+'ceiling_l300_h300_aa.mesh','ceil2':K+'ceiling_l200_h300_aa.mesh','pillar':K+'deco_pillar_l60_h400_aa.mesh','panel':K+'ceiling_light_l300_bb.mesh',
+'desk':D+'furniture\\office\\neokitsch_desk\\neokitsch_desk_a.mesh','chair':D+'furniture\\office\\rich_office_chair\\rich_office_chair_a.mesh','sofa':LR+'neokitsch_sofa\\neokitsch_sofa_a.mesh','sofa2':LR+'neokitsch_sofa\\neokitsch_sofa_b.mesh',
+'table':LR+'neokitsch_low_table\\neokitsch_low_table_a.mesh','cab':LR+'rich_asian_wardrobe\\rich_asian_wardrobe_01_a.mesh','cabbig':LR+'rich_asian_wardrobe\\rich_asian_wardrobe_01_d.mesh','screen':LR+'rich_asian_screen_01\\rich_asian_screen_01_a.mesh','screenb':LR+'rich_asian_screen_01\\rich_asian_screen_01_b.mesh',
+'vaseglow':D+'containers\\vases\\arasaka_vase_glow_01\\arasaka_vase_glow_01_a.mesh','vase':D+'containers\\vases\\rich_vase_large\\rich_vase_large_a.mesh','strip':D+'lighting\\residential\\neokitsch_lamp\\neokitsch_lamp_e.mesh','pendant':D+'lighting\\residential\\kitsch_hanging_lamp\\kitsch_hanging_lamp_a.mesh',
+'ped':D+'furniture\\restaurant\\konpeki_plaza_reception_desk\\konpeki_plaza_reception_desk_a.mesh','tablet':D+'electronics\\devices\\tablet\\tablet_d_neo_kistch.mesh'}
+F,C=12.84,16.84                       # floor, ceiling
+W,E,NE=-2336.92,-2321.92,-2324.92     # west edge, back wall, notch (gate shop) wall
+S,NS,N=10.82,16.82,25.82              # south wall, notch north side, line between showroom and fitting room
+NW=25.76                              # showroom side of the north wall, just in front of the building's own wall end
+B1,B2=31.82,34.82                     # fitting room north wall, end of the bay
+FRONT,POD=-2336.36,-2334.22           # inside face of shop front, room edge of the window display
+CON=-2333.75                          # consoles
+O=[]
+def P(g,name,m,x,y,z,yaw=0,s=(1,1,1),app='default',pitch=0,roll=0): O.append((g,name,M[m],x,y,z,yaw,pitch,roll,s,app))
+def low(g,name,x,y,z,yaw,l,h,app='default',sy=.1):
+    # short wall piece, face through (x,y) looking the same way as a wall3 with this yaw. Its visible side is the far one, so it is turned round.
+    a=math.radians(yaw); P(g,name,'low3',x-l*math.cos(a)-.2*sy*math.sin(a),y-l*math.sin(a)+.2*sy*math.cos(a),z,(yaw+180+180)%360-180,(l/3,sy,h),app)
+g='10_Floor_Ceiling'
+for x in(-2333.92,-2330.92,-2327.92,-2324.92,-2321.92):
+    for m,k,z in(('floor','Floor',F),('ceil','Ceiling',C)):
+        if x!=E: P(g,f'{k}_S_{x:.0f}',m+'6',x,NS,z)
+        P(g,f'{k}_M1_{x:.0f}',m+'6',x,22.82,z); P(g,f'{k}_M2_{x:.0f}',m+'3',x,N,z); P(g,f'{k}_N_{x:.0f}',m+'6',x,B1,z)
+        if W<x-3+.01 or 1:
+            if x!=E: P(g,f'{k}_Bay_{x:.0f}',m+'3',x,B2,z)
+g='11_Walls'
+for x in(-2336.92,-2333.92,-2330.92,-2327.92): P(g,f'South_{x:.0f}','wall3',x,S,F,180)
+for y in(10.82,13.82): P(g,f'Notch_West_{y:.0f}','wall3',NE,y,F,-90)
+P(g,'Notch_North','wall3',NE,NS,F,180)
+for y in(16.82,19.82,22.82,25.82,28.82): P(g,f'Back_{y:.0f}','wall3',E,y,F,-90)
+for a,y,yaw in(('Show',NW,0),('Fit',26.04,180)):
+    o=lambda l,r:(r if yaw==0 else l)
+    P(g,f'Mid_{a}_W1','wall3',o(W,-2333.92),y,F,yaw); P(g,f'Mid_{a}_W2','wall1',o(-2333.92,-2333.32),y,F,yaw,(.6,1,1))
+    P(g,f'Mid_{a}_E0','wall1',o(-2328.52,-2327.92),y,F,yaw,(.6,1,1)); P(g,f'Mid_{a}_E1','wall3',o(-2327.92,-2324.92),y,F,yaw); P(g,f'Mid_{a}_E2','wall3',o(-2324.92,E),y,F,yaw)
+for y in(28.82,31.82): P(g,f'Fit_West_{y:.0f}','wall3',W,y,F,90)
+P(g,'Fit_North_E','wall3',E,B1,F,0)
+q=2**.5
+P(g,'Bay_NW','wall3',-2333.92,B2,F,45,(q,1,1)); P(g,'Bay_NE','wall3',-2324.92,B1,F,-45,(q,1,1))
+for x in(-2330.92,-2327.92): P(g,f'Bay_N_{x:.0f}','wall3',x,B2,F,0)
+g='12_Front_Wall'
+P(g,'Front_South','wall3',FRONT,14.05,F,90,((14.05-S)/3,.1,1)); low(g,'Front_Over_Door',FRONT,15.80,15.40,90,1.75,C-15.40); P(g,'Front_Door_To_Window','wall1',FRONT,17.0,F,90,(1.2,.1,1))
+g='13_Window_Display'; L=NW-16.95
+for i in range(3):
+    P(g,f'Soffit_{i}','ceil2',POD,NW-i*L/3,15.905,0,((POD-FRONT)/2,L/9,1)); low(g,f'Fascia_{i}',POD,NW-i*L/3,15.905,90,L/3,C-15.905)
+    R=NW-16.29; low(g,f'Riser_{i}',POD,NW-i*R/3,F,90,R/3,.53,'marble')
+low(g,'Fascia_End',POD,16.95,15.905,0,POD-FRONT,C-15.905); low(g,'Riser_End',POD,16.29,F,0,POD-FRONT,.53,'marble')
+P(g,'Podium_End','floor2',POD,NW,13.42,0,(1,(NW-25.29)/3,1),'black_marble')
+g='20_Showroom'
+for i,x in enumerate((-2333.84,-2330.64,-2327.44)): P(g,f'Cabinet_{i+1}','cab',x,11.23,F)
+P(g,'Desk','desk',-2326.6,14.3,F,0); P(g,'Desk_Chair','chair',-2325.95,14.75,F,90)
+for i,y in enumerate((11.95,16.05)): P(g,f'Pillar_Desk_{i+1}','pillar',NE-.15,y,F,-90)
+for i,y in enumerate((20.1,22.8)): P(g,f'Pillar_Back_{i+1}','pillar',E-.15,y,F,-90)
+P(g,'Back_Sofa_1','sofa2',E-.5,18.6,F,90); P(g,'Back_Sofa_2','sofa2',E-.5,21.75,F,90)
+P(g,'Vase_1','vase',E-.4,17.2,F); P(g,'Vase_2','vase',E-.4,24.6,F)
+t=math.radians(35); sc=1.7
+# tablet lies face up, picture-top away from the room: turn -90, then tip -35 (yaw, pitch)
+for i in range(4):
+    y=18.6+1.8*i; top=F+1.12*.9
+    P(g,f'Console_{i+1}','ped',CON,y,F,-90,(1,1,.9))
+    P(g,f'Console_{i+1}_Stand','ped',CON-.03,y,top-.06,-90,(.6,.34,.115/1.12+.05))
+    P(g,f'Console_{i+1}_Screen','tablet',CON+.15,y,top+.02,-90,(sc,sc,sc),'screen_fluff_horizontal',-math.degrees(t))
+g='30_Fitting_Room'; SX,SY=-2330.92,32.6
+P(g,'Stage_Top','floor3',SX+1.5,SY+1.5,13.06)
+for n,x,y,yaw in(('S',SX+1.5,SY-1.5,0),('N',SX-1.5,SY+1.5,180),('W',SX-1.5,SY-1.5,-90),('E',SX+1.5,SY+1.5,90)): low(g,f'Stage_Side_{n}',x,y,F,yaw,3,.17,'marble')
+P(g,'Fit_Sofa','sofa',SX,28.0,F,0); P(g,'Fit_Table','table',SX,29.65,F)
+P(g,'Fit_Cabinet_W','cabbig',W+.58,28.93,F,-90); P(g,'Fit_Cabinet_E','cabbig',E-.58,27.75,F,90)
+P(g,'Glow_Vase_1','vaseglow',SX-2.45,32.3,F); P(g,'Glow_Vase_2','vaseglow',SX+2.25,32.3,F)
+x,y=E-.03,30.0                        # folding screen: a changing corner in the north-east
+for i,a in enumerate((18,-18,18)):
+    P(g,f'Changing_Screen_{i+1}','screen' if i%2==0 else 'screenb',x,y,F,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
+g='40_Lights'
+for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('F3',-2325.0,30.3),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
+for i,y in enumerate((13.6,15.0)): P(g,f'Desk_Pendant_{i+1}','pendant',-2327.0,y,C)
+for n,x,y in(('S1',-2332.24,S+.03),('S2',-2329.04,S+.03),('N1',-2326.7,NW-.03),('N2',-2323.7,NW-.03)): P(g,f'Wall_Strip_{n}','strip',x,y,14.0,0,(1,1,1),'gold_on')
+def apply(src,dst):
+    raw=open(src,encoding='utf-8').read(); w=json.loads(raw); old=w['childs'][0]; leaf=old['childs'][0]; door=[c for c in w['childs'] if c['name']=='02_Working_Door']
+    G={}
+    for g,n,m,x,y,z,yaw,pi,ro,s,app in O:
+        if g not in G: G[g]={**{k:copy.deepcopy(v) for k,v in old.items() if k!='childs'},'name':g,'childs':[]}
+        c=copy.deepcopy(leaf); r5=lambda v:round(v,5); c['name']='FH_'+n; c['pos']=dict(x=r5(x),y=r5(y),z=r5(z),w=0); p=c['spawnable']; p.update(spawnData=m,app=app,position=dict(c['pos']),rotation=dict(pitch=r5(pi),yaw=r5(yaw),roll=r5(ro)),scale=dict(x=r5(s[0]),y=r5(s[1]),z=r5(s[2]))); G[g]['childs'].append(c)
+    w['childs']=[G[k] for k in sorted(G)]+door; json.dump(w,open(dst,'w',encoding='utf-8'),indent=2); return w
+if __name__=='__main__':
+    a=sys.argv[1:] or [r"N:\Mods\Cyberpunk 2077\Fashion House\worldbuilder\FashionHouse_v1.json"]; apply(a[0],a[-1]); names=[q[0]+q[1] for q in O]; assert len(set(names))==len(names); print(len(O),'pieces')
