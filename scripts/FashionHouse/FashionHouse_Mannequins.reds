@@ -29,6 +29,13 @@ public class FHLookbook {
   public let entries: array<ref<FHSlotEntry>>;
 }
 
+public class FHDraftSnapshot {
+  public let isMale: Bool;
+  public let poseIndex: Int32;
+  public let finishIndex: Int32;
+  public let entries: array<ref<FHSlotEntry>>;
+}
+
 public class FHProximityCallback extends DelayCallback {
   public let m_sys: wref<FashionHouseSystem>;
 
@@ -75,6 +82,10 @@ public class FashionHouseSystem extends ScriptableSystem {
   private let m_tickRunning: Bool;
   private let m_windowActive: Bool;
   private let m_gameController: wref<inkGameController>;
+  private let m_previewActive: Bool;
+  private let m_previewIndex: Int32;
+  private let m_previewYawDeg: Float;
+  private let m_backupSnapshot: ref<FHDraftSnapshot>;
 
   public func SetGameController(ctrl: wref<inkGameController>) -> Void {
     this.m_gameController = ctrl;
@@ -189,15 +200,147 @@ public class FashionHouseSystem extends ScriptableSystem {
     return "FRONT";
   }
 
-  private func GetPoseOrientation(poseIndex: Int32) -> Quaternion {
+  private func GetPoseYawDeg(poseIndex: Int32) -> Float {
     // Base +90 deg faces West (-X) straight out the display window
     switch poseIndex {
-      case 1: return new Quaternion(0.0, 0.0, 0.8660254, 0.5000000);   // +120 deg (30 deg left)
-      case 2: return new Quaternion(0.0, 0.0, 0.5000000, 0.8660254);   // +60 deg  (30 deg right)
-      case 3: return new Quaternion(0.0, 0.0, 0.9659258, 0.2588190);   // +150 deg (profile left)
-      case 4: return new Quaternion(0.0, 0.0, 0.2588190, 0.9659258);   // +30 deg  (profile right)
+      case 1: return 120.0;
+      case 2: return 60.0;
+      case 3: return 150.0;
+      case 4: return 30.0;
     };
-    return new Quaternion(0.0, 0.0, 0.70710678, 0.70710678);           // +90 deg  (straight out window)
+    return 90.0;
+  }
+
+  private func MakeYawAngles(yawDeg: Float) -> EulerAngles {
+    let e: EulerAngles;
+    e.Yaw = yawDeg;
+    return e;
+  }
+
+  private func GetPoseOrientation(poseIndex: Int32) -> Quaternion {
+    return EulerAngles.ToQuat(this.MakeYawAngles(this.GetPoseYawDeg(poseIndex)));
+  }
+
+  private func CloneEntries(src: array<ref<FHSlotEntry>>) -> array<ref<FHSlotEntry>> {
+    let dst: array<ref<FHSlotEntry>>;
+    for e in src {
+      let copy = new FHSlotEntry();
+      copy.slotID = e.slotID;
+      copy.slotStr = e.slotStr;
+      copy.itemStr = e.itemStr;
+      ArrayPush(dst, copy);
+    };
+    return dst;
+  }
+
+  public func BeginPreviewSession(index: Int32) -> Void {
+    let m = this.GetMannequin(index);
+    if !IsDefined(m) {
+      return;
+    };
+    if this.m_previewActive && this.m_previewIndex != index {
+      this.CommitPreviewSession();
+    };
+    let snap = new FHDraftSnapshot();
+    snap.isMale = m.isMale;
+    snap.poseIndex = m.poseIndex;
+    snap.finishIndex = m.finishIndex;
+    snap.entries = this.CloneEntries(m.entries);
+    this.m_backupSnapshot = snap;
+    this.m_previewActive = true;
+    this.m_previewIndex = index;
+    this.m_previewYawDeg = -90.0; // Face East (+X) directly toward V at the console
+    this.ApplyPreviewRotation();
+  }
+
+  public func IsPreviewSessionActive() -> Bool {
+    return this.m_previewActive;
+  }
+
+  public func RotatePreview(deltaDeg: Float) -> Void {
+    if !this.m_previewActive {
+      return;
+    };
+    this.m_previewYawDeg += deltaDeg;
+    while this.m_previewYawDeg > 180.0 {
+      this.m_previewYawDeg -= 360.0;
+    };
+    while this.m_previewYawDeg < -180.0 {
+      this.m_previewYawDeg += 360.0;
+    };
+    this.ApplyPreviewRotation();
+  }
+
+  public func SetPreviewYaw(yawDeg: Float) -> Void {
+    if !this.m_previewActive {
+      return;
+    };
+    this.m_previewYawDeg = yawDeg;
+    this.ApplyPreviewRotation();
+  }
+
+  private func ApplyPreviewRotation() -> Void {
+    if !this.m_previewActive {
+      return;
+    };
+    let m = this.GetMannequin(this.m_previewIndex);
+    if !IsDefined(m) || !m.spawned {
+      return;
+    };
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
+    if IsDefined(npc) && npc.IsAttached() {
+      GameInstance.GetTeleportationFacility(gi).Teleport(
+        npc,
+        this.GetMannequinPosition(this.m_previewIndex),
+        this.MakeYawAngles(this.m_previewYawDeg)
+      );
+    };
+  }
+
+  public func CommitPreviewSession() -> Void {
+    if !this.m_previewActive {
+      return;
+    };
+    let idx = this.m_previewIndex;
+    this.m_previewActive = false;
+    this.m_previewIndex = -1;
+    this.m_backupSnapshot = null;
+
+    this.SaveMannequins();
+
+    let m = this.GetMannequin(idx);
+    if IsDefined(m) && m.spawned {
+      let gi = this.GetGameInstance();
+      let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
+      if IsDefined(npc) && npc.IsAttached() {
+        GameInstance.GetTeleportationFacility(gi).Teleport(
+          npc,
+          this.GetMannequinPosition(idx),
+          this.MakeYawAngles(this.GetPoseYawDeg(m.poseIndex))
+        );
+      };
+    };
+  }
+
+  public func CancelPreviewSession() -> Void {
+    if !this.m_previewActive {
+      return;
+    };
+    let idx = this.m_previewIndex;
+    let snap = this.m_backupSnapshot;
+    this.m_previewActive = false;
+    this.m_previewIndex = -1;
+    this.m_backupSnapshot = null;
+
+    let m = this.GetMannequin(idx);
+    if IsDefined(m) && IsDefined(snap) {
+      m.isMale = snap.isMale;
+      m.poseIndex = snap.poseIndex;
+      m.finishIndex = snap.finishIndex;
+      m.entries = this.CloneEntries(snap.entries);
+      this.SpawnMannequin(idx);
+    };
   }
 
   public func GetPanelPosition(index: Int32) -> Vector4 {
@@ -308,7 +451,11 @@ public class FashionHouseSystem extends ScriptableSystem {
     };
     spec.appearanceName = FashionHouseSystem.GetFinishCName(m.finishIndex);
     spec.position = this.GetMannequinPosition(index);
-    spec.orientation = this.GetPoseOrientation(m.poseIndex);
+    if this.m_previewActive && this.m_previewIndex == index {
+      spec.orientation = EulerAngles.ToQuat(this.MakeYawAngles(this.m_previewYawDeg));
+    } else {
+      spec.orientation = this.GetPoseOrientation(m.poseIndex);
+    };
     spec.persistState = false;
     spec.persistSpawn = false;
     spec.alwaysSpawned = false;
@@ -431,7 +578,9 @@ public class FashionHouseSystem extends ScriptableSystem {
       ArrayPush(m.entries, ne);
     };
 
-    this.SaveMannequins();
+    if !this.m_previewActive {
+      this.SaveMannequins();
+    };
 
     // Instant live equip on the spawned mannequin
     let gi = this.GetGameInstance();
@@ -470,7 +619,9 @@ public class FashionHouseSystem extends ScriptableSystem {
       };
     };
     m.entries = next;
-    this.SaveMannequins();
+    if !this.m_previewActive {
+      this.SaveMannequins();
+    };
 
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
@@ -485,7 +636,9 @@ public class FashionHouseSystem extends ScriptableSystem {
       return;
     };
     ArrayClear(m.entries);
-    this.SaveMannequins();
+    if !this.m_previewActive {
+      this.SaveMannequins();
+    };
     this.ScheduleApply(index, 0.05);
   }
 
@@ -495,7 +648,9 @@ public class FashionHouseSystem extends ScriptableSystem {
       return;
     };
     m.isMale = !m.isMale;
-    this.SaveMannequins();
+    if !this.m_previewActive {
+      this.SaveMannequins();
+    };
     this.SpawnMannequin(index);
   }
 
@@ -505,7 +660,9 @@ public class FashionHouseSystem extends ScriptableSystem {
       return;
     };
     m.poseIndex = (m.poseIndex + 1) % FashionHouseSystem.GetPoseCount();
-    this.SaveMannequins();
+    if !this.m_previewActive {
+      this.SaveMannequins();
+    };
     this.SpawnMannequin(index);
   }
 
@@ -515,7 +672,9 @@ public class FashionHouseSystem extends ScriptableSystem {
       return;
     };
     m.finishIndex = (m.finishIndex + 1) % FashionHouseSystem.GetFinishCount();
-    this.SaveMannequins();
+    if !this.m_previewActive {
+      this.SaveMannequins();
+    };
     this.SpawnMannequin(index);
   }
 
@@ -558,7 +717,9 @@ public class FashionHouseSystem extends ScriptableSystem {
       copy.itemStr = e.itemStr;
       ArrayPush(m.entries, copy);
     };
-    this.SaveMannequins();
+    if !this.m_previewActive {
+      this.SaveMannequins();
+    };
     this.ScheduleApply(index, 0.05);
   }
 

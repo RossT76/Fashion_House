@@ -91,14 +91,25 @@ public class FHConsoleInteractionSystem extends ScriptableSystem {
     };
 
     let ppos = player.GetWorldPosition();
+    let camSys = GameInstance.GetCameraSystem(gi);
+    let camPos = Vector4(ppos.X, ppos.Y, ppos.Z + 1.60, 1.0);
+    let camFwd = Vector4.Normalize(camSys.GetActiveCameraForward());
+
     let bestIdx = -1;
-    let bestDist = 1.45; // Comfortable reach right in front of each pedestal console
+    let bestScore = 0.65; // ~50-degree look-at cone around crosshair
+    let maxDist = 1.85;   // Comfortable reach in front of the 0.8.5 console pedestals
     let i = 0;
     while i < 4 {
-      let d = Vector4.Distance(ppos, fhSys.GetPanelPosition(i));
-      if d < bestDist {
-        bestDist = d;
-        bestIdx = i;
+      let panelBase = fhSys.GetPanelPosition(i);
+      let d = Vector4.Distance(ppos, panelBase);
+      if d <= maxDist {
+        let tabletPos = Vector4(panelBase.X, panelBase.Y, panelBase.Z + 0.95, 1.0);
+        let toTablet = Vector4.Normalize(tabletPos - camPos);
+        let aimDot = Vector4.Dot(camFwd, toTablet);
+        if aimDot > bestScore {
+          bestScore = aimDot;
+          bestIdx = i;
+        };
       };
       i += 1;
     };

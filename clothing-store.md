@@ -70,6 +70,13 @@
 - **Script changes (Gemini: keep these):** `FashionHousePopup.UseCursor()` returns true (Codeware shows no mouse pointer without it, so nothing could be clicked). Clicks compare `GetCurrentTarget()` with the button itself. `RedFileSystem` gives a mod its folder once per game launch and revokes it on a second request, so nothing was ever saved: all scripts now use `FHStorage.Get()` in the new `FashionHouse_Storage.reds`. After equipping, a second pass refits an item that did not attach
 - Checked with a redscript 0.5.31 compiler against the game's scripts plus the mods these scripts use: no errors in Fashion House files. Not a full check with every installed mod
 
+## 0.9.0: Clothing Designer UI, icons, turntable & console look-at (28 Dec, built by Gemini, not yet tested in game)
+- Built on top of Claude's 0.8.5 room archive, removals, and script fixes (`UseCursor`, `GetCurrentTarget`, `FHStorage.Get`, `GetPanelPosition` at `x -2333.75`)
+- **Console look-at trigger (`FashionHouse_Consoles.reds`):** `[F]` prompt now requires both proximity (`<= 1.85 m`) and aiming toward the console tablet (dot product `> 0.65`), picking the best-aimed console
+- **Draft preview + 360° turntable (`FashionHouse_Mannequins.reds` + `FashionHouse_UI.reds`):** Opening a console starts a draft session, turns that mannequin to face V inside the studio (`-90°`), and adds a bottom-left turntable bar (`< -45`, `FRONT`, `SIDE L`, `BACK`, `SIDE R`, `+45 >`). Changes stay in draft until you click **APPLY TO WINDOW** (saves & turns back to street-facing pose); **CANCEL** or `ESC` reverts to the pre-edit backup
+- **Lazy-loaded clothing preview icons (`FashionHouse_UI.reds`):** 8-per-page neo-kitsch rows with `46x46` `inkImage` thumbnails resolved lazily via `IconPath -> IconsNameResolver -> itemRec.Icon()` (zero preload/VRAM spike, `FH` fallback if unmapped)
+- Compiled cleanly via `scc_lib.dll` against game bundle + EquipmentEx + Virtual Atelier + Codeware + ArchiveXL + TweakXL + RedFileSystem (0 errors, 0 warnings); packaged in `release\FashionHouse_v0.9.0.zip`
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
