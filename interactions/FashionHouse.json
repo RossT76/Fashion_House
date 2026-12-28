@@ -68,6 +68,39 @@
    },
    "mirrorDeviceRef": "$/fashion_house/bathroom_mirror_device",
    "mirrorMeshRef": "$/fashion_house/bathroom_mirror_mesh"
+  },
+  {
+   "name": "Bathroom_Shower",
+   "modulePath": "interactions/shower",
+   "worldIconRange": 2.5,
+   "interactionAngle": 60,
+   "interactionRange": 1.3,
+   "worldIconPosition": {
+    "x": -2324.55,
+    "y": 31.0,
+    "z": 14.336,
+    "w": 1
+   },
+   "workspotPosition": {
+    "x": -2324.64,
+    "y": 31.06,
+    "z": 12.886,
+    "w": 1
+   },
+   "workspotRotation": {
+    "roll": 0,
+    "pitch": 0,
+    "yaw": 90
+   },
+   "choiceUniqueID": 2974706245,
+   "useWorldIconColor": false,
+   "worldIconColor": {
+    "Red": 0.1583,
+    "Green": 1.3033,
+    "Blue": 1.4142,
+    "Alpha": 1
+   },
+   "showerRef": "$/fashion_house/bathroom_shower"
   }
  ]
 }

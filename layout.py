@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.12. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.13. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -108,14 +108,19 @@ P(g,'Bath_In_West','wall3',BX,B1,F,90,sk(B1-BY+.01),wm); P(g,'Bath_In_East','wal
 P(g,'Bath_Floor','floor3',E,B1,F+.022,0,((E-BX+.01)/3,(B1-28.93)/3,1),'black_marble'); P(g,'Bath_Ceiling','ceil3',E,B1,BC,0,((E-BX+.01)/3,(B1-BY+.01)/3,1))
 SG=-2323.45                           # shower: north-west corner of the bathroom, open on its south side
 TX=(SG+IE)/2                          # toilet: centred between the shower glass and the wall
-P(g,'Toilet','toilet',TX,IN,F,180); P(g,'Toilet_Seat','seat',TX,IN-.12,F+.43,180); P(g,'Toilet_Lid','lid',TX,IN-.12,F+.533,180)
+# the toilet, tap and shower are game devices: see X below
 # two closed ends make a whole sink; the l100 piece is an open-ended middle section
-P(g,'Basin_L','basinl',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_Tap','tap',IE,29.85,F+1.02,90); MZ=F+1.70; MR=IE-.045                 # working mirror: frame, then the game's mirror device and reflection just in front of the frame's own dark glass (0.035 out)
+P(g,'Basin_L','basinl',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.85,F+.88,90,(.88,.6,1)); MZ=F+1.70; MR=IE-.045                 # working mirror: frame, then the game's mirror device and reflection just in front of the frame's own dark glass (0.035 out)
 P(g,'Basin_Mirror','mirror',IE,29.85,MZ,90,(2.1,1,.8),'default',0,90)
 X=[dict(name='Bath_Mirror_Device',data='base\\gameplay\\devices\\mirrors\\smart_mirror.ent',app='default',ref='$/fashion_house/bathroom_mirror_device',pos=(MR,29.85,MZ),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
-   dict(name='Bath_Mirror_Reflection',data='base\\items\\quest\\q000__misc\\q000_miror_plane.mesh',app='mirror_clear',ref='$/fashion_house/bathroom_mirror_mesh',pos=(MR+.004,29.85,MZ),yaw=-90,pitch=90,scale=(1.29,1.0,1),kind='Static Mesh')]
+   dict(name='Bath_Mirror_Reflection',data='base\\items\\quest\\q000__misc\\q000_miror_plane.mesh',app='mirror_clear',ref='$/fashion_house/bathroom_mirror_mesh',pos=(MR+.004,29.85,MZ),yaw=-90,pitch=90,scale=(1.29,1.0,1),kind='Static Mesh'),
+   # flushing toilet (same model as before), tap with running water (its back plate is 5 cm behind its origin), shower with water.
+   # The shower's origin is 1.69 m above the shower floor; Native Interactions Framework runs it (interactions/FashionHouse.json)
+   dict(name='Bath_Toilet_Device',data='base\\gameplay\\devices\\home_appliances\\toilet\\toilet.ent',app='toilet_rich',ref='$/fashion_house/bathroom_toilet',pos=(TX,IN,F),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ToiletControllerPS'),
+   dict(name='Bath_Tap_Device',data='base\\gameplay\\devices\\custom\\tap_modern.ent',app='default',ref='$/fashion_house/bathroom_tap',pos=(IE-.05,29.85,F+1.02),yaw=90,pitch=0,scale=(1,1,1),kind='Device',ps='ToiletControllerPS'),
+   dict(name='Bath_Shower_Device',data='base\\quest\\main_quests\\epilogue\\q203\\entities\\q203_shower.ent',app='default',ref='$/fashion_house/bathroom_shower',pos=(BX,30.95,F+.046+1.69),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template')]
 # tray: drain along the open edge; glass: high end against the wall
-P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,IN,F+.02,180,(1,(IN-30.45)/2,.7)); P(g,'Shower_Column','shower',BX,30.95,F+.55,-90)
+P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,IN,F+.02,180,(1,(IN-30.45)/2,.7))
 P(g,'Towel_Rack','rack',BX,29.79,F+1.35,-90); P(g,'Towel','towel',BX+.10,29.79,F+1.52,-90)   # wall between the door and the shower
 g='40_Lights'
 P(g,'Panel_Bath','panel1',-2323.0+.265,30.6,BC-.01,0,(1,1,1),'warm_white')
@@ -137,6 +142,7 @@ def apply(src,dst):
         c=copy.deepcopy(leaf if q['kind']=='Static Mesh' else ent); x,y,z=q['pos']; c['name']='FH_'+q['name']; c['pos']=dict(x=x,y=y,z=z,w=0); p=c['spawnable']
         p.update(spawnData=q['data'],app=q['app'],nodeRef=q['ref'],dataType=q['kind'],position=dict(c['pos']),rotation=dict(pitch=float(q['pitch']),yaw=float(q['yaw']),roll=0.0),scale=dict(zip('xyz',q['scale'])))
         if q['kind']=='Static Mesh': p.update(castShadows=0,castLocalShadows=0,castRayTracedGlobalShadows=0,castRayTracedLocalShadows=0)
+        elif q['kind']=='Device': p.update(deviceClassName=q['ps'])
         else: p.update(modulePath='entity/entityTemplate',deviceClassName='GenericDeviceControllerPS')
         G['35_Bathroom']['childs'].append(c)
     w['childs']=[G[k] for k in sorted(G)]+door; json.dump(w,open(dst,'w',encoding='utf-8'),indent=2); return w

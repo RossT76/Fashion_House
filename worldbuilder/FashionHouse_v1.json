@@ -11775,225 +11775,6 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.695,
-            "y": 31.8,
-            "z": 12.84,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Toilet",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\rich_toilet\\rich_toilet_a.mesh",
-            "app": "default",
-            "position": {
-              "x": -2322.695,
-              "y": 31.8,
-              "z": 12.84,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 180,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2322.695,
-            "y": 31.68,
-            "z": 13.27,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Toilet_Seat",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\rich_toilet\\rich_toilet_a_seat.mesh",
-            "app": "default",
-            "position": {
-              "x": -2322.695,
-              "y": 31.68,
-              "z": 13.27,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 180,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2322.695,
-            "y": 31.68,
-            "z": 13.373,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Toilet_Lid",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\rich_toilet\\rich_toilet_a_cover.mesh",
-            "app": "default",
-            "position": {
-              "x": -2322.695,
-              "y": 31.68,
-              "z": 13.373,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 180,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
             "x": -2321.94,
             "y": 29.85,
             "z": 13.72,
@@ -12114,79 +11895,6 @@
             "scale": {
               "x": 0.88,
               "y": 0.6,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2321.94,
-            "y": 29.85,
-            "z": 13.86,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Basin_Tap",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\taps\\kitsch_tap_sink_b.mesh",
-            "app": "default",
-            "position": {
-              "x": -2321.94,
-              "y": 29.85,
-              "z": 13.86,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 90,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
               "z": 1
             },
             "rotationRelative": false,
@@ -12407,79 +12115,6 @@
               "x": 1,
               "y": 0.675,
               "z": 0.7
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2324.7,
-            "y": 30.95,
-            "z": 13.39,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Shower_Column",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\neokitsh_shower\\neokitsch_shower_a.mesh",
-            "app": "default",
-            "position": {
-              "x": -2324.7,
-              "y": 30.95,
-              "z": 13.39,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": -90,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -12797,6 +12432,240 @@
             "castRayTracedGlobalShadows": 0,
             "castRayTracedLocalShadows": 0,
             "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.6949999999997,
+            "y": 31.8,
+            "z": 12.84,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldDeviceNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Toilet_Device",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": true,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Device",
+            "modulePath": "entity/device",
+            "spawnData": "base\\gameplay\\devices\\home_appliances\\toilet\\toilet.ent",
+            "app": "toilet_rich",
+            "position": {
+              "x": -2322.6949999999997,
+              "y": 31.8,
+              "z": 12.84,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0.0,
+              "yaw": 180.0,
+              "roll": 0.0
+            },
+            "rotationRelative": false,
+            "primaryRange": 100,
+            "secondaryRange": 120,
+            "nodeRef": "$/fashion_house/bathroom_toilet",
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "deviceClassName": "ToiletControllerPS",
+            "deviceConnections": [],
+            "persistent": false,
+            "controllerComponent": "",
+            "instanceDataChanges": {},
+            "defaultComponentData": {},
+            "componentOverridesByName": {},
+            "componentHelpers": {},
+            "previewed": true,
+            "showPositionMarker": false,
+            "showDoorsHelper": true,
+            "showSpeakerHelper": false,
+            "showSpeakerRangeSphere": false,
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.9900000000002,
+            "y": 29.85,
+            "z": 13.86,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldDeviceNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Tap_Device",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": true,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Device",
+            "modulePath": "entity/device",
+            "spawnData": "base\\gameplay\\devices\\custom\\tap_modern.ent",
+            "app": "default",
+            "position": {
+              "x": -2321.9900000000002,
+              "y": 29.85,
+              "z": 13.86,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            },
+            "rotationRelative": false,
+            "primaryRange": 100,
+            "secondaryRange": 120,
+            "nodeRef": "$/fashion_house/bathroom_tap",
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "deviceClassName": "ToiletControllerPS",
+            "deviceConnections": [],
+            "persistent": false,
+            "controllerComponent": "",
+            "instanceDataChanges": {},
+            "defaultComponentData": {},
+            "componentOverridesByName": {},
+            "componentHelpers": {},
+            "previewed": true,
+            "showPositionMarker": false,
+            "showDoorsHelper": true,
+            "showSpeakerHelper": false,
+            "showSpeakerRangeSphere": false,
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2324.7,
+            "y": 30.95,
+            "z": 14.575999999999999,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldDeviceNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Shower_Device",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": true,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Entity Template",
+            "modulePath": "entity/entityTemplate",
+            "spawnData": "base\\quest\\main_quests\\epilogue\\q203\\entities\\q203_shower.ent",
+            "app": "default",
+            "position": {
+              "x": -2324.7,
+              "y": 30.95,
+              "z": 14.575999999999999,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
+            },
+            "rotationRelative": false,
+            "primaryRange": 100,
+            "secondaryRange": 120,
+            "nodeRef": "$/fashion_house/bathroom_shower",
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "deviceClassName": "GenericDeviceControllerPS",
+            "deviceConnections": [],
+            "persistent": false,
+            "controllerComponent": "",
+            "instanceDataChanges": {},
+            "defaultComponentData": {},
+            "componentOverridesByName": {},
+            "componentHelpers": {},
+            "previewed": true,
+            "showPositionMarker": false,
+            "showDoorsHelper": true,
+            "showSpeakerHelper": false,
+            "showSpeakerRangeSphere": false,
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
           }
         }
       ]

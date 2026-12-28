@@ -161,6 +161,15 @@
 - **`pack.py`** (new) builds the archive anywhere: `python pack.py <repo> <WolvenKit.CLI.dll 9.1.1> <work folder>`. It takes its templates from the packed sector, so the old template files on C: are not needed. An unchanged layout gave back the same room
 - Checked: packed and read back (258 nodes, 2 doors), only the pieces above changed, rendered outside the game with no clashes. `ClothingStore.blend` matches; its rails and clothes have stand-in colours, real ones not seen yet
 
+## 0.9.13: usable shower, toilet and sink (28 Dec, built by Claude, not yet tested in game)
+- Includes 0.9.12, which had not been reported as tested when this was built
+- **Toilet:** `toilet.ent`, appearance `toilet_rich`, class `ToiletControllerPS`. Same model and place as before, lid now up. Prompt: Flush. Has its own collision, so our box is gone
+- **Tap:** `tap_modern.ent`, also class `ToiletControllerPS`; runs water for 6 seconds. The tap model changed to match it (`kitsch_tap_sink_a`). The game's prompt says "Flush"; `FashionHouse_Bathroom.reds` changes ours to "Use", by position, so update the script if the tap moves
+- Both are `worldDeviceNode` with node refs and entries in `custom_devices.devices`, like the doors
+- **Shower:** `q203_shower.ent` as a plain `worldEntityNode` (`$/fashion_house/bathroom_shower`), run by Native Interactions Framework. It must be this entity: the framework plays its effect called `shower`. Origin 1.69 m above the shower floor, V placed 11 cm to the side and 6 cm out from it, facing the wall (same as the framework's own preset). The model is now `neokitsch_shower_b`, without the hand shower
+- The mirror and tap prompts can both show when V faces the sink
+- Checked: packed and read back (255 nodes, 2 doors, 2 bathroom devices), scripts compile with no new kinds of error, rendered outside the game. In `ClothingStore.blend` the toilet, tap and shower are stand-ins for the devices
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
@@ -169,7 +178,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.12: chair, mirror, rails, designer preview, outfits saved after a restart, both doors
+- Test 0.9.13: shower, toilet, tap, chair, mirror, rails, designer preview, outfits saved after a restart, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

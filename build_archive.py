@@ -164,7 +164,6 @@ def main():
     add_box_collider("01_Collisions / FH_Bath_West", (-2324.81, 30.32, 14.84), (0.11, 1.5, 2.0))
     add_box_collider("01_Collisions / FH_Bath_South_W", (-2324.545, 28.93, 14.84), (0.375, 0.2, 2.0))
     add_box_collider("01_Collisions / FH_Bath_South_E", (-2322.295, 28.93, 14.84), (0.375, 0.2, 2.0))
-    add_box_collider("01_Collisions / FH_Bath_Toilet", (-2322.695, 31.5, 13.105), (0.22, 0.3, 0.265))
     add_box_collider("01_Collisions / FH_Bath_Basin", (-2322.23, 29.85, 13.28), (0.29, 0.65, 0.44))
     add_box_collider("01_Collisions / FH_Bath_Glass", (-2323.45, 31.125, 13.89), (0.03, 0.675, 1.05))
     add_box_collider("01_Collisions / FH_Sofa", (-2330.92, 28.025, 13.09), (1.76, 0.425, 0.25))
