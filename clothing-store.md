@@ -1,7 +1,7 @@
 # Clothing store (started 27 Dec 2026)
 
 - **Mod folder:** save everything for this mod in `N:\Mods\Cyberpunk 2077\Fashion House` (user, 27 Dec). A copy of these notes goes there as `clothing-store.md`
-- **Shared working location (user, 28 Dec):** `https://github.com/RossT76/Fashion_House`, branch `main`. The mod folder above is its copy on the PC. Claude uploads through github.com in Chrome, then brings the PC copy level. Files over about 3.8 MB (`ClothingStore.blend`) are too big for that, so Gemini commits and pushes those from the PC. Gemini: run `git status` and `git pull` before starting, and push when done. Release zips and `backups` are not in the repo (`.gitignore`)
+- **Shared working location (user, 28 Dec):** `https://github.com/RossT76/Fashion_House`, branch `main`. The mod folder above is its copy on the PC. Claude is connected to the repo and pushes its own changes, including the Blender file. Everyone: run `git status` and `git pull` before starting, commit and push when done, and never overwrite the other's unpushed work. Release zips and `backups` are not in the repo (`.gitignore`)
 - **Working Blender file:** `N:\Mods\Cyberpunk 2077\Fashion House\blender\ClothingStore.blend` (copied 27 Dec; the original below is kept as a backup)
 - **Spot:** x -2337.35, y 14.90, z 12.85 (Downtown, City Center)
 - **Snapshot:** `N:\Mods\Cyberpunk 2077\CP77BlenderWorldBuilder\snapshots\ClothingStore\ClothingStore.blend`, built 27 Dec, 35 m around and 18 m up and down
