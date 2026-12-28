@@ -57,7 +57,6 @@ public class FHApplyMannequinCallback extends DelayCallback {
   public let m_index: Int32;
   public let m_token: Int32;
   public let m_stage: Int32;
-  public let m_yawDeg: Float;
 
   public static func Create(sys: ref<FashionHouseSystem>, index: Int32, token: Int32, stage: Int32) -> ref<FHApplyMannequinCallback> {
     let cb = new FHApplyMannequinCallback();
@@ -65,27 +64,12 @@ public class FHApplyMannequinCallback extends DelayCallback {
     cb.m_index = index;
     cb.m_token = token;
     cb.m_stage = stage;
-    cb.m_yawDeg = 90.0;
-    return cb;
-  }
-
-  public static func CreateRotate(sys: ref<FashionHouseSystem>, index: Int32, token: Int32, stage: Int32, yawDeg: Float) -> ref<FHApplyMannequinCallback> {
-    let cb = new FHApplyMannequinCallback();
-    cb.m_sys = sys;
-    cb.m_index = index;
-    cb.m_token = token;
-    cb.m_stage = stage;
-    cb.m_yawDeg = yawDeg;
     return cb;
   }
 
   public func Call() -> Void {
     if IsDefined(this.m_sys) {
-      if this.m_stage == 10 || this.m_stage == 11 {
-        this.m_sys.RunRotateStage(this.m_index, this.m_token, this.m_stage, this.m_yawDeg);
-      } else {
-        this.m_sys.RunApplyStage(this.m_index, this.m_token, this.m_stage);
-      };
+      this.m_sys.RunApplyStage(this.m_index, this.m_token, this.m_stage);
     };
   }
 }
@@ -252,187 +236,40 @@ public class FashionHouseSystem extends ScriptableSystem {
     return dst;
   }
 
-  public func BeginPreviewSession(index: Int32) -> Void {
+  public func ApplyDraftToWindow(
+    index: Int32,
+    isMale: Bool,
+    finishIndex: Int32,
+    poseIndex: Int32,
+    entries: array<ref<FHSlotEntry>>
+  ) -> Void {
     let m = this.GetMannequin(index);
     if !IsDefined(m) {
       return;
     };
-    if this.m_previewActive && this.m_previewIndex != index {
-      this.CommitPreviewSession();
-    };
-    let snap = new FHDraftSnapshot();
-    snap.isMale = m.isMale;
-    snap.poseIndex = m.poseIndex;
-    snap.finishIndex = m.finishIndex;
-    snap.entries = this.CloneEntries(m.entries);
-    this.m_backupSnapshot = snap;
-    this.m_previewActive = true;
-    this.m_previewIndex = index;
-    this.m_previewYawDeg = -90.0; // Face East (+X) directly toward V inside the studio
-
-    // Save V's position once per menu open, then frame V facing the mannequin in the left half of the screen
-    this.FrameCameraOnMannequin(index);
-    this.ApplyPreviewRotation();
-  }
-
-  private func FrameCameraOnMannequin(index: Int32) -> Void {
-    let gi = this.GetGameInstance();
-    let player = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
-    if !IsDefined(player) {
-      return;
-    };
-    if !this.m_hasSavedPlayerPose {
-      this.m_savedPlayerPos = player.GetWorldPosition();
-      this.m_savedPlayerYaw = player.GetWorldYaw();
-      this.m_hasSavedPlayerPose = true;
-    };
-    // Stand 3.3m East of the mannequin, shifted +0.85m North (+Y = right when facing West) so the
-    // full-body mannequin sits squarely in the LEFT viewport while the catalog fills the RIGHT half.
-    let manPos = this.GetMannequinPosition(index);
-    let viewPos = Vector4(-2331.95, manPos.Y + 0.85, 12.84, 1.0);
-    GameInstance.GetTeleportationFacility(gi).Teleport(player, viewPos, this.MakeYawAngles(90.0));
-    let fpp = player.GetFPPCameraComponent();
-    if IsDefined(fpp) {
-      fpp.ResetPitch();
-    };
-  }
-
-  private func RestorePlayerCamera() -> Void {
-    if !this.m_hasSavedPlayerPose {
-      return;
-    };
-    this.m_hasSavedPlayerPose = false;
-    let gi = this.GetGameInstance();
-    let player = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
-    if IsDefined(player) {
-      GameInstance.GetTeleportationFacility(gi).Teleport(
-        player,
-        this.m_savedPlayerPos,
-        this.MakeYawAngles(this.m_savedPlayerYaw)
-      );
-    };
-  }
-
-  public func IsPreviewSessionActive() -> Bool {
-    return this.m_previewActive;
-  }
-
-  public func RotatePreview(deltaDeg: Float) -> Void {
-    if !this.m_previewActive {
-      return;
-    };
-    this.m_previewYawDeg += deltaDeg;
-    while this.m_previewYawDeg > 180.0 {
-      this.m_previewYawDeg -= 360.0;
-    };
-    while this.m_previewYawDeg < -180.0 {
-      this.m_previewYawDeg += 360.0;
-    };
-    this.ApplyPreviewRotation();
-  }
-
-  public func SetPreviewYaw(yawDeg: Float) -> Void {
-    if !this.m_previewActive {
-      return;
-    };
-    this.m_previewYawDeg = yawDeg;
-    this.ApplyPreviewRotation();
-  }
-
-  private func TeleportMannequinWithUnfreeze(index: Int32, yawDeg: Float) -> Void {
-    let m = this.GetMannequin(index);
-    if !IsDefined(m) || !m.spawned {
-      return;
-    };
-    let gi = this.GetGameInstance();
-    let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
-    if IsDefined(npc) && npc.IsAttached() {
-      // Stage 10: unfreeze now, then teleport 0.05s later so the engine is running at 1.0x time
-      npc.UnsetIndividualTimeDilation(n"None");
-      m.applyToken += 1;
-      GameInstance.GetDelaySystem(gi).DelayCallback(
-        FHApplyMannequinCallback.CreateRotate(this, index, m.applyToken, 10, yawDeg),
-        0.05
-      );
-    };
-  }
-
-  public func RunRotateStage(index: Int32, token: Int32, stage: Int32, yawDeg: Float) -> Void {
-    let m = this.GetMannequin(index);
-    if !IsDefined(m) || !m.spawned || m.applyToken != token {
-      return;
-    };
-    let gi = this.GetGameInstance();
-    let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
-    if !IsDefined(npc) || !npc.IsAttached() {
-      return;
-    };
-    if stage == 10 {
-      let basePos = this.GetMannequinPosition(index);
-      let nudgePos = Vector4(basePos.X, basePos.Y, basePos.Z + 0.002, 1.0);
-      GameInstance.GetTeleportationFacility(gi).Teleport(npc, nudgePos, this.MakeYawAngles(yawDeg));
-      GameInstance.GetDelaySystem(gi).DelayCallback(
-        FHApplyMannequinCallback.CreateRotate(this, index, token, 11, yawDeg),
-        0.15
-      );
-      return;
-    };
-    if stage == 11 {
-      // Verify the NPC actually rotated; if Teleport ignored yaw on this puppet, respawn with exact orientation
-      let curYaw = npc.GetWorldYaw();
-      let diff = AbsF(AngleDistance(curYaw, yawDeg));
-      if diff > 12.0 {
-        this.SpawnMannequin(index);
-      } else {
-        npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
-      };
-    };
-  }
-
-  private func ApplyPreviewRotation() -> Void {
-    if !this.m_previewActive {
-      return;
-    };
-    this.TeleportMannequinWithUnfreeze(this.m_previewIndex, this.m_previewYawDeg);
-  }
-
-  public func CommitPreviewSession() -> Void {
-    if !this.m_previewActive {
-      return;
-    };
-    let idx = this.m_previewIndex;
-    this.m_previewActive = false;
-    this.m_previewIndex = -1;
-    this.m_backupSnapshot = null;
-
+    m.isMale = isMale;
+    m.finishIndex = finishIndex;
+    m.poseIndex = poseIndex;
+    m.entries = this.CloneEntries(entries);
     this.SaveMannequins();
-
-    let m = this.GetMannequin(idx);
-    if IsDefined(m) && m.spawned {
-      this.TeleportMannequinWithUnfreeze(idx, this.GetPoseYawDeg(m.poseIndex));
-    };
-    this.RestorePlayerCamera();
+    this.m_windowActive = true;
+    this.SpawnMannequin(index);
   }
 
-  public func CancelPreviewSession() -> Void {
-    if !this.m_previewActive {
+  public func SaveLookbookFromDraft(isMale: Bool, entries: array<ref<FHSlotEntry>>, lookName: String) -> Void {
+    if ArraySize(entries) == 0 {
       return;
     };
-    let idx = this.m_previewIndex;
-    let snap = this.m_backupSnapshot;
-    this.m_previewActive = false;
-    this.m_previewIndex = -1;
-    this.m_backupSnapshot = null;
-
-    let m = this.GetMannequin(idx);
-    if IsDefined(m) && IsDefined(snap) {
-      m.isMale = snap.isMale;
-      m.poseIndex = snap.poseIndex;
-      m.finishIndex = snap.finishIndex;
-      m.entries = this.CloneEntries(snap.entries);
-      this.SpawnMannequin(idx);
+    let cleanName = lookName;
+    if Equals(cleanName, "") {
+      cleanName = s"Look #\(ArraySize(this.m_lookbooks) + 1)";
     };
-    this.RestorePlayerCamera();
+    let lb = new FHLookbook();
+    lb.name = cleanName;
+    lb.isMale = isMale;
+    lb.entries = this.CloneEntries(entries);
+    ArrayPush(this.m_lookbooks, lb);
+    this.SaveLookbooks();
   }
 
   public func GetPanelPosition(index: Int32) -> Vector4 {

@@ -7,6 +7,7 @@ import Codeware.UI.*
 import EquipmentEx.*
 import FashionHouse.Catalog.*
 import FashionHouse.Mannequins.*
+import FashionHouse.Preview.*
 
 public class FashionHouseMenuSystem extends ScriptableSystem {
   private let m_gameController: wref<inkGameController>;
@@ -30,6 +31,12 @@ public class FashionHouseMenuSystem extends ScriptableSystem {
       this.m_activePopup = null;
     };
     if IsDefined(this.m_gameController) {
+      // Open isolated on-screen 3D preview FIRST (dark studio backdrop + left-half 3D puppet)
+      let prev = FHPreviewSystem.GetInstance(this.GetGameInstance());
+      if IsDefined(prev) {
+        prev.OpenPreview(this.m_gameController, mannequinIdx);
+      };
+      // Open full-screen Clothing Designer UI SECOND (on top so all clicks hit our UI cleanly)
       let popup = FashionHousePopup.CreateForMannequin(mannequinIdx);
       this.m_activePopup = popup;
       popup.Open(this.m_gameController);
@@ -42,11 +49,9 @@ public class FashionHouseMenuSystem extends ScriptableSystem {
       this.m_activePopup = null;
       return;
     };
-    if IsDefined(this.m_gameController) {
-      let popup = FashionHousePopup.Create();
-      this.m_activePopup = popup;
-      popup.Open(this.m_gameController);
-    };
+    let fhSys = FashionHouseSystem.GetInstance(this.GetGameInstance());
+    let idx = IsDefined(fhSys) ? fhSys.GetNearestPanelIndex() : 0;
+    this.OpenForMannequin(idx);
   }
 
   public func ClearActivePopup() -> Void {
@@ -286,6 +291,7 @@ public class FHActionButton {
 
 public class FashionHousePopup extends InGamePopup {
   private let m_sys: ref<FashionHouseSystem>;
+  private let m_prev: ref<FHPreviewSystem>;
   private let m_catalog: ref<FHCatalog>;
   private let m_panel: wref<inkVerticalPanel>;
   private let m_stageHeader: wref<inkVerticalPanel>;
@@ -436,7 +442,9 @@ public class FashionHousePopup extends InGamePopup {
 
   protected cb func OnShow() -> Void {
     super.OnShow();
-    this.m_sys = FashionHouseSystem.GetInstance(this.GetGame());
+    let gi = this.GetGame();
+    this.m_sys = FashionHouseSystem.GetInstance(gi);
+    this.m_prev = FHPreviewSystem.GetInstance(gi);
     this.m_catalog = this.m_sys.GetCatalog();
     if this.m_initialMannequin >= 0 && this.m_initialMannequin < 4 {
       this.m_selectedMannequin = this.m_initialMannequin;
@@ -450,16 +458,13 @@ public class FashionHousePopup extends InGamePopup {
     this.m_page = 0;
     this.m_viewMode = 0;
 
-    // Frame V's camera on the mannequin & turn mannequin to face V
-    this.m_sys.BeginPreviewSession(this.m_selectedMannequin);
-
     this.RefreshFiltered();
     this.RebuildUI();
   }
 
   protected cb func OnHide() -> Void {
-    if IsDefined(this.m_sys) && this.m_sys.IsPreviewSessionActive() {
-      this.m_sys.CancelPreviewSession();
+    if IsDefined(this.m_prev) && this.m_prev.IsActive() {
+      this.m_prev.ClosePreview();
     };
     super.OnHide();
     let menuSys = FashionHouseMenuSystem.GetInstance(this.GetGame());
@@ -494,11 +499,12 @@ public class FashionHousePopup extends InGamePopup {
     return row;
   }
 
-  private func BuildStageOverlays(m: ref<FHMannequinState>) -> Void {
-    let genderLabel = (IsDefined(m) && m.isMale) ? "MASC" : "FEM";
-    let finishLabel = IsDefined(m) ? FashionHouseSystem.GetFinishName(m.finishIndex) : "WHITE";
-    let poseLabel = IsDefined(m) ? FashionHouseSystem.GetPoseName(m.poseIndex) : "FRONT";
-    let pieceCount = IsDefined(m) ? ArraySize(m.entries) : 0;
+  private func BuildStageOverlays() -> Void {
+    let isMale = IsDefined(this.m_prev) && this.m_prev.GetDraftIsMale();
+    let genderLabel = isMale ? "MASC" : "FEM";
+    let finishLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetFinishName(this.m_prev.GetDraftFinishIndex()) : "WHITE";
+    let poseLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetPoseName(this.m_prev.GetDraftPoseIndex()) : "FRONT";
+    let pieceCount = IsDefined(this.m_prev) ? ArraySize(this.m_prev.GetDraftEntries()) : 0;
 
     if IsDefined(this.m_stageHeader) {
       this.m_stageHeader.RemoveAllChildren();
@@ -507,7 +513,7 @@ public class FashionHousePopup extends InGamePopup {
       h1.SetFontStyle(n"Bold");
       h1.SetFontSize(42);
       h1.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
-      h1.SetText(s"WINDOW MANNEQUIN \(this.m_selectedMannequin + 1)  •  LIVE DRAFT");
+      h1.SetText(s"STUDIO PREVIEW  •  TARGET: WINDOW \(this.m_selectedMannequin + 1)");
       h1.Reparent(this.m_stageHeader);
 
       let h2 = new inkText();
@@ -515,7 +521,7 @@ public class FashionHousePopup extends InGamePopup {
       h2.SetFontStyle(n"Medium");
       h2.SetFontSize(28);
       h2.SetTintColor(HDRColor(0.84, 0.80, 0.72, 1.0));
-      h2.SetText(s"RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   WINDOW POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
+      h2.SetText(s"TARGET RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   WINDOW POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
       h2.Reparent(this.m_stageHeader);
     };
 
@@ -525,12 +531,11 @@ public class FashionHousePopup extends InGamePopup {
       row.SetChildMargin(inkMargin(0.0, 0.0, 14.0, 0.0));
       row.Reparent(this.m_turntablePanel);
 
-      this.AddBtn(row, "< -45°", 254.0, 94.0, 34, "rot_l", 0, "", false);
-      this.AddBtn(row, "FRONT", 254.0, 94.0, 34, "rot_front", 0, "", false);
-      this.AddBtn(row, "SIDE L", 254.0, 94.0, 34, "rot_side_l", 0, "", false);
-      this.AddBtn(row, "BACK", 254.0, 94.0, 34, "rot_back", 0, "", false);
-      this.AddBtn(row, "SIDE R", 254.0, 94.0, 34, "rot_side_r", 0, "", false);
-      this.AddBtn(row, "+45° >", 254.0, 94.0, 34, "rot_r", 0, "", false);
+      this.AddBtn(row, "< -45°", 308.0, 94.0, 34, "rot_l", 0, "", false);
+      this.AddBtn(row, "RESET VIEW", 308.0, 94.0, 34, "rot_reset", 0, "", false);
+      this.AddBtn(row, "+45° >", 308.0, 94.0, 34, "rot_r", 0, "", false);
+      this.AddBtn(row, "ZOOM -", 308.0, 94.0, 34, "zoom_out", 0, "", false);
+      this.AddBtn(row, "ZOOM +", 308.0, 94.0, 34, "zoom_in", 0, "", false);
     };
   }
 
@@ -538,11 +543,12 @@ public class FashionHousePopup extends InGamePopup {
     this.m_panel.RemoveAllChildren();
     ArrayClear(this.m_buttons);
 
-    let m = this.m_sys.GetMannequin(this.m_selectedMannequin);
-    let isMale = IsDefined(m) && m.isMale;
+    let isMale = IsDefined(this.m_prev) && this.m_prev.GetDraftIsMale();
     let genderLabel = isMale ? "MASC" : "FEM";
+    let finishLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetFinishName(this.m_prev.GetDraftFinishIndex()) : "WHITE";
+    let poseLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetPoseName(this.m_prev.GetDraftPoseIndex()) : "FRONT";
 
-    this.BuildStageOverlays(m);
+    this.BuildStageOverlays();
 
     // Header (inner width = 1868 px) — wrap title in fixed-width canvas so CANCEL aligns cleanly to the right
     let hdr = this.MakeRow(16.0);
@@ -569,8 +575,6 @@ public class FashionHousePopup extends InGamePopup {
       this.AddBtn(r1, s"P\(i + 1)", 128.0, 72.0, 34, "mannequin", i, "", this.m_selectedMannequin == i);
       i += 1;
     };
-    let finishLabel = IsDefined(m) ? FashionHouseSystem.GetFinishName(m.finishIndex) : "WHITE";
-    let poseLabel = IsDefined(m) ? FashionHouseSystem.GetPoseName(m.poseIndex) : "FRONT";
     this.AddBtn(r1, s"RIG: \(genderLabel)", 230.0, 72.0, 30, "gender", 0, "", false);
     this.AddBtn(r1, s"MAT: \(finishLabel)", 280.0, 72.0, 30, "finish", 0, "", false);
     this.AddBtn(r1, s"POSE: \(poseLabel)", 310.0, 72.0, 30, "pose", 0, "", false);
@@ -682,15 +686,16 @@ public class FashionHousePopup extends InGamePopup {
     eqTitle.SetText("EQUIPPED ON DRAFT (CLICK TO REMOVE):");
     eqTitle.Reparent(this.m_panel);
 
-    if IsDefined(m) {
+    if IsDefined(this.m_prev) {
+      let entries = this.m_prev.GetDraftEntries();
       let eqRow = this.MakeRow(10.0);
       let shown = 0;
       let ei = 0;
-      while ei < ArraySize(m.entries) && shown < 10 {
+      while ei < ArraySize(entries) && shown < 10 {
         if shown == 5 {
           eqRow = this.MakeRow(10.0);
         };
-        let ent = m.entries[ei];
+        let ent = entries[ei];
         let shortS = FHSlotHelper.GetSlotShortName(ent.slotID);
         this.AddBtn(eqRow, s"× \(shortS)", 365.0, 56.0, 28, "unequip", ei, ent.slotStr, true);
         shown += 1;
@@ -782,64 +787,66 @@ public class FashionHousePopup extends InGamePopup {
 
     let tag = clicked.actionTag;
     if Equals(tag, "apply_window") {
-      this.m_sys.CommitPreviewSession();
+      if IsDefined(this.m_prev) {
+        this.m_prev.CommitDraftToWindow();
+      };
       this.Close();
       return true;
     };
     if Equals(tag, "cancel") {
-      this.m_sys.CancelPreviewSession();
+      if IsDefined(this.m_prev) {
+        this.m_prev.ClosePreview();
+      };
       this.Close();
       return true;
     };
     if Equals(tag, "rot_l") {
-      this.m_sys.RotatePreview(-45.0);
+      if IsDefined(this.m_prev) { this.m_prev.RotatePreview(-45.0); };
       return true;
     };
     if Equals(tag, "rot_r") {
-      this.m_sys.RotatePreview(45.0);
+      if IsDefined(this.m_prev) { this.m_prev.RotatePreview(45.0); };
       return true;
     };
-    if Equals(tag, "rot_front") {
-      this.m_sys.SetPreviewYaw(-90.0);
+    if Equals(tag, "rot_reset") {
+      if IsDefined(this.m_prev) { this.m_prev.ResetPreviewView(); };
       return true;
     };
-    if Equals(tag, "rot_side_l") {
-      this.m_sys.SetPreviewYaw(-180.0);
+    if Equals(tag, "zoom_out") {
+      if IsDefined(this.m_prev) { this.m_prev.ZoomPreview(-0.15); };
       return true;
     };
-    if Equals(tag, "rot_back") {
-      this.m_sys.SetPreviewYaw(90.0);
-      return true;
-    };
-    if Equals(tag, "rot_side_r") {
-      this.m_sys.SetPreviewYaw(0.0);
+    if Equals(tag, "zoom_in") {
+      if IsDefined(this.m_prev) { this.m_prev.ZoomPreview(0.15); };
       return true;
     };
     if Equals(tag, "mannequin") {
       if clicked.actionArg != this.m_selectedMannequin {
         this.m_selectedMannequin = clicked.actionArg;
-        this.m_sys.BeginPreviewSession(this.m_selectedMannequin);
+        if IsDefined(this.m_prev) {
+          this.m_prev.LoadDraftFromWindow(this.m_selectedMannequin);
+        };
         this.RebuildUI();
       };
       return true;
     };
     if Equals(tag, "gender") {
-      this.m_sys.ToggleMannequinGender(this.m_selectedMannequin);
+      if IsDefined(this.m_prev) { this.m_prev.DraftToggleGender(); };
       this.RebuildUI();
       return true;
     };
     if Equals(tag, "finish") {
-      this.m_sys.CycleMannequinFinish(this.m_selectedMannequin);
+      if IsDefined(this.m_prev) { this.m_prev.DraftCycleFinish(); };
       this.RebuildUI();
       return true;
     };
     if Equals(tag, "pose") {
-      this.m_sys.CycleMannequinPose(this.m_selectedMannequin);
+      if IsDefined(this.m_prev) { this.m_prev.DraftCyclePose(); };
       this.RebuildUI();
       return true;
     };
     if Equals(tag, "strip") {
-      this.m_sys.StripMannequin(this.m_selectedMannequin);
+      if IsDefined(this.m_prev) { this.m_prev.DraftStripAll(); };
       this.RebuildUI();
       return true;
     };
@@ -919,7 +926,9 @@ public class FashionHousePopup extends InGamePopup {
     if Equals(tag, "equip") {
       if clicked.actionArg >= 0 && clicked.actionArg < ArraySize(this.m_filtered) {
         let item = this.m_filtered[clicked.actionArg];
-        this.m_sys.EquipItem(this.m_selectedMannequin, item.defaultSlot, item.idStr);
+        if IsDefined(this.m_prev) {
+          this.m_prev.DraftEquipItem(item.defaultSlot, item.idStr);
+        };
         this.RebuildUI();
       };
       return true;
@@ -936,8 +945,8 @@ public class FashionHousePopup extends InGamePopup {
     };
     if Equals(tag, "equip_override") {
       let sid = TDBID.Create(clicked.actionStr);
-      if TDBID.IsValid(sid) && NotEquals(this.m_overrideItemStr, "") {
-        this.m_sys.EquipItem(this.m_selectedMannequin, sid, this.m_overrideItemStr);
+      if TDBID.IsValid(sid) && NotEquals(this.m_overrideItemStr, "") && IsDefined(this.m_prev) {
+        this.m_prev.DraftEquipItem(sid, this.m_overrideItemStr);
       };
       this.m_viewMode = 0;
       this.RebuildUI();
@@ -953,20 +962,24 @@ public class FashionHousePopup extends InGamePopup {
     };
     if Equals(tag, "unequip") {
       let sid = TDBID.Create(clicked.actionStr);
-      if TDBID.IsValid(sid) {
-        this.m_sys.UnequipSlot(this.m_selectedMannequin, sid);
+      if TDBID.IsValid(sid) && IsDefined(this.m_prev) {
+        this.m_prev.DraftUnequipSlot(sid);
         this.RebuildUI();
       };
       return true;
     };
     if Equals(tag, "save_lb") {
-      this.m_sys.SaveLookbookFromMannequin(this.m_selectedMannequin, "");
+      if IsDefined(this.m_prev) {
+        this.m_prev.DraftSaveLookbook();
+      };
       this.m_viewMode = 1;
       this.RebuildUI();
       return true;
     };
     if Equals(tag, "apply_lb") {
-      this.m_sys.ApplyLookbookToMannequin(this.m_selectedMannequin, clicked.actionArg);
+      if IsDefined(this.m_prev) {
+        this.m_prev.DraftLoadLookbook(clicked.actionArg);
+      };
       this.m_viewMode = 0;
       this.RebuildUI();
       return true;

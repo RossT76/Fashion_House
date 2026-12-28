@@ -83,6 +83,13 @@
 - **Auto-framed front preview & unfreeze fix (`FashionHouse_Mannequins.reds`):** Opening a console saves V's spot, steps V to `X = -2331.95, Y = manY + 0.85`, levels camera pitch (`ResetPitch()`), and calls `UnsetIndividualTimeDilation()` before rotating or equipping/unequipping so both the turntable spin and newly equipped clothes apply immediately on screen (then re-freezes after `0.25–0.45 s`). Closing restores V's exact position/yaw
 - Compiled cleanly (0 errors, 0 warnings); packaged in `release\FashionHouse_v0.9.1.zip`
 
+## 0.9.3: True isolated on-screen 3D preview puppet (Option A, 28 Dec, built by Gemini)
+- **Live window dummies untouched:** All 4 window mannequins stay facing the street untouched while designing. V's camera no longer moves or teleports
+- **New `FashionHouse_Preview.reds` (`FHPreviewSystem`):** Opens Cyberpunk's native isolated 3D studio preview (`base\gameplay\gui\widgets\notifications\garment_item_preview.inkwidget`) behind the full-screen Clothing Designer UI — clean dark studio backdrop (`bg` opacity 0.97, no street/cars/console in frame), 3D preview puppet centered in the left stage (`wrapper/preview`), stripped of V's initial clothes and loaded with the target window mannequin's draft outfit
+- **Instant turntable spin & zoom:** `< -45°`, `RESET VIEW`, `+45° >` call native `WardrobeSetPreviewGameController.Rotate()`, plus `ZOOM -` / `ZOOM +`
+- **True Draft -> Apply / Cancel:** All catalog clicks dress only the isolated on-screen preview puppet. Clicking **APPLY TO WINDOW** pushes the completed outfit, rig, finish, and window pose to the live window mannequin and saves; **CANCEL** / `ESC` closes the preview without ever touching the window
+- Compiled cleanly (0 errors, 0 warnings); packaged in `release\FashionHouse_v0.9.3.zip`
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
