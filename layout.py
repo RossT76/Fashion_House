@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.13. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.16. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -29,10 +29,11 @@ def turned(g,name,m,x,y,z,yaw,s,app='default'):
     a=math.radians(yaw); l=3*s[0]; t=.2*s[1]; P(g,name,m,x-l*math.cos(a)-t*math.sin(a),y-l*math.sin(a)+t*math.cos(a),z,(yaw+180+180)%360-180,s,app)
 def low(g,name,x,y,z,yaw,l,h,app='default',sy=.1): turned(g,name,'low3',x,y,z,yaw,(l/3,sy,h),app)
 g='10_Floor_Ceiling'; FU=.012        # fitting room floor sits 12 mm higher: the pavement slab outside reaches z 12.847 in its south-west corner
+TILT=math.degrees(math.asin(FU/3))   # the showroom's last 3 m of floor (y 22.82 to 25.82) rise by FU, so there is no step at the opening
 for x in(-2333.92,-2330.92,-2327.92,-2324.92,-2321.92):
     for m,k,z in(('floor','Floor',F),('ceil','Ceiling',C)):
         if x!=E: P(g,f'{k}_S_{x:.0f}',m+'6',x,NS,z)
-        P(g,f'{k}_M1_{x:.0f}',m+'6',x,22.82,z); P(g,f'{k}_M2_{x:.0f}',m+'3',x,N,z); P(g,f'{k}_N_{x:.0f}',m+'6',x,B1,z+FU*(k=='Floor'))
+        P(g,f'{k}_M1_{x:.0f}',m+'6',x,22.82,z); P(g,f'{k}_M2_{x:.0f}',m+'3',x,N,z+FU*(k=='Floor'),0,(1,1,1),'default',TILT*(k=='Floor')); P(g,f'{k}_N_{x:.0f}',m+'6',x,B1,z+FU*(k=='Floor'))
         if W<x-3+.01 or 1:
             if x!=E: P(g,f'{k}_Bay_{x:.0f}',m+'3',x,B2,z+FU*(k=='Floor'))
 g='11_Walls'
@@ -90,9 +91,10 @@ for i,a in enumerate((18,-18,18)):
 # Clothes rails. The stand runs along its own Y and hangers hook on at the top. Clothes stick out 0.36 m each side, so keep the rail 0.42 m from a wall
 RZ=.9                                 # stand height scale: rail at 1.8 m
 def rail(g,name,x,y,yaw,clothes):
-    P(g,name,'rail',x,y,F+(FU if y>N else 0),yaw,(1,1,RZ)); a=math.radians(yaw); n=len(clothes)
+    up=FU*min(1,max(0,(y-22.82)/3))   # follows the floor
+    P(g,name,'rail',x,y,F+up,yaw,(1,1,RZ)); a=math.radians(yaw); n=len(clothes)
     for i,c in enumerate(clothes):
-        d=(i-(n-1)/2)*1.12/(n-1); P(g,f'{name}_{i+1}_{c}',c,x-d*math.sin(a),y+d*math.cos(a),F+(FU if y>N else 0)+2.012*RZ,yaw+90+(5,-4,2,-6,4,-2,3)[i%7])
+        d=(i-(n-1)/2)*1.12/(n-1); P(g,f'{name}_{i+1}_{c}',c,x-d*math.sin(a),y+d*math.cos(a),F+up+2.012*RZ,yaw+90+(5,-4,2,-6,4,-2,3)[i%7])
 rail('20_Showroom','Rail_1',-2327.7,NW-.42,90,('fa','fe','fc','fb','fd','fe'))
 rail('20_Showroom','Rail_2',-2325.2,NW-.42,90,('ma','me','mc','md','mb'))
 rail(g,'Rail_3',-2326.6,26.04+.42,90,('fd','mc','fb','me','fa'))

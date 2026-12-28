@@ -5,6 +5,10 @@ streaming:
   sectors:
     - path: base\worlds\03_night_city\_compiled\default\exterior_-37_0_0_0.streamingsector
       expectedNodes: 568
+      nodeMutations:
+        - index: 2   # base game "wait" spot in front of the shop: 15 cm below the pavement (was z 12.621), so people stood sunk to the ankles
+          type: worldAISpotNode
+          position: [-2345.506, 15.287, 12.768, 1.0]
       nodeDeletions:
         - index: 39
           type: worldStaticLightNode
