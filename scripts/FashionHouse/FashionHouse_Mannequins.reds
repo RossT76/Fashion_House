@@ -3,6 +3,7 @@
 module FashionHouse.Mannequins
 import EquipmentEx.*
 import FashionHouse.Catalog.*
+import FashionHouse.Storage.*
 import RedFileSystem.*
 
 public class FHSlotEntry {
@@ -201,7 +202,7 @@ public class FashionHouseSystem extends ScriptableSystem {
 
   public func GetPanelPosition(index: Int32) -> Vector4 {
     let y = 18.60 + Cast<Float>(index) * 1.80;
-    return Vector4(-2332.80, y, 12.84, 1.0);
+    return Vector4(-2333.75, y, 12.84, 1.0);
   }
 
   public func GetNearestPanelIndex() -> Int32 {
@@ -443,6 +444,12 @@ public class FashionHouseSystem extends ScriptableSystem {
         ts.RemoveItemFromSlot(npc, slotID);
         ts.GiveItem(npc, itemID, 1);
         ts.AddItemToSlot(npc, slotID, itemID, true);
+        // The item can need a moment to arrive, so check again shortly and refit it if it did not attach
+        m.applyToken += 1;
+        GameInstance.GetDelaySystem(gi).DelayCallback(
+          FHApplyMannequinCallback.Create(this, index, m.applyToken, 3),
+          0.35
+        );
       };
     } else if !m.spawned {
       this.m_windowActive = true;
@@ -604,7 +611,7 @@ public class FashionHouseSystem extends ScriptableSystem {
   }
 
   private func SaveMannequins() -> Void {
-    let storage = FileSystem.GetStorage("FashionHouse");
+    let storage = FHStorage.Get();
     if !IsDefined(storage) {
       return;
     };
@@ -620,7 +627,7 @@ public class FashionHouseSystem extends ScriptableSystem {
   }
 
   private func LoadMannequins() -> Void {
-    let storage = FileSystem.GetStorage("FashionHouse");
+    let storage = FHStorage.Get();
     if !IsDefined(storage) || NotEquals(storage.Exists("mannequins.txt"), FileSystemStatus.True) {
       return;
     };
@@ -648,7 +655,7 @@ public class FashionHouseSystem extends ScriptableSystem {
   }
 
   private func SaveLookbooks() -> Void {
-    let storage = FileSystem.GetStorage("FashionHouse");
+    let storage = FHStorage.Get();
     if !IsDefined(storage) {
       return;
     };
@@ -665,7 +672,7 @@ public class FashionHouseSystem extends ScriptableSystem {
 
   private func LoadLookbooks() -> Void {
     ArrayClear(this.m_lookbooks);
-    let storage = FileSystem.GetStorage("FashionHouse");
+    let storage = FHStorage.Get();
     if !IsDefined(storage) || NotEquals(storage.Exists("lookbooks.txt"), FileSystemStatus.True) {
       return;
     };

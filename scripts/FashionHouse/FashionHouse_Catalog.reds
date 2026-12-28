@@ -2,6 +2,7 @@
 
 module FashionHouse.Catalog
 import EquipmentEx.*
+import FashionHouse.Storage.*
 import RedFileSystem.*
 
 @if(ModuleExists("VirtualAtelier.Systems"))
@@ -191,7 +192,7 @@ public class FHCatalog {
 
   private func LoadFavorites() -> Void {
     ArrayClear(this.m_favorites);
-    let storage = FileSystem.GetStorage("FashionHouse");
+    let storage = FHStorage.Get();
     if !IsDefined(storage) {
       return;
     };
@@ -209,7 +210,7 @@ public class FHCatalog {
   }
 
   private func SaveFavorites() -> Void {
-    let storage = FileSystem.GetStorage("FashionHouse");
+    let storage = FHStorage.Get();
     if !IsDefined(storage) {
       return;
     };

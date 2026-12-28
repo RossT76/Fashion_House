@@ -168,15 +168,18 @@ public class FashionHousePopup extends InGamePopup {
   public static func Create() -> ref<FashionHousePopup> {
     let self = new FashionHousePopup();
     self.m_initialMannequin = -1;
-    self.CreateInstance();
     return self;
   }
 
   public static func CreateForMannequin(mannequinIdx: Int32) -> ref<FashionHousePopup> {
     let self = new FashionHousePopup();
     self.m_initialMannequin = mannequinIdx;
-    self.CreateInstance();
     return self;
+  }
+
+  // Codeware shows no mouse pointer unless the popup asks for one; without this nothing in the menu can be clicked
+  public func UseCursor() -> Bool {
+    return true;
   }
 
   // Keep world unblurred, un-blacked-out, and live so player watches mannequins dress in real time
@@ -490,10 +493,11 @@ public class FashionHousePopup extends InGamePopup {
     if !evt.IsAction(n"click") {
       return false;
     };
-    let targetWidget = evt.GetTarget();
+    let targetWidget = evt.GetCurrentTarget();
     let clicked: ref<FHActionButton> = null;
     for b in this.m_buttons {
-      if Equals(b.root.GetName(), targetWidget.GetName()) {
+      let btn: wref<inkWidget> = b.root;
+      if Equals(btn, targetWidget) {
         clicked = b;
         break;
       };
