@@ -77,6 +77,11 @@
 - **Lazy-loaded clothing preview icons (`FashionHouse_UI.reds`):** 8-per-page neo-kitsch rows with `46x46` `inkImage` thumbnails resolved lazily via `IconPath -> IconsNameResolver -> itemRec.Icon()` (zero preload/VRAM spike, `FH` fallback if unmapped)
 - Compiled cleanly via `scc_lib.dll` against game bundle + EquipmentEx + Virtual Atelier + Codeware + ArchiveXL + TweakXL + RedFileSystem (0 errors, 0 warnings); packaged in `release\FashionHouse_v0.9.0.zip`
 
+## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
+- 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
+- User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
+- Nothing else changed from 0.9.0. Package: `release\FashionHouse_v0.9.1.zip`
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
@@ -85,7 +90,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.8.5: menu clicks, outfits saved after a restart, new rooms, lights
+- Test 0.9.1: menu clicks, outfits saved after a restart, new rooms, lights
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

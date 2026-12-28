@@ -8,6 +8,12 @@ streaming:
       nodeDeletions:
         - index: 39
           type: worldStaticLightNode
+        - index: 254
+          type: worldEntityNode
+        - index: 255
+          type: worldEntityNode
+        - index: 256
+          type: worldEntityNode
         - index: 266
           type: worldEntityNode
           debugName: ''
