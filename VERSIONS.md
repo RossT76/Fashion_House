@@ -13,5 +13,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.2 | Claude and Gemini | clash, do not use | Two different builds had this number |
 | 0.9.3 | Claude and Gemini | clash, do not use | Two different builds had this number |
 | 0.9.4 | Claude | released, not yet tested in game | Glass shop door, sliding bathroom door and flicker fix (Claude) plus the separate preview model and menu (Gemini) |
+| 0.9.5 | Claude | in progress | Wood grain matched over both doors, shower tray turned round (room only, no script changes) |
 
-**Next free number: 0.9.5**
+**Next free number: 0.9.6**
