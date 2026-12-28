@@ -2,7 +2,7 @@ import json,copy,os,re,subprocess,shutil
 D='fashion_house\\mannequins\\'; O='arc2/fashion_house/mannequins/'; os.makedirs('js',exist_ok=True)
 cn=lambda v:{"$type":"CName","$storage":"string","$value":v}
 rp=lambda v,f='Default':{"DepotPath":{"$type":"ResourcePath","$storage":"string","$value":v},"Flags":f}
-FIN={'white':((.80,.79,.76),0.,.28),'black':((.018,.018,.02),0.,.42),'chrome':((.78,.79,.81),1.,.09),'gold':((.83,.58,.24),1.,.16)}
+FIN={'white':((.80,.79,.76),0.,.28),'black':((.018,.018,.02),0.,.42),'chrome':((.92,.94,.97),.80,.24),'gold':((.95,.68,.28),.80,.26)}   # not fully metal: the shop has no reflection probe, so pure metal looks black
 BJ={'female':'x/base/characters/common/base_bodies/woman_average/t0_000_wa_base__full.mesh.json','male':'x/base/characters/common/base_bodies/man_average/t0_000_ma_base__full.mesh.json'}
 hdr=json.load(open(BJ['female']))
 lb=hdr['Data']['RootChunk']['localMaterialBuffer']; tpl=next(m for m in lb['materials'])

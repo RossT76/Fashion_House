@@ -170,6 +170,13 @@
 - The mirror and tap prompts can both show when V faces the sink
 - Checked: packed and read back (255 nodes, 2 doors, 2 bathroom devices), scripts compile with no new kinds of error, rendered outside the game. In `ClothingStore.blend` the toilet, tap and shower are stand-ins for the devices
 
+## 0.9.15: brighter chrome and gold (28 Dec, built by Claude, not yet tested in game)
+- In game (28 Dec): chrome looked glossy black in the fitting room. Likely cause: pure metal shows only reflections, and the room has no reflection probe
+- Chrome is now (0.92, 0.94, 0.97), metal 0.80, roughness 0.24 (was metal 1.0, roughness 0.09). Gold is now (0.95, 0.68, 0.28), 0.80, 0.26 (was 1.0, 0.16). White and black unchanged
+- No probe added: it needs a reflection image made for the room. Try it only if chrome is still too dark
+- **Every build must use `mannequins\FashionHouse_Mannequins.archive`** from the repo, not the copy in an older zip
+- Package is 0.9.13 plus this; Gemini's 0.9.14 was in progress at the time
+
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
 - Records: `Character.FashionHouse_Mannequin_Female` and `Character.FashionHouse_Mannequin_Male`
@@ -178,7 +185,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.13: shower, toilet, tap, chair, mirror, rails, designer preview, outfits saved after a restart, both doors
+- Test 0.9.15: chrome and gold, shower, toilet, tap, chair, mirror, rails, designer preview, outfits saved after a restart, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
