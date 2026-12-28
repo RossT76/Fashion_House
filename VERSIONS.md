@@ -23,5 +23,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.12 | Claude | released, not yet tested in game | Toilet, towel and fitting room cabinet moved; three clothes rails; desk chair collision; sit action on the desk chair and working bathroom mirror (both need Native Interactions Framework). Scripts are 0.9.11, unchanged |
 | 0.9.13 | Claude | released, not yet tested in game | Usable shower (Native Interactions Framework), flushing toilet and running tap (the game's own devices). New script `FashionHouse_Bathroom.reds`; the others are 0.9.11, unchanged |
 | 0.9.14 | Gemini | in progress | UI polish: square 1:1 clothing icons, remove P1-P4 tabs (1 console per model), two-tier EquipmentEx slot filters & expandable SLOT picker |
+| 0.9.15 | Claude | in progress | Brighter chrome and gold mannequins |
 
-**Next free number: 0.9.15**
+**Next free number: 0.9.16**
