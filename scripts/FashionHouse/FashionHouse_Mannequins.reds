@@ -455,7 +455,7 @@ public class FashionHouseSystem extends ScriptableSystem {
           if ItemID.IsValid(itemID) {
             ts.RemoveItemFromSlot(npc, e.slotID);
             ts.GiveItem(npc, itemID, 1);
-            ts.AddItemToSlot(npc, e.slotID, itemID, true);
+            ts.AddItemToSlot(npc, e.slotID, itemID);
           };
         };
       };
@@ -474,7 +474,7 @@ public class FashionHouseSystem extends ScriptableSystem {
             if ItemID.IsValid(itemID) {
               ts.RemoveItemFromSlot(npc, e.slotID);
               ts.GiveItem(npc, itemID, 1);
-              ts.AddItemToSlot(npc, e.slotID, itemID, true);
+              ts.AddItemToSlot(npc, e.slotID, itemID);
               retried = true;
             };
           };
@@ -534,7 +534,7 @@ public class FashionHouseSystem extends ScriptableSystem {
       if ItemID.IsValid(itemID) {
         ts.RemoveItemFromSlot(npc, slotID);
         ts.GiveItem(npc, itemID, 1);
-        ts.AddItemToSlot(npc, slotID, itemID, true);
+        ts.AddItemToSlot(npc, slotID, itemID);
         // Settle pass and re-freeze after garment attaches
         m.applyToken += 1;
         GameInstance.GetDelaySystem(gi).DelayCallback(

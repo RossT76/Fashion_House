@@ -397,6 +397,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
 
     if stage == 2 {
+      let recSlots = TweakDBInterface.GetForeignKeyArray(npc.GetRecordID() + t".attachmentSlots");
       for e in this.m_draftEntries {
         let tid = TDBID.Create(e.itemStr);
         if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
@@ -405,11 +406,9 @@ public class FHPreviewSystem extends ScriptableSystem {
             let curObj = ts.GetItemInSlot(npc, e.slotID);
             if !IsDefined(curObj) || NotEquals(ItemID.GetTDBID(curObj.GetItemID()), tid) {
               ts.RemoveItemFromSlot(npc, e.slotID);
-              ts.GiveItem(npc, itemID, 1);
-              let ok = ts.AddItemToSlot(npc, e.slotID, itemID, true);
-              if !ok {
-                FTLog(s"[FashionHouse] Preview Stage 2 AddItemToSlot failed: \(e.itemStr) -> \(e.slotStr)");
-              };
+              let gave = ts.GiveItem(npc, itemID, 1);
+              let ok = ts.AddItemToSlot(npc, e.slotID, itemID);
+              FTLog(s"[FashionHouse] Stage2 slots=\(ArraySize(recSlots)) item=\(e.itemStr) slot=\(e.slotStr) gave=\(gave) add=\(ok)");
             };
           };
         };
@@ -421,14 +420,17 @@ public class FHPreviewSystem extends ScriptableSystem {
     if stage == 3 {
       let retried = false;
       for e in this.m_draftEntries {
-        if !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
+        let attached = IsDefined(ts.GetItemInSlot(npc, e.slotID));
+        FTLog(s"[FashionHouse] Stage3 slot=\(e.slotStr) attached=\(attached)");
+        if !attached {
           let tid = TDBID.Create(e.itemStr);
           if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
             let itemID = ItemID.FromTDBID(tid);
             if ItemID.IsValid(itemID) {
               ts.RemoveItemFromSlot(npc, e.slotID);
               ts.GiveItem(npc, itemID, 1);
-              ts.AddItemToSlot(npc, e.slotID, itemID, true);
+              let ok2 = ts.AddItemToSlot(npc, e.slotID, itemID);
+              FTLog(s"[FashionHouse] Stage3 retry item=\(e.itemStr) slot=\(e.slotStr) add=\(ok2)");
               retried = true;
             };
           };
