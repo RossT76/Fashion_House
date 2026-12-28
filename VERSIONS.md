@@ -27,5 +27,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.16 | Claude | released, not yet tested in game | 0.9.14 and 0.9.15 together, plus: step in the floor at the fitting room opening removed; base-game standing spot outside the window raised 15 cm to pavement height. Scripts are 0.9.14, unchanged |
 | 0.9.17 | Gemini | released | Fix clothes not appearing on mannequins: unconditionally register EquipmentEx + base clothing slots on `FashionHouse_Mannequin_Female`/`Male` (bypassing `AttachmentSlots.Chest` filter) and delay `AddItemToSlot` 0.05s after unfreezing in `DraftEquipItem`. Built on Claude's 0.9.16 |
 | 0.9.18 | Gemini | released | Switch `AddItemToSlot` to 3-arg call (matching NPC Outfit Manager, `isCached=false`) + add Stage 2/3 `FTLog` diagnostics to verify slot count, `GiveItem`, `AddItemToSlot`, and `GetItemInSlot` |
+| 0.9.19 | Claude | in progress | Mannequin files: put back the Male/Female and Average tags that were stripped when the mannequins were made (likely reason clothes attach but are not drawn) + log the gender and garment appearance. Built on 0.9.18 |
 
-**Next free number: 0.9.19**
+**Next free number: 0.9.20**
