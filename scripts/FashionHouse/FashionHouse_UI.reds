@@ -31,12 +31,12 @@ public class FashionHouseMenuSystem extends ScriptableSystem {
       this.m_activePopup = null;
     };
     if IsDefined(this.m_gameController) {
-      // Open isolated on-screen 3D preview FIRST (dark studio backdrop + left-half 3D puppet)
+      // Spawn separate Fitting Room preview dummy + free camera (leaves live window mannequins untouched)
       let prev = FHPreviewSystem.GetInstance(this.GetGameInstance());
       if IsDefined(prev) {
-        prev.OpenPreview(this.m_gameController, mannequinIdx);
+        prev.OpenPreview(mannequinIdx);
       };
-      // Open full-screen Clothing Designer UI SECOND (on top so all clicks hit our UI cleanly)
+      // Open full-screen Clothing Designer UI
       let popup = FashionHousePopup.CreateForMannequin(mannequinIdx);
       this.m_activePopup = popup;
       popup.Open(this.m_gameController);
@@ -349,14 +349,6 @@ public class FashionHousePopup extends InGamePopup {
   // Cyberpunk 2077 InkUI virtual resolution is 3840 x 2160
   protected func CreateContainer() -> Void {
     let root = this.GetRootCompoundWidget();
-
-    // Clean full-screen obsidian studio backdrop (hides street/cars/console behind the Designer)
-    let studioBg = new inkRectangle();
-    studioBg.SetName(n"fh_studio_bg");
-    studioBg.SetAnchor(inkEAnchor.Fill);
-    studioBg.SetTintColor(HDRColor(0.035, 0.030, 0.045, 1.0));
-    studioBg.SetOpacity(0.96);
-    studioBg.Reparent(root);
 
     // ---- LEFT HALF: Open Framed 3D Model Stage (1660 x 1984, 88px safe margin for 3D visor curve) ----
     let stageFrame = new inkCanvas();
@@ -838,11 +830,11 @@ public class FashionHousePopup extends InGamePopup {
       return true;
     };
     if Equals(tag, "zoom_out") {
-      if IsDefined(this.m_prev) { this.m_prev.ZoomPreview(-0.15); };
+      if IsDefined(this.m_prev) { this.m_prev.ZoomPreview(-5.0); };
       return true;
     };
     if Equals(tag, "zoom_in") {
-      if IsDefined(this.m_prev) { this.m_prev.ZoomPreview(0.15); };
+      if IsDefined(this.m_prev) { this.m_prev.ZoomPreview(5.0); };
       return true;
     };
     if Equals(tag, "mannequin") {

@@ -1,21 +1,77 @@
-// Fashion House — Isolated On-Screen 3D Preview Puppet (garment_item_preview.inkwidget)
-// Keeps all 4 live window mannequins 100% untouched while designing outfits on an isolated studio model.
+// Fashion House — Option B: Separate Temporary Fitting Room Preview Mannequin + Free Camera
+// Keeps all 4 live window mannequins 100% untouched until Apply, never teleports V, and leaves the normal wardrobe untouched.
 
 module FashionHouse.Preview
 import EquipmentEx.*
 import FashionHouse.Mannequins.*
 
-@addField(WardrobeSetPreviewGameController)
-public let fhPreviewOwned: Bool;
+public class FHPreviewCameraCallback extends DelayCallback {
+  public let m_sys: wref<FHPreviewSystem>;
+  public let m_sessionToken: Int32;
+  public let m_attempt: Int32;
+
+  public static func Create(sys: ref<FHPreviewSystem>, sessionToken: Int32, attempt: Int32) -> ref<FHPreviewCameraCallback> {
+    let cb = new FHPreviewCameraCallback();
+    cb.m_sys = sys;
+    cb.m_sessionToken = sessionToken;
+    cb.m_attempt = attempt;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_sys) {
+      this.m_sys.PollCameraSpawn(this.m_sessionToken, this.m_attempt);
+    };
+  }
+}
+
+public class FHPreviewDummyCallback extends DelayCallback {
+  public let m_sys: wref<FHPreviewSystem>;
+  public let m_sessionToken: Int32;
+  public let m_dummyToken: Int32;
+  public let m_stage: Int32;
+  public let m_attempt: Int32;
+
+  public static func Create(sys: ref<FHPreviewSystem>, sessionToken: Int32, dummyToken: Int32, stage: Int32, attempt: Int32) -> ref<FHPreviewDummyCallback> {
+    let cb = new FHPreviewDummyCallback();
+    cb.m_sys = sys;
+    cb.m_sessionToken = sessionToken;
+    cb.m_dummyToken = dummyToken;
+    cb.m_stage = stage;
+    cb.m_attempt = attempt;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_sys) {
+      this.m_sys.RunDummyApplyStage(this.m_sessionToken, this.m_dummyToken, this.m_stage, this.m_attempt);
+    };
+  }
+}
 
 public class FHPreviewSystem extends ScriptableSystem {
+  // ---- Easy-to-adjust Fitting Room stage & camera framing constants ----
+  public static func GetDummyPosition() -> Vector4 { return Vector4(-2330.92, 32.60, 13.06, 1.0); }
+  public static func GetDummyBaseYaw() -> Float    { return 180.0; } // Faces South toward camera
+  public static func GetCameraPosition() -> Vector4 { return Vector4(-2329.67, 28.30, 14.00, 1.0); }
+  public static func GetCameraYaw() -> Float       { return 0.0; }   // Looks North toward stage
+  public static func GetDefaultFOV() -> Float      { return 35.0; }  // Vertical FOV (~35 frames dummy in left half)
+
   private let m_active: Bool;
+  private let m_sessionToken: Int32;
   private let m_targetWindowIdx: Int32;
-  private let m_token: ref<inkGameNotificationToken>;
-  private let m_previewCtrl: wref<WardrobeSetPreviewGameController>;
-  private let m_previewImage: wref<inkImage>;
-  private let m_currentYaw: Float;
-  private let m_currentZoom: Float;
+
+  // Dedicated temporary preview dummy (NEVER added to m_mannequins or written to mannequins.txt)
+  private let m_dummyID: EntityID;
+  private let m_dummySpawned: Bool;
+  private let m_dummyToken: Int32;
+  private let m_dummyYawDeg: Float;
+
+  // Dedicated free camera entity (V is never teleported)
+  private let m_camID: EntityID;
+  private let m_camSpawned: Bool;
+  private let m_camComp: wref<CameraComponent>;
+  private let m_camFov: Float;
 
   // Isolated Draft State (never touches live window mannequins until CommitDraftToWindow)
   private let m_draftIsMale: Bool;
@@ -25,6 +81,16 @@ public class FHPreviewSystem extends ScriptableSystem {
 
   public static func GetInstance(gi: GameInstance) -> ref<FHPreviewSystem> {
     return GameInstance.GetScriptableSystemsContainer(gi).Get(n"FashionHouse.Preview.FHPreviewSystem") as FHPreviewSystem;
+  }
+
+  private func OnDetach() -> Void {
+    this.ClosePreview();
+  }
+
+  private func MakeYawAngles(yawDeg: Float) -> EulerAngles {
+    let e: EulerAngles;
+    e.Yaw = yawDeg;
+    return e;
   }
 
   public func IsActive() -> Bool {
@@ -70,117 +136,213 @@ public class FHPreviewSystem extends ScriptableSystem {
         };
       };
     };
-    this.SyncDraftToPreviewPuppet();
+    if this.m_active {
+      this.m_dummyYawDeg = FHPreviewSystem.GetDummyBaseYaw();
+      this.SpawnPreviewDummy();
+    };
   }
 
-  public func OpenPreview(gameCtrl: ref<inkGameController>, windowIdx: Int32) -> Void {
+  public func OpenPreview(windowIdx: Int32) -> Void {
     this.ClosePreview();
-    this.LoadDraftFromWindow(windowIdx);
+
+    this.m_sessionToken += 1;
     this.m_active = true;
-    this.m_currentYaw = 0.0;
-    this.m_currentZoom = 1.0;
+    this.m_dummyYawDeg = FHPreviewSystem.GetDummyBaseYaw();
+    this.m_camFov = FHPreviewSystem.GetDefaultFOV();
 
-    if IsDefined(gameCtrl) {
-      let data = new InventoryItemPreviewData();
-      data.queueName = n"modal_popup";
-      data.notificationName = n"base\\gameplay\\gui\\widgets\\notifications\\garment_item_preview.inkwidget";
-      data.isBlocking = false;
-      data.useCursor = false;
-      this.m_token = gameCtrl.ShowGameNotification(data);
-    };
+    this.LoadDraftFromWindow(windowIdx);
+    this.SpawnPreviewCamera();
   }
 
-  public func ClosePreview() -> Void {
-    this.m_active = false;
-    this.m_previewCtrl = null;
-    this.m_previewImage = null;
-    if IsDefined(this.m_token) {
-      let tok = this.m_token;
-      this.m_token = null;
-      tok.TriggerCallback(null);
-    };
-  }
-
-  public func AttachPreviewController(ctrl: ref<WardrobeSetPreviewGameController>) -> Void {
-    this.m_previewCtrl = ctrl;
-    let root = ctrl.GetRootCompoundWidget();
-    if IsDefined(root) {
-      root.SetInteractive(false);
-      // Hide the vanilla crimson bg and window frame so our full-screen Designer UI stays crisp and clickable
-      let bg = root.GetWidget(n"bg");
-      if IsDefined(bg) {
-        bg.SetVisible(false);
-      };
-      let win = root.GetWidget(n"wrapper/window");
-      if IsDefined(win) {
-        win.SetVisible(false);
-      };
-      let img = root.GetWidget(n"wrapper/preview") as inkImage;
-      if IsDefined(img) {
-        img.SetInteractive(false);
-        // Shift from screen center (1920) to left stage center (~960) on the 3840x2160 InkUI canvas
-        img.SetTranslation(Vector2(-960.0, 0.0));
-        img.SetScale(Vector2(1.0, 1.0));
-        this.m_previewImage = img;
-      };
-    };
-  }
-
-  public func DetachPreviewController(ctrl: ref<WardrobeSetPreviewGameController>) -> Void {
-    this.m_previewCtrl = null;
-    this.m_previewImage = null;
-  }
-
-  public func OnPreviewPuppetReady() -> Void {
-    this.SyncDraftToPreviewPuppet();
-  }
-
-  public func SyncDraftToPreviewPuppet() -> Void {
-    if !IsDefined(this.m_previewCtrl) {
-      return;
-    };
-    let puppet = this.m_previewCtrl.GetGamePuppet();
-    if !IsDefined(puppet) {
-      return;
-    };
-    let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
-    if !IsDefined(ts) {
+  private func SpawnPreviewCamera() -> Void {
+    let dyn = GameInstance.GetDynamicEntitySystem();
+    if !IsDefined(dyn) || !dyn.IsReady() {
+      this.ClosePreview();
       return;
     };
 
-    // Strip ONLY clothing items (never touch body/head/arms customization items!)
-    let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
-    for s in allSlots {
-      let obj = ts.GetItemInSlot(puppet, s);
-      if IsDefined(obj) && RPGManager.IsItemClothing(obj.GetItemID()) {
-        ts.RemoveItemFromSlot(puppet, s, true);
-      };
+    let spec = new DynamicEntitySpec();
+    spec.templatePath = r"base\\entities\\cameras\\simple_free_camera.ent";
+    spec.position = FHPreviewSystem.GetCameraPosition();
+    spec.orientation = EulerAngles.ToQuat(this.MakeYawAngles(FHPreviewSystem.GetCameraYaw()));
+    spec.persistState = false;
+    spec.persistSpawn = false;
+    spec.alwaysSpawned = false;
+    spec.spawnInView = true;
+    spec.tags = [n"FashionHousePreviewCamera"];
+
+    this.m_camID = dyn.CreateEntity(spec);
+    if !EntityID.IsDefined(this.m_camID) {
+      this.ClosePreview();
+      return;
     };
-    let baseSlots: array<TweakDBID>;
-    ArrayPush(baseSlots, t"AttachmentSlots.Head");
-    ArrayPush(baseSlots, t"AttachmentSlots.Eyes");
-    ArrayPush(baseSlots, t"AttachmentSlots.Chest");
-    ArrayPush(baseSlots, t"AttachmentSlots.Torso");
-    ArrayPush(baseSlots, t"AttachmentSlots.Legs");
-    ArrayPush(baseSlots, t"AttachmentSlots.Feet");
-    ArrayPush(baseSlots, t"AttachmentSlots.Outfit");
-    for bs in baseSlots {
-      let bobj = ts.GetItemInSlot(puppet, bs);
-      if IsDefined(bobj) && RPGManager.IsItemClothing(bobj.GetItemID()) {
-        ts.RemoveItemFromSlot(puppet, bs, true);
+    this.m_camSpawned = true;
+    this.m_camComp = null;
+
+    GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(
+      FHPreviewCameraCallback.Create(this, this.m_sessionToken, 1),
+      0.10
+    );
+  }
+
+  public func PollCameraSpawn(sessionToken: Int32, attempt: Int32) -> Void {
+    if !this.m_active || this.m_sessionToken != sessionToken {
+      return;
+    };
+    let gi = this.GetGameInstance();
+    let entity = GameInstance.FindEntityByID(gi, this.m_camID) as Entity;
+    if IsDefined(entity) {
+      let cam = entity.FindComponentByName(n"camera") as CameraComponent;
+      if IsDefined(cam) {
+        this.m_camComp = cam;
+        cam.SetFOV(this.m_camFov);
+        cam.Activate(0.0, false);
+        return;
       };
     };
 
-    // Equip all draft items onto the isolated on-screen preview puppet
-    for e in this.m_draftEntries {
-      let tid = TDBID.Create(e.itemStr);
-      if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
-        let itemID = ItemID.FromTDBID(tid);
-        if ItemID.IsValid(itemID) {
-          ts.GiveItem(puppet, itemID, 1);
-          ts.AddItemToSlot(puppet, e.slotID, itemID, true);
+    if attempt >= 30 {
+      // Camera failed to appear; clean up completely and restore V's view
+      this.ClosePreview();
+      return;
+    };
+
+    GameInstance.GetDelaySystem(gi).DelayCallback(
+      FHPreviewCameraCallback.Create(this, sessionToken, attempt + 1),
+      0.10
+    );
+  }
+
+  private func DespawnPreviewDummy() -> Void {
+    this.m_dummyToken += 1;
+    if this.m_dummySpawned {
+      let dyn = GameInstance.GetDynamicEntitySystem();
+      if IsDefined(dyn) && dyn.IsReady() && EntityID.IsDefined(this.m_dummyID) {
+        dyn.DeleteEntity(this.m_dummyID);
+      };
+      this.m_dummySpawned = false;
+    };
+  }
+
+  private func SpawnPreviewDummy() -> Void {
+    let dyn = GameInstance.GetDynamicEntitySystem();
+    if !IsDefined(dyn) || !dyn.IsReady() {
+      this.ClosePreview();
+      return;
+    };
+
+    this.DespawnPreviewDummy();
+
+    let spec = new DynamicEntitySpec();
+    if this.m_draftIsMale {
+      spec.recordID = t"Character.FashionHouse_Mannequin_Male";
+    } else {
+      spec.recordID = t"Character.FashionHouse_Mannequin_Female";
+    };
+    spec.appearanceName = FashionHouseSystem.GetFinishCName(this.m_draftFinishIndex);
+    spec.position = FHPreviewSystem.GetDummyPosition();
+    spec.orientation = EulerAngles.ToQuat(this.MakeYawAngles(this.m_dummyYawDeg));
+    spec.persistState = false;
+    spec.persistSpawn = false;
+    spec.alwaysSpawned = false;
+    spec.spawnInView = true;
+    spec.tags = [n"FashionHousePreviewDummy"];
+
+    this.m_dummyID = dyn.CreateEntity(spec);
+    if !EntityID.IsDefined(this.m_dummyID) {
+      this.ClosePreview();
+      return;
+    };
+    this.m_dummySpawned = true;
+    this.ScheduleDummyApply(0.55);
+  }
+
+  private func ScheduleDummyApply(initialDelay: Float) -> Void {
+    if !this.m_active || !this.m_dummySpawned {
+      return;
+    };
+    this.m_dummyToken += 1;
+    let tok = this.m_dummyToken;
+    GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(
+      FHPreviewDummyCallback.Create(this, this.m_sessionToken, tok, 1, 1),
+      initialDelay
+    );
+  }
+
+  // Reuses the exact staged dressing timing from FashionHouseSystem.RunApplyStage
+  // (clearing and equipping in the same frame fails silently)
+  public func RunDummyApplyStage(sessionToken: Int32, dummyToken: Int32, stage: Int32, attempt: Int32) -> Void {
+    if !this.m_active || this.m_sessionToken != sessionToken || !this.m_dummySpawned || this.m_dummyToken != dummyToken {
+      return;
+    };
+
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
+    if !IsDefined(npc) || !npc.IsAttached() {
+      if stage == 1 {
+        if attempt >= 25 {
+          // Dummy failed to spawn/attach; clean up everything safely
+          this.ClosePreview();
+          return;
+        };
+        GameInstance.GetDelaySystem(gi).DelayCallback(
+          FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 1, attempt + 1),
+          0.20
+        );
+      };
+      return;
+    };
+
+    let ts = GameInstance.GetTransactionSystem(gi);
+    let ds = GameInstance.GetDelaySystem(gi);
+
+    if stage == 1 {
+      npc.UnsetIndividualTimeDilation(n"None");
+      StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Invulnerable");
+      let finishApp = FashionHouseSystem.GetFinishCName(this.m_draftFinishIndex);
+      if NotEquals(npc.GetCurrentAppearanceName(), finishApp) {
+        npc.PrefetchAppearanceChange(finishApp);
+        npc.ScheduleAppearanceChange(finishApp);
+      };
+      let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
+      for s in allSlots {
+        ts.RemoveItemFromSlot(npc, s);
+      };
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 2, 1), 0.35);
+      return;
+    };
+
+    if stage == 2 {
+      for e in this.m_draftEntries {
+        let tid = TDBID.Create(e.itemStr);
+        if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
+          let itemID = ItemID.FromTDBID(tid);
+          if ItemID.IsValid(itemID) {
+            ts.RemoveItemFromSlot(npc, e.slotID);
+            ts.GiveItem(npc, itemID, 1);
+            ts.AddItemToSlot(npc, e.slotID, itemID, true);
+          };
         };
       };
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 3, 1), 0.30);
+      return;
+    };
+
+    if stage == 3 {
+      for e in this.m_draftEntries {
+        if !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
+          let tid = TDBID.Create(e.itemStr);
+          if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
+            let itemID = ItemID.FromTDBID(tid);
+            if ItemID.IsValid(itemID) {
+              ts.RemoveItemFromSlot(npc, e.slotID);
+              ts.GiveItem(npc, itemID, 1);
+              ts.AddItemToSlot(npc, e.slotID, itemID, true);
+            };
+          };
+        };
+      };
+      npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
     };
   }
 
@@ -203,17 +365,22 @@ public class FHPreviewSystem extends ScriptableSystem {
       ArrayPush(this.m_draftEntries, ne);
     };
 
-    if IsDefined(this.m_previewCtrl) {
-      let puppet = this.m_previewCtrl.GetGamePuppet();
-      if IsDefined(puppet) {
-        let ts = GameInstance.GetTransactionSystem(this.GetGameInstance());
-        let tid = TDBID.Create(itemStr);
-        let itemID = ItemID.FromTDBID(tid);
-        if ItemID.IsValid(itemID) {
-          ts.RemoveItemFromSlot(puppet, slotID, true);
-          ts.GiveItem(puppet, itemID, 1);
-          ts.AddItemToSlot(puppet, slotID, itemID, true);
-        };
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
+    if IsDefined(npc) && npc.IsAttached() {
+      npc.UnsetIndividualTimeDilation(n"None");
+      let ts = GameInstance.GetTransactionSystem(gi);
+      let tid = TDBID.Create(itemStr);
+      let itemID = ItemID.FromTDBID(tid);
+      if ItemID.IsValid(itemID) {
+        ts.RemoveItemFromSlot(npc, slotID);
+        ts.GiveItem(npc, itemID, 1);
+        ts.AddItemToSlot(npc, slotID, itemID, true);
+        this.m_dummyToken += 1;
+        GameInstance.GetDelaySystem(gi).DelayCallback(
+          FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 3, 1),
+          0.40
+        );
       };
     };
   }
@@ -227,25 +394,33 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
     this.m_draftEntries = next;
 
-    if IsDefined(this.m_previewCtrl) {
-      let puppet = this.m_previewCtrl.GetGamePuppet();
-      if IsDefined(puppet) {
-        GameInstance.GetTransactionSystem(this.GetGameInstance()).RemoveItemFromSlot(puppet, slotID, true);
-      };
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
+    if IsDefined(npc) && npc.IsAttached() {
+      npc.UnsetIndividualTimeDilation(n"None");
+      GameInstance.GetTransactionSystem(gi).RemoveItemFromSlot(npc, slotID);
+      this.m_dummyToken += 1;
+      GameInstance.GetDelaySystem(gi).DelayCallback(
+        FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 3, 1),
+        0.30
+      );
     };
   }
 
   public func DraftStripAll() -> Void {
     ArrayClear(this.m_draftEntries);
-    this.SyncDraftToPreviewPuppet();
+    this.ScheduleDummyApply(0.05);
   }
 
   public func DraftToggleGender() -> Void {
     this.m_draftIsMale = !this.m_draftIsMale;
+    // Respawn dummy with the new gender record and re-dress it (old dummy callbacks ignored via m_dummyToken)
+    this.SpawnPreviewDummy();
   }
 
   public func DraftCycleFinish() -> Void {
     this.m_draftFinishIndex = (this.m_draftFinishIndex + 1) % FashionHouseSystem.GetFinishCount();
+    this.SpawnPreviewDummy();
   }
 
   public func DraftCyclePose() -> Void {
@@ -270,7 +445,7 @@ public class FHPreviewSystem extends ScriptableSystem {
       copy.itemStr = e.itemStr;
       ArrayPush(this.m_draftEntries, copy);
     };
-    this.SyncDraftToPreviewPuppet();
+    this.ScheduleDummyApply(0.05);
   }
 
   public func DraftSaveLookbook() -> Void {
@@ -281,27 +456,39 @@ public class FHPreviewSystem extends ScriptableSystem {
   }
 
   public func RotatePreview(deltaDeg: Float) -> Void {
-    if IsDefined(this.m_previewCtrl) {
-      this.m_previewCtrl.Rotate(deltaDeg);
-      this.m_currentYaw += deltaDeg;
+    if !this.m_active {
+      return;
     };
+    this.m_dummyYawDeg += deltaDeg;
+    while this.m_dummyYawDeg > 180.0 {
+      this.m_dummyYawDeg -= 360.0;
+    };
+    while this.m_dummyYawDeg < -180.0 {
+      this.m_dummyYawDeg += 360.0;
+    };
+    this.SpawnPreviewDummy();
   }
 
   public func ResetPreviewView() -> Void {
-    if IsDefined(this.m_previewCtrl) && AbsF(this.m_currentYaw) > 0.01 {
-      this.m_previewCtrl.Rotate(-this.m_currentYaw);
-      this.m_currentYaw = 0.0;
+    if !this.m_active {
+      return;
     };
-    this.m_currentZoom = 1.0;
-    if IsDefined(this.m_previewImage) {
-      this.m_previewImage.SetScale(Vector2(1.0, 1.0));
+    this.m_dummyYawDeg = FHPreviewSystem.GetDummyBaseYaw();
+    this.m_camFov = FHPreviewSystem.GetDefaultFOV();
+    if IsDefined(this.m_camComp) {
+      this.m_camComp.SetFOV(this.m_camFov);
     };
+    this.SpawnPreviewDummy();
   }
 
-  public func ZoomPreview(delta: Float) -> Void {
-    this.m_currentZoom = ClampF(this.m_currentZoom + delta, 0.70, 2.00);
-    if IsDefined(this.m_previewImage) {
-      this.m_previewImage.SetScale(Vector2(this.m_currentZoom, this.m_currentZoom));
+  public func ZoomPreview(fovDelta: Float) -> Void {
+    if !this.m_active {
+      return;
+    };
+    // Lower FOV = zoom in, higher FOV = zoom out
+    this.m_camFov = ClampF(this.m_camFov - fovDelta, 18.0, 65.0);
+    if IsDefined(this.m_camComp) {
+      this.m_camComp.SetFOV(this.m_camFov);
     };
   }
 
@@ -318,64 +505,35 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
     this.ClosePreview();
   }
-}
 
-@wrapMethod(WardrobeSetPreviewGameController)
-protected cb func OnInitialize() -> Bool {
-  let player = this.GetPlayerControlledObject();
-  if IsDefined(player) {
-    let prev = FHPreviewSystem.GetInstance(player.GetGame());
-    if IsDefined(prev) && prev.IsActive() {
-      this.fhPreviewOwned = true;
+  public func ClosePreview() -> Void {
+    this.m_sessionToken += 1;
+    this.m_active = false;
+
+    // 1. Deactivate free camera & reactivate V's FPP camera
+    if IsDefined(this.m_camComp) {
+      this.m_camComp.Deactivate(0.0, false);
+      this.m_camComp = null;
     };
-  };
-
-  let res = wrappedMethod();
-
-  if this.fhPreviewOwned && IsDefined(player) {
-    let prev = FHPreviewSystem.GetInstance(player.GetGame());
-    if IsDefined(prev) {
-      prev.AttachPreviewController(this);
-    };
-  };
-  return res;
-}
-
-@wrapMethod(WardrobeSetPreviewGameController)
-protected cb func OnPreviewInitialized() -> Bool {
-  let res = wrappedMethod();
-  if this.fhPreviewOwned {
-    let player = this.GetPlayerControlledObject();
+    let gi = this.GetGameInstance();
+    let player = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
     if IsDefined(player) {
-      let prev = FHPreviewSystem.GetInstance(player.GetGame());
-      if IsDefined(prev) {
-        prev.OnPreviewPuppetReady();
+      let fpp = player.GetFPPCameraComponent();
+      if IsDefined(fpp) {
+        fpp.Activate(0.0, false);
       };
     };
-  };
-  return res;
-}
 
-@wrapMethod(WardrobeSetPreviewGameController)
-protected cb func OnGlobalRelease(e: ref<inkPointerEvent>) -> Bool {
-  // Let FashionHousePopup handle ESC / cancel so both popups always close cleanly together
-  if this.fhPreviewOwned && e.IsAction(n"cancel") {
-    return false;
-  };
-  return wrappedMethod(e);
-}
-
-@wrapMethod(WardrobeSetPreviewGameController)
-protected cb func OnUninitialize() -> Bool {
-  if this.fhPreviewOwned {
-    this.fhPreviewOwned = false;
-    let player = this.GetPlayerControlledObject();
-    if IsDefined(player) {
-      let prev = FHPreviewSystem.GetInstance(player.GetGame());
-      if IsDefined(prev) {
-        prev.DetachPreviewController(this);
+    // 2. Delete temporary free camera entity
+    if this.m_camSpawned {
+      let dyn = GameInstance.GetDynamicEntitySystem();
+      if IsDefined(dyn) && dyn.IsReady() && EntityID.IsDefined(this.m_camID) {
+        dyn.DeleteEntity(this.m_camID);
       };
+      this.m_camSpawned = false;
     };
-  };
-  return wrappedMethod();
+
+    // 3. Delete temporary Fitting Room preview dummy
+    this.DespawnPreviewDummy();
+  }
 }
