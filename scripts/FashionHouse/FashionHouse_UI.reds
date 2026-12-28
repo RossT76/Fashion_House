@@ -350,6 +350,14 @@ public class FashionHousePopup extends InGamePopup {
   protected func CreateContainer() -> Void {
     let root = this.GetRootCompoundWidget();
 
+    // Clean full-screen obsidian studio backdrop (hides street/cars/console behind the Designer)
+    let studioBg = new inkRectangle();
+    studioBg.SetName(n"fh_studio_bg");
+    studioBg.SetAnchor(inkEAnchor.Fill);
+    studioBg.SetTintColor(HDRColor(0.035, 0.030, 0.045, 1.0));
+    studioBg.SetOpacity(0.96);
+    studioBg.Reparent(root);
+
     // ---- LEFT HALF: Open Framed 3D Model Stage (1660 x 1984, 88px safe margin for 3D visor curve) ----
     let stageFrame = new inkCanvas();
     stageFrame.SetName(n"fh_stage_frame");

@@ -105,10 +105,11 @@ public class FHPreviewSystem extends ScriptableSystem {
     this.m_previewCtrl = ctrl;
     let root = ctrl.GetRootCompoundWidget();
     if IsDefined(root) {
+      root.SetInteractive(false);
+      // Hide the vanilla crimson bg and window frame so our full-screen Designer UI stays crisp and clickable
       let bg = root.GetWidget(n"bg");
       if IsDefined(bg) {
-        bg.SetVisible(true);
-        bg.SetOpacity(0.97);
+        bg.SetVisible(false);
       };
       let win = root.GetWidget(n"wrapper/window");
       if IsDefined(win) {
@@ -116,8 +117,9 @@ public class FHPreviewSystem extends ScriptableSystem {
       };
       let img = root.GetWidget(n"wrapper/preview") as inkImage;
       if IsDefined(img) {
-        // Center the isolated 3D preview model squarely inside the left stage (88..1748, center ~918)
-        img.SetMargin(0.0, 0.0, 1960.0, 0.0);
+        img.SetInteractive(false);
+        // Shift from screen center (1920) to left stage center (~960) on the 3840x2160 InkUI canvas
+        img.SetTranslation(Vector2(-960.0, 0.0));
         img.SetScale(Vector2(1.0, 1.0));
         this.m_previewImage = img;
       };
@@ -146,10 +148,13 @@ public class FHPreviewSystem extends ScriptableSystem {
       return;
     };
 
-    // Strip all existing clothing (including V's initial outfit equipped by EquipmentEx)
+    // Strip ONLY clothing items (never touch body/head/arms customization items!)
     let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
     for s in allSlots {
-      ts.RemoveItemFromSlot(puppet, s, true);
+      let obj = ts.GetItemInSlot(puppet, s);
+      if IsDefined(obj) && RPGManager.IsItemClothing(obj.GetItemID()) {
+        ts.RemoveItemFromSlot(puppet, s, true);
+      };
     };
     let baseSlots: array<TweakDBID>;
     ArrayPush(baseSlots, t"AttachmentSlots.Head");
@@ -159,10 +164,11 @@ public class FHPreviewSystem extends ScriptableSystem {
     ArrayPush(baseSlots, t"AttachmentSlots.Legs");
     ArrayPush(baseSlots, t"AttachmentSlots.Feet");
     ArrayPush(baseSlots, t"AttachmentSlots.Outfit");
-    ArrayPush(baseSlots, t"AttachmentSlots.UnderwearTop");
-    ArrayPush(baseSlots, t"AttachmentSlots.UnderwearBottom");
     for bs in baseSlots {
-      ts.RemoveItemFromSlot(puppet, bs, true);
+      let bobj = ts.GetItemInSlot(puppet, bs);
+      if IsDefined(bobj) && RPGManager.IsItemClothing(bobj.GetItemID()) {
+        ts.RemoveItemFromSlot(puppet, bs, true);
+      };
     };
 
     // Equip all draft items onto the isolated on-screen preview puppet
