@@ -90,6 +90,16 @@
 - **True Draft -> Apply / Cancel:** All catalog clicks dress only the isolated on-screen preview puppet. Clicking **APPLY TO WINDOW** pushes the completed outfit, rig, finish, and window pose to the live window mannequin and saves; **CANCEL** / `ESC` closes the preview without ever touching the window
 - Compiled cleanly (0 errors, 0 warnings); packaged in `release\FashionHouse_v0.9.3.zip`
 
+## 0.9.10–0.9.11: Option B Fitting Room preview dummy + free camera (28 Dec, built by Gemini, built on Claude's 0.9.9)
+- **Why Option A was dropped:** Cyberpunk's `garment_item_preview.inkwidget` is hardcoded to V's character puppet, and `inkEntityPreviewGameController` spawns a static `GameObject` with no clothing slots. Removed all `WardrobeSetPreviewGameController` wraps (normal wardrobe untouched) and `fh_studio_bg`
+- **Free camera + separate dummy (`FashionHouse_Preview.reds`):** V is never teleported. Spawns `base\entities\cameras\simple_free_camera.ent` at `(-2329.67, 28.30, 14.00)` (yaw `0`, FOV `35`) and a separate temporary mannequin at `(-2330.92, 32.60, 13.06)` (yaw `180`, never added to `m_mannequins` or `mannequins.txt`). All 4 live window mannequins stay untouched until **APPLY TO WINDOW**
+- **0.9.11 fixes from Claude's 0.9.10 review:**
+  - **In-place rotation:** `< -45°`, `+45° >`, `RESET VIEW`, and `POSE` now unfreeze and `Teleport` the same dummy in place (verifying `GetWorldYaw()`, only respawning as a fallback if `Teleport` ignored yaw)
+  - **Separate Stage 4 freeze:** Both `RunDummyApplyStage` and `RunApplyStage` now wait `0.35 s` in Stage 4 before freezing if Stage 3 had to retry an item
+  - **Visible failure banner & guard:** Camera/dummy spawn failures set `m_errorMessage`, show a red banner in the left stage header (checked automatically after the 3.0 s timeout), and block `RIG`/`MAT`/draft buttons while `!m_active`
+  - **POSE & Lookbooks:** `POSE` turns the preview dummy to its live display angle; loading a Lookbook now switches `FEM`/`MASC` to match the Lookbook's saved rig
+- Compiled cleanly (0 errors, 0 warnings); `release\FashionHouse_v0.9.11.zip` pushed to GitHub
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay

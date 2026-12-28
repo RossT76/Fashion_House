@@ -74,6 +74,22 @@ protected cb func OnInitialize() -> Bool {
 
 public class FHBorder extends inkBorder {}
 
+public class FHPreviewHealthCallback extends DelayCallback {
+  public let m_popup: wref<FashionHousePopup>;
+
+  public static func Create(p: ref<FashionHousePopup>) -> ref<FHPreviewHealthCallback> {
+    let cb = new FHPreviewHealthCallback();
+    cb.m_popup = p;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_popup) {
+      this.m_popup.CheckPreviewError();
+    };
+  }
+}
+
 public abstract class FHIconHelper {
   // Lazily resolves a single clothing item's UIIcon_Record (only called for the visible rows on the current page)
   public static func ResolveClothingIcon(tid: TweakDBID, isMale: Bool) -> ref<UIIcon_Record> {
@@ -460,6 +476,15 @@ public class FashionHousePopup extends InGamePopup {
 
     this.RefreshFiltered();
     this.RebuildUI();
+
+    // Re-check once after the 3.0s spawn timeout so any silent camera/dummy load failure is shown immediately
+    GameInstance.GetDelaySystem(gi).DelayCallback(FHPreviewHealthCallback.Create(this), 3.3);
+  }
+
+  public func CheckPreviewError() -> Void {
+    if IsDefined(this.m_prev) && NotEquals(this.m_prev.GetErrorMessage(), "") {
+      this.RebuildUI();
+    };
   }
 
   protected cb func OnHide() -> Void {
@@ -525,20 +550,31 @@ public class FashionHousePopup extends InGamePopup {
 
     if IsDefined(this.m_stageHeader) {
       this.m_stageHeader.RemoveAllChildren();
+      let errMsg = IsDefined(this.m_prev) ? this.m_prev.GetErrorMessage() : "";
       let h1 = new inkText();
       h1.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
       h1.SetFontStyle(n"Bold");
       h1.SetFontSize(42);
-      h1.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
-      h1.SetText(s"STUDIO PREVIEW  •  TARGET: WINDOW \(this.m_selectedMannequin + 1)");
+      if NotEquals(errMsg, "") {
+        h1.SetTintColor(HDRColor(0.95, 0.30, 0.25, 1.0));
+        h1.SetText("PREVIEW FAILED TO LOAD");
+      } else {
+        h1.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
+        h1.SetText(s"STUDIO PREVIEW  •  TARGET: WINDOW \(this.m_selectedMannequin + 1)");
+      };
       h1.Reparent(this.m_stageHeader);
 
       let h2 = new inkText();
       h2.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
       h2.SetFontStyle(n"Medium");
       h2.SetFontSize(28);
-      h2.SetTintColor(HDRColor(0.84, 0.80, 0.72, 1.0));
-      h2.SetText(s"TARGET RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   WINDOW POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
+      if NotEquals(errMsg, "") {
+        h2.SetTintColor(HDRColor(0.98, 0.72, 0.68, 1.0));
+        h2.SetText(s"\(errMsg)  —  Press CANCEL or ESC to close");
+      } else {
+        h2.SetTintColor(HDRColor(0.84, 0.80, 0.72, 1.0));
+        h2.SetText(s"TARGET RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   WINDOW POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
+      };
       h2.Reparent(this.m_stageHeader);
     };
 

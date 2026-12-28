@@ -465,6 +465,7 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     if stage == 3 {
       // Settle pass for any slot that did not attach on first pass
+      let retried = false;
       for e in m.entries {
         if !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
           let tid = TDBID.Create(e.itemStr);
@@ -474,11 +475,21 @@ public class FashionHouseSystem extends ScriptableSystem {
               ts.RemoveItemFromSlot(npc, e.slotID);
               ts.GiveItem(npc, itemID, 1);
               ts.AddItemToSlot(npc, e.slotID, itemID, true);
+              retried = true;
             };
           };
         };
       };
+      if retried {
+        // Give retried garments time to stream/attach before freezing
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 4), 0.35);
+      } else {
+        npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
+      };
+      return;
+    };
 
+    if stage == 4 {
       // Freeze completely motionless like a display mannequin
       npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
     };
@@ -646,6 +657,8 @@ public class FashionHouseSystem extends ScriptableSystem {
       return;
     };
     let lb = this.m_lookbooks[lbIndex];
+    let rigChanged = NotEquals(m.isMale, lb.isMale);
+    m.isMale = lb.isMale;
     ArrayClear(m.entries);
     for e in lb.entries {
       let copy = new FHSlotEntry();
@@ -657,7 +670,11 @@ public class FashionHouseSystem extends ScriptableSystem {
     if !this.m_previewActive {
       this.SaveMannequins();
     };
-    this.ScheduleApply(index, 0.05);
+    if rigChanged {
+      this.SpawnMannequin(index);
+    } else {
+      this.ScheduleApply(index, 0.05);
+    };
   }
 
   public func DeleteLookbook(lbIndex: Int32) -> Void {

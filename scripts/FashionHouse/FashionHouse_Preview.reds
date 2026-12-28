@@ -44,7 +44,11 @@ public class FHPreviewDummyCallback extends DelayCallback {
 
   public func Call() -> Void {
     if IsDefined(this.m_sys) {
-      this.m_sys.RunDummyApplyStage(this.m_sessionToken, this.m_dummyToken, this.m_stage, this.m_attempt);
+      if this.m_stage == 10 || this.m_stage == 11 {
+        this.m_sys.RunDummyRotateStage(this.m_sessionToken, this.m_dummyToken, this.m_stage);
+      } else {
+        this.m_sys.RunDummyApplyStage(this.m_sessionToken, this.m_dummyToken, this.m_stage, this.m_attempt);
+      };
     };
   }
 }
@@ -60,6 +64,7 @@ public class FHPreviewSystem extends ScriptableSystem {
   private let m_active: Bool;
   private let m_sessionToken: Int32;
   private let m_targetWindowIdx: Int32;
+  private let m_errorMessage: String;
 
   // Dedicated temporary preview dummy (NEVER added to m_mannequins or written to mannequins.txt)
   private let m_dummyID: EntityID;
@@ -93,8 +98,29 @@ public class FHPreviewSystem extends ScriptableSystem {
     return e;
   }
 
+  private func NormalizeYaw(deg: Float) -> Float {
+    let y = deg;
+    while y > 180.0 { y -= 360.0; };
+    while y < -180.0 { y += 360.0; };
+    return y;
+  }
+
+  private func GetPoseRelativeYaw(poseIndex: Int32) -> Float {
+    switch poseIndex {
+      case 1: return 30.0;   // ANGLE L
+      case 2: return -30.0;  // ANGLE R
+      case 3: return 60.0;   // PROFILE L
+      case 4: return -60.0;  // PROFILE R
+    };
+    return 0.0;              // FRONT
+  }
+
   public func IsActive() -> Bool {
     return this.m_active;
+  }
+
+  public func GetErrorMessage() -> String {
+    return this.m_errorMessage;
   }
 
   public func GetTargetWindowIndex() -> Int32 {
@@ -117,7 +143,15 @@ public class FHPreviewSystem extends ScriptableSystem {
     return this.m_draftEntries;
   }
 
+  private func FailPreview(reason: String) -> Void {
+    this.m_errorMessage = reason;
+    this.ClosePreview();
+  }
+
   public func LoadDraftFromWindow(windowIdx: Int32) -> Void {
+    if !this.m_active {
+      return;
+    };
     let fhSys = FashionHouseSystem.GetInstance(this.GetGameInstance());
     this.m_targetWindowIdx = windowIdx;
     ArrayClear(this.m_draftEntries);
@@ -136,28 +170,29 @@ public class FHPreviewSystem extends ScriptableSystem {
         };
       };
     };
-    if this.m_active {
-      this.m_dummyYawDeg = FHPreviewSystem.GetDummyBaseYaw();
-      this.SpawnPreviewDummy();
-    };
+    this.m_dummyYawDeg = this.NormalizeYaw(FHPreviewSystem.GetDummyBaseYaw() + this.GetPoseRelativeYaw(this.m_draftPoseIndex));
+    this.SpawnPreviewDummy();
   }
 
   public func OpenPreview(windowIdx: Int32) -> Void {
     this.ClosePreview();
 
+    this.m_errorMessage = "";
     this.m_sessionToken += 1;
     this.m_active = true;
     this.m_dummyYawDeg = FHPreviewSystem.GetDummyBaseYaw();
     this.m_camFov = FHPreviewSystem.GetDefaultFOV();
 
     this.LoadDraftFromWindow(windowIdx);
-    this.SpawnPreviewCamera();
+    if this.m_active {
+      this.SpawnPreviewCamera();
+    };
   }
 
   private func SpawnPreviewCamera() -> Void {
     let dyn = GameInstance.GetDynamicEntitySystem();
     if !IsDefined(dyn) || !dyn.IsReady() {
-      this.ClosePreview();
+      this.FailPreview("DynamicEntitySystem not ready for preview camera");
       return;
     };
 
@@ -173,7 +208,7 @@ public class FHPreviewSystem extends ScriptableSystem {
 
     this.m_camID = dyn.CreateEntity(spec);
     if !EntityID.IsDefined(this.m_camID) {
-      this.ClosePreview();
+      this.FailPreview("Failed to create preview camera entity");
       return;
     };
     this.m_camSpawned = true;
@@ -202,8 +237,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
 
     if attempt >= 30 {
-      // Camera failed to appear; clean up completely and restore V's view
-      this.ClosePreview();
+      this.FailPreview("Preview camera timed out while loading");
       return;
     };
 
@@ -225,9 +259,12 @@ public class FHPreviewSystem extends ScriptableSystem {
   }
 
   private func SpawnPreviewDummy() -> Void {
+    if !this.m_active {
+      return;
+    };
     let dyn = GameInstance.GetDynamicEntitySystem();
     if !IsDefined(dyn) || !dyn.IsReady() {
-      this.ClosePreview();
+      this.FailPreview("DynamicEntitySystem not ready for preview dummy");
       return;
     };
 
@@ -250,7 +287,7 @@ public class FHPreviewSystem extends ScriptableSystem {
 
     this.m_dummyID = dyn.CreateEntity(spec);
     if !EntityID.IsDefined(this.m_dummyID) {
-      this.ClosePreview();
+      this.FailPreview("Failed to create preview mannequin entity");
       return;
     };
     this.m_dummySpawned = true;
@@ -269,8 +306,56 @@ public class FHPreviewSystem extends ScriptableSystem {
     );
   }
 
-  // Reuses the exact staged dressing timing from FashionHouseSystem.RunApplyStage
-  // (clearing and equipping in the same frame fails silently)
+  // Turn the existing dummy in place (unfreeze -> Teleport -> verify yaw -> re-freeze; respawn only if Teleport ignored yaw)
+  private func TurnDummyInPlace() -> Void {
+    if !this.m_active || !this.m_dummySpawned {
+      return;
+    };
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
+    if IsDefined(npc) && npc.IsAttached() {
+      npc.UnsetIndividualTimeDilation(n"None");
+      this.m_dummyToken += 1;
+      GameInstance.GetDelaySystem(gi).DelayCallback(
+        FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 10, 1),
+        0.05
+      );
+    } else {
+      this.SpawnPreviewDummy();
+    };
+  }
+
+  public func RunDummyRotateStage(sessionToken: Int32, dummyToken: Int32, stage: Int32) -> Void {
+    if !this.m_active || this.m_sessionToken != sessionToken || !this.m_dummySpawned || this.m_dummyToken != dummyToken {
+      return;
+    };
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
+    if !IsDefined(npc) || !npc.IsAttached() {
+      return;
+    };
+    if stage == 10 {
+      let basePos = FHPreviewSystem.GetDummyPosition();
+      let nudgePos = Vector4(basePos.X, basePos.Y, basePos.Z + 0.002, 1.0);
+      GameInstance.GetTeleportationFacility(gi).Teleport(npc, nudgePos, this.MakeYawAngles(this.m_dummyYawDeg));
+      GameInstance.GetDelaySystem(gi).DelayCallback(
+        FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 11, 1),
+        0.15
+      );
+      return;
+    };
+    if stage == 11 {
+      let curYaw = npc.GetWorldYaw();
+      if AbsF(AngleDistance(curYaw, this.m_dummyYawDeg)) > 12.0 {
+        // Fallback if Teleport ignored yaw on this puppet
+        this.SpawnPreviewDummy();
+      } else {
+        npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
+      };
+    };
+  }
+
+  // Reuses the staged dressing timing from RunApplyStage, with a separate Stage 4 freeze so retries have time to attach
   public func RunDummyApplyStage(sessionToken: Int32, dummyToken: Int32, stage: Int32, attempt: Int32) -> Void {
     if !this.m_active || this.m_sessionToken != sessionToken || !this.m_dummySpawned || this.m_dummyToken != dummyToken {
       return;
@@ -281,8 +366,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     if !IsDefined(npc) || !npc.IsAttached() {
       if stage == 1 {
         if attempt >= 25 {
-          // Dummy failed to spawn/attach; clean up everything safely
-          this.ClosePreview();
+          this.FailPreview("Preview mannequin timed out while loading");
           return;
         };
         GameInstance.GetDelaySystem(gi).DelayCallback(
@@ -329,6 +413,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
 
     if stage == 3 {
+      let retried = false;
       for e in this.m_draftEntries {
         if !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
           let tid = TDBID.Create(e.itemStr);
@@ -338,15 +423,29 @@ public class FHPreviewSystem extends ScriptableSystem {
               ts.RemoveItemFromSlot(npc, e.slotID);
               ts.GiveItem(npc, itemID, 1);
               ts.AddItemToSlot(npc, e.slotID, itemID, true);
+              retried = true;
             };
           };
         };
       };
+      if retried {
+        // Give retried garments time to stream/attach before freezing
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 4, 1), 0.35);
+      } else {
+        npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
+      };
+      return;
+    };
+
+    if stage == 4 {
       npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
     };
   }
 
   public func DraftEquipItem(slotID: TweakDBID, itemStr: String) -> Void {
+    if !this.m_active {
+      return;
+    };
     let slotStr = TDBID.ToStringDEBUG(slotID);
     let updated = false;
     for e in this.m_draftEntries {
@@ -386,6 +485,9 @@ public class FHPreviewSystem extends ScriptableSystem {
   }
 
   public func DraftUnequipSlot(slotID: TweakDBID) -> Void {
+    if !this.m_active {
+      return;
+    };
     let next: array<ref<FHSlotEntry>>;
     for e in this.m_draftEntries {
       if NotEquals(e.slotID, slotID) {
@@ -401,33 +503,50 @@ public class FHPreviewSystem extends ScriptableSystem {
       GameInstance.GetTransactionSystem(gi).RemoveItemFromSlot(npc, slotID);
       this.m_dummyToken += 1;
       GameInstance.GetDelaySystem(gi).DelayCallback(
-        FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 3, 1),
+        FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 4, 1),
         0.30
       );
     };
   }
 
   public func DraftStripAll() -> Void {
+    if !this.m_active {
+      return;
+    };
     ArrayClear(this.m_draftEntries);
     this.ScheduleDummyApply(0.05);
   }
 
   public func DraftToggleGender() -> Void {
+    if !this.m_active {
+      return;
+    };
     this.m_draftIsMale = !this.m_draftIsMale;
     // Respawn dummy with the new gender record and re-dress it (old dummy callbacks ignored via m_dummyToken)
     this.SpawnPreviewDummy();
   }
 
   public func DraftCycleFinish() -> Void {
+    if !this.m_active {
+      return;
+    };
     this.m_draftFinishIndex = (this.m_draftFinishIndex + 1) % FashionHouseSystem.GetFinishCount();
     this.SpawnPreviewDummy();
   }
 
   public func DraftCyclePose() -> Void {
+    if !this.m_active {
+      return;
+    };
     this.m_draftPoseIndex = (this.m_draftPoseIndex + 1) % FashionHouseSystem.GetPoseCount();
+    this.m_dummyYawDeg = this.NormalizeYaw(FHPreviewSystem.GetDummyBaseYaw() + this.GetPoseRelativeYaw(this.m_draftPoseIndex));
+    this.TurnDummyInPlace();
   }
 
   public func DraftLoadLookbook(lbIndex: Int32) -> Void {
+    if !this.m_active {
+      return;
+    };
     let fhSys = FashionHouseSystem.GetInstance(this.GetGameInstance());
     if !IsDefined(fhSys) {
       return;
@@ -437,6 +556,8 @@ public class FHPreviewSystem extends ScriptableSystem {
       return;
     };
     let lb = lbs[lbIndex];
+    let rigChanged = NotEquals(this.m_draftIsMale, lb.isMale);
+    this.m_draftIsMale = lb.isMale;
     ArrayClear(this.m_draftEntries);
     for e in lb.entries {
       let copy = new FHSlotEntry();
@@ -445,10 +566,17 @@ public class FHPreviewSystem extends ScriptableSystem {
       copy.itemStr = e.itemStr;
       ArrayPush(this.m_draftEntries, copy);
     };
-    this.ScheduleDummyApply(0.05);
+    if rigChanged {
+      this.SpawnPreviewDummy();
+    } else {
+      this.ScheduleDummyApply(0.05);
+    };
   }
 
   public func DraftSaveLookbook() -> Void {
+    if !this.m_active {
+      return;
+    };
     let fhSys = FashionHouseSystem.GetInstance(this.GetGameInstance());
     if IsDefined(fhSys) {
       fhSys.SaveLookbookFromDraft(this.m_draftIsMale, this.m_draftEntries, "");
@@ -459,26 +587,20 @@ public class FHPreviewSystem extends ScriptableSystem {
     if !this.m_active {
       return;
     };
-    this.m_dummyYawDeg += deltaDeg;
-    while this.m_dummyYawDeg > 180.0 {
-      this.m_dummyYawDeg -= 360.0;
-    };
-    while this.m_dummyYawDeg < -180.0 {
-      this.m_dummyYawDeg += 360.0;
-    };
-    this.SpawnPreviewDummy();
+    this.m_dummyYawDeg = this.NormalizeYaw(this.m_dummyYawDeg + deltaDeg);
+    this.TurnDummyInPlace();
   }
 
   public func ResetPreviewView() -> Void {
     if !this.m_active {
       return;
     };
-    this.m_dummyYawDeg = FHPreviewSystem.GetDummyBaseYaw();
+    this.m_dummyYawDeg = this.NormalizeYaw(FHPreviewSystem.GetDummyBaseYaw() + this.GetPoseRelativeYaw(this.m_draftPoseIndex));
     this.m_camFov = FHPreviewSystem.GetDefaultFOV();
     if IsDefined(this.m_camComp) {
       this.m_camComp.SetFOV(this.m_camFov);
     };
-    this.SpawnPreviewDummy();
+    this.TurnDummyInPlace();
   }
 
   public func ZoomPreview(fovDelta: Float) -> Void {
@@ -493,6 +615,9 @@ public class FHPreviewSystem extends ScriptableSystem {
   }
 
   public func CommitDraftToWindow() -> Void {
+    if !this.m_active {
+      return;
+    };
     let fhSys = FashionHouseSystem.GetInstance(this.GetGameInstance());
     if IsDefined(fhSys) {
       fhSys.ApplyDraftToWindow(
