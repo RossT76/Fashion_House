@@ -116,9 +116,19 @@
 - Checked: packed and read back the same (232 nodes, 2 doors), rendered outside the game with the bathroom door shut and open. Version numbers: see `VERSIONS.md`
 
 ## 0.9.4: both 0.9.3 builds combined (28 Dec, built by Claude, not yet tested in game)
-- Claude and Gemini each released a different 0.9.1, 0.9.2 and 0.9.3. **Use 0.9.4.** It has Claude's 0.9.3 room and doors and Gemini's 0.9.3 preview model
+- Claude and Gemini each released a different 0.9.1, 0.9.2 and 0.9.3. 0.9.4 has Claude's 0.9.3 room and doors and Gemini's 0.9.3 preview model
 - One line in `BuildStageOverlays` (`FashionHouse_UI.reds`) rewritten: redscript 0.5.31 rejected `ArraySize()` on a function result. The installed compiler probably accepts it, as it does the same pattern in EquipmentEx
 - All scripts compile with no errors in Fashion House files. The preview model has not been seen in game
+
+## 0.9.8: grain, shower and sink (28 Dec, built by Claude, not yet tested in game)
+- Built as 0.9.5 but released as 0.9.8, so that it includes Gemini's 0.9.6 and 0.9.7 menu fixes (see `VERSIONS.md`)
+- 0.9.4 in game 28 Dec (screenshots): glass shop door and bathroom show; grain over the door did not match, shower drain was against the wall, sink had open ends
+- **Shop door wall:** now `wall_door_single_l300_aa`, a panel with a door hole, so the grain is unbroken round the door. Hole matched to the frame with `HX`, `HZ` in `layout.py`
+- **Over the bathroom door:** full-size `wall_l300_h200_aa` 1 cm behind the side walls. The narrow strip left of that door is still squeezed, so its grain is steeper
+- **Rule:** wood pieces stretched in one direction only get tilted grain. Use a full-size piece and hide the extra behind walls or above the ceiling
+- **Sink:** `sink_a_left` + `sink_a_right` joined; `sink_a_l100` is an open-ended middle section
+- **Shower tray:** turned round, drain along the open edge
+- Checked: packed and read back the same (233 nodes, 2 doors), rendered outside the game
 
 ## Mannequins (built by Claude 27 Dec, seen working in game 28 Dec)
 - `release\FashionHouse_Mannequins_v1.zip`: female and male, smooth closed heads, finishes `white`, `black`, `chrome`, `gold`. Notes: `mannequins\MANNEQUINS_README.md`; source in `mannequins\source`
@@ -128,7 +138,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.4: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
+- Test 0.9.8: menu clicks, outfits saved after a restart, new rooms, lights, bathroom, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

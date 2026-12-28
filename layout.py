@@ -1,9 +1,9 @@
-"""Fashion House layout 0.9.3. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.8. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
 D='base\\environment\\decoration\\'; LR=D+'furniture\\living_room\\'
-M={'wall3':K+'wall_l300_aa.mesh','wall1':K+'wall_l100_aa.mesh','low3':K+'wall_l300_h100_aa.mesh','floor6':K+'floor_l300_h600_aa.mesh','floor3':K+'floor_l300_h300_aa.mesh','floor2':K+'floor_l200_h300_aa.mesh',
+M={'wall3':K+'wall_l300_aa.mesh','wall1':K+'wall_l100_aa.mesh','low3':K+'wall_l300_h100_aa.mesh','high3':K+'wall_l300_h200_aa.mesh','walldoor':K+'wall_door_single_l300_aa.mesh','floor6':K+'floor_l300_h600_aa.mesh','floor3':K+'floor_l300_h300_aa.mesh','floor2':K+'floor_l200_h300_aa.mesh',
 'ceil6':K+'ceiling_l300_h600_aa.mesh','ceil3':K+'ceiling_l300_h300_aa.mesh','ceil2':K+'ceiling_l200_h300_aa.mesh','pillar':K+'deco_pillar_l60_h400_aa.mesh','panel':K+'ceiling_light_l300_bb.mesh',
 'desk':D+'furniture\\office\\neokitsch_desk\\neokitsch_desk_a.mesh','chair':D+'furniture\\office\\rich_office_chair\\rich_office_chair_a.mesh','sofa':LR+'neokitsch_sofa\\neokitsch_sofa_a.mesh','sofa2':LR+'neokitsch_sofa\\neokitsch_sofa_b.mesh',
 'table':LR+'neokitsch_low_table\\neokitsch_low_table_a.mesh','cab':LR+'rich_asian_wardrobe\\rich_asian_wardrobe_01_a.mesh','cabbig':LR+'rich_asian_wardrobe\\rich_asian_wardrobe_01_d.mesh','screen':LR+'rich_asian_screen_01\\rich_asian_screen_01_a.mesh','screenb':LR+'rich_asian_screen_01\\rich_asian_screen_01_b.mesh',
@@ -11,7 +11,7 @@ M={'wall3':K+'wall_l300_aa.mesh','wall1':K+'wall_l100_aa.mesh','low3':K+'wall_l3
 'ped':D+'furniture\\restaurant\\konpeki_plaza_reception_desk\\konpeki_plaza_reception_desk_a.mesh','tablet':D+'electronics\\devices\\tablet\\tablet_d_neo_kistch.mesh'}
 BA=D+'furniture\\bathroom\\'
 M.update({'toilet':BA+'rich_toilet\\rich_toilet_a.mesh','seat':BA+'rich_toilet\\rich_toilet_a_seat.mesh','lid':BA+'rich_toilet\\rich_toilet_a_cover.mesh','shower':BA+'neokitsh_shower\\neokitsch_shower_a.mesh','tap':BA+'taps\\kitsch_tap_sink_b.mesh',
-'mirror':BA+'mirror\\mirror_a.mesh','rack':BA+'towel_rack\\towel_rack_b.mesh','towel':D+'textiles\\bathwear\\towel\\towel_a_hanging.mesh','basin':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_l100.mesh',
+'mirror':BA+'mirror\\mirror_a.mesh','rack':BA+'towel_rack\\towel_rack_b.mesh','towel':D+'textiles\\bathwear\\towel\\towel_a_hanging.mesh','basinl':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_left.mesh','basinr':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_right.mesh',
 'glass':K+'glass_wall_end_a_h200.mesh','tray':K+'shower_floor_a_middle_w100.mesh','panel1':K+'ceiling_light_l100_bb.mesh'})
 F,C=12.84,16.84                       # floor, ceiling
 W,E,NE=-2336.92,-2321.92,-2324.92     # west edge, back wall, notch (gate shop) wall
@@ -22,9 +22,10 @@ FRONT,POD=-2336.36,-2334.22           # inside face of shop front, room edge of 
 CON=-2333.75                          # consoles
 O=[]
 def P(g,name,m,x,y,z,yaw=0,s=(1,1,1),app='default',pitch=0,roll=0): O.append((g,name,M[m],x,y,z,yaw,pitch,roll,s,app))
-def low(g,name,x,y,z,yaw,l,h,app='default',sy=.1):
-    # short wall piece, face through (x,y) looking the same way as a wall3 with this yaw. Its visible side is the far one, so it is turned round.
-    a=math.radians(yaw); P(g,name,'low3',x-l*math.cos(a)-.2*sy*math.sin(a),y-l*math.sin(a)+.2*sy*math.cos(a),z,(yaw+180+180)%360-180,(l/3,sy,h),app)
+def turned(g,name,m,x,y,z,yaw,s,app='default'):
+    # for 3 m kit walls that only show their far side: put that side at (x,y), facing the same way as a wall3 with this yaw
+    a=math.radians(yaw); l=3*s[0]; t=.2*s[1]; P(g,name,m,x-l*math.cos(a)-t*math.sin(a),y-l*math.sin(a)+t*math.cos(a),z,(yaw+180+180)%360-180,s,app)
+def low(g,name,x,y,z,yaw,l,h,app='default',sy=.1): turned(g,name,'low3',x,y,z,yaw,(l/3,sy,h),app)
 g='10_Floor_Ceiling'
 for x in(-2333.92,-2330.92,-2327.92,-2324.92,-2321.92):
     for m,k,z in(('floor','Floor',F),('ceil','Ceiling',C)):
@@ -48,7 +49,11 @@ P(g,'Bay_NW','wall3',-2333.92,B2,F,45,(q,1,1)); P(g,'Bay_NE','wall3',-2324.92,B1
 for x in(-2330.92,-2327.92): P(g,f'Bay_N_{x:.0f}','wall3',x,B2,F,0)
 g='12_Front_Wall'
 ED=15.54; DS,DN,DT=ED-1.39,ED+.03,12.826+2.46   # entrance hinge (frame fills the shopfront's own doorway, y 14.11 to 15.61); opening 4 cm inside the frame (hinged_e: -1.43 to 0.07 from the hinge, top 2.5)
-P(g,'Front_South','wall3',FRONT,DS,F,90,((DS-S)/3,.1,1)); low(g,'Front_Over_Door',FRONT,DN,DT,90,DN-DS,C-DT); P(g,'Front_Door_To_Window','wall1',FRONT,17.0,F,90,(17.0-DN,.1,1))
+# One panel with a door hole, so the wood grain runs unbroken round the door. Never stretch a wall much in one direction only: the grain tilts.
+# Panel: 3 m wide, hole x -2.307 to -0.693, hole top 2.557. It starts below the floor so that the top still reaches the ceiling.
+HX=(DN-DS)/1.614; HZ=1.09; HM=(DN+DS)/2; HL,HR=HM-1.5*HX,HM+1.5*HX
+turned(g,'Front_Door_Panel','walldoor',FRONT,HR,DT-2.557*HZ,90,(HX,.1,HZ))
+P(g,'Front_South','wall3',FRONT,HL,F,90,((HL-S)/3,.1,1)); P(g,'Front_Door_To_Window','wall1',FRONT,17.0,F,90,(17.0-HR,.1,1))
 g='13_Window_Display'; L=NW-16.80
 for i in range(3):
     P(g,f'Soffit_{i}','ceil2',POD-.02,NW-i*L/3,15.905,0,((POD-.02-FRONT)/2,(L/3-.02*(i==2))/3,1)); low(g,f'Fascia_{i}',POD,NW-i*L/3,15.905,90,L/3,C-15.905)
@@ -82,15 +87,18 @@ g='35_Bathroom'                       # north-east corner: x -2324.92 to -2321.9
 BX,BY=-2324.70,29.04; IE,IN=E-.02,B1-.02; BD=-2323.10; BC=15.64; wm='white_marble'   # inside faces, door hinge, ceiling
 P(g,'Bath_West','wall3',NE,29.02,F,-90,(2.8/3,1,1))   # butts against Bath_South_W; overlapping wall ends flicker in game
 dw,de,dt=BD-1.54,BD+.04,12.83+2.54   # door opening, 4 cm inside the frame (neokitsch_l sliding: x -1.581 to 0.081 from the hinge, top 2.58)
-P(g,'Bath_South_W','wall1',dw,28.82,F,0,(dw-NE,1,1)); P(g,'Bath_South_E','wall1',E,28.82,F,0,(E-de,1,1)); P(g,'Bath_South_Top','wall1',de,28.82,dt,0,(de-dw,1,(C-dt)/4))
+# full size so the grain matches; the extra is hidden 1 cm behind the side walls and above the ceiling
+P(g,'Bath_South_W','wall1',dw,28.82,F,0,(dw-NE,1,1)); P(g,'Bath_South_E','wall1',E,28.82,F,0,(E-de,1,1)); turned(g,'Bath_South_Top','high3',E+.01,28.83,dt,0,(1,.9,1))
 sk=lambda l:(l/3,.1,1)               # inner skin and ceiling stop 1 cm inside the wood walls, so no edge shows outside
 P(g,'Bath_In_West','wall3',BX,B1,F,90,sk(B1-BY+.01),wm); P(g,'Bath_In_East','wall3',IE,BY-.01,F,-90,sk(B1-BY+.01),wm); P(g,'Bath_In_North','wall3',E,IN,F,0,sk(E-BX+.01),wm)
 P(g,'Bath_In_South_W','wall1',BX-.01,BY,F,180,(dw-BX+.01,.1,1),wm); P(g,'Bath_In_South_E','wall1',de,BY,F,180,(E-de,.1,1),wm); P(g,'Bath_In_South_Top','wall1',dw,BY,dt,180,(de-dw,.1,(C-dt)/4),wm)
 P(g,'Bath_Floor','floor3',E,B1,F+.01,0,((E-BX+.01)/3,(B1-28.93)/3,1),'black_marble'); P(g,'Bath_Ceiling','ceil3',E,B1,BC,0,((E-BX+.01)/3,(B1-BY+.01)/3,1))
 P(g,'Toilet','toilet',-2322.33,IN,F,180); P(g,'Toilet_Seat','seat',-2322.33,IN-.12,F+.43,180); P(g,'Toilet_Lid','lid',-2322.33,IN-.12,F+.533,180)
-P(g,'Basin','basin',IE,29.10,F+.88,90,(1.3,.6,1)); P(g,'Basin_Tap','tap',IE,29.75,F+1.02,90); P(g,'Basin_Mirror','mirror',IE,29.75,F+1.62,90,(1,1,.78),'default',0,90)
+# two closed ends make a whole sink; the l100 piece is an open-ended middle section
+P(g,'Basin_L','basinl',IE,29.75,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.75,F+.88,90,(.88,.6,1)); P(g,'Basin_Tap','tap',IE,29.75,F+1.02,90); P(g,'Basin_Mirror','mirror',IE,29.75,F+1.62,90,(1,1,.78),'default',0,90)
 SG=-2323.45                           # shower: north-west corner of the bathroom, open on its south side
-P(g,'Shower_Tray','tray',SG,30.45,F+.03,0,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,30.45,F+.02,0,(1,(IN-30.45)/2,.7)); P(g,'Shower_Column','shower',BX,30.95,F+.55,-90)
+# drain along the open edge
+P(g,'Shower_Tray','tray',BX,IN,F+.03,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,30.45,F+.02,0,(1,(IN-30.45)/2,.7)); P(g,'Shower_Column','shower',BX,30.95,F+.55,-90)
 P(g,'Towel_Rack','rack',-2323.05,IN,F+1.35,180); P(g,'Towel','towel',-2323.05,IN-.10,F+1.52,180)
 g='40_Lights'
 P(g,'Panel_Bath','panel1',-2323.0+.265,30.6,BC-.01,0,(1,1,1),'warm_white')
