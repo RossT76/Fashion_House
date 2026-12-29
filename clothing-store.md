@@ -259,7 +259,8 @@
 - **Log:** `Preview drag: first movement`. The `Turn:` lines are gone, there would be too many
 - Checked: scripts give the same known messages as before; only three script files changed
 
-## 0.9.36: poses out of view, better preview controls (29 Dec, built by Claude on 0.9.35, not yet tested in game)
+## 0.9.37: poses out of view, better preview controls (29 Dec, built by Claude on 0.9.35, not yet tested in game)
+- **0.9.36 was withdrawn:** released by mistake with script errors, before the check was read. Its zip is gone from `release`. Rule: package only after the check gives exactly the known messages
 - **0.9.35 in game (user, 29 Dec 17:39):** the window model still drops its pose, then is put back; still noticeable. Mouse works, but zooming sends the model out of the frame, and the user wants to move the model
 - **Dropped pose:** the log shows two drops within about 5 s of freezing, with reactions switched off, so the door signal (0.9.34) was not the cause, or not the only one
 - **Likely cause, not proven:** the game stops working out people who are out of view and starts them afresh when they come back; a frozen model that has left the pose holder then stands in its normal stance
@@ -361,7 +362,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.36: preview zoom and moving the model, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.37: preview zoom and moving the model, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

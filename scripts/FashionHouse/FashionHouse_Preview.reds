@@ -699,11 +699,15 @@ public class FHPreviewSystem extends ScriptableSystem {
 
   // Half of what the camera sees from top to bottom, at the model, in metres
   private func GetHalfHeight(fov: Float) -> Float {
-    return (FHPreviewSystem.GetDummyPosition().Y - FHPreviewSystem.GetCameraPosition().Y) * TanF(Deg2Rad(fov * 0.5));
+    let model = FHPreviewSystem.GetDummyPosition();
+    let camera = FHPreviewSystem.GetCameraPosition();
+    return (model.Y - camera.Y) * TanF(Deg2Rad(fov * 0.5));
   }
 
   private func GetSideDistance() -> Float {
-    return FHPreviewSystem.GetCameraPosition().X - FHPreviewSystem.GetDummyPosition().X;
+    let model = FHPreviewSystem.GetDummyPosition();
+    let camera = FHPreviewSystem.GetCameraPosition();
+    return camera.X - model.X;
   }
 
   private func GetDefaultSide() -> Float {
