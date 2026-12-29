@@ -207,6 +207,7 @@
 - **Headset:** the log shows its parts were never built on the model. The mod has only a `&camera=tpp` version. ArchiveXL's way to ask for it (`+camera=tpp`) cannot work in 1.29: `Dynamic.cpp` calls `FNV1a64(text, length)`, which is really `FNV1a64(text, seed)`. `FHHeadFitter` (`FashionHouse_Slots.reds`) now adds a copy of that version to the loaded `.app` file under the exact name asked for, without conditions. In memory only; V is not affected. Works for any modded dynamic item with only a third-person version. The record copies of 0.9.28 are gone. Log: `Third-person version of`, `Parts with`
 - **Person outside:** the standing spot (node 2 in `exterior_-37_0_0_0`) is deleted, so nobody should stand there. Raising it in 0.9.16 did nothing
 - Checked: scripts give the same known messages as before
+- **In game (user, 29 Dec 13:56): models no longer float, tags work, headset shows.** Keep the collision removal, the plain tag list and `FHHeadFitter`
 
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
@@ -300,7 +301,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.30: window models from outside first.
+- Test 0.9.30: person outside, floor line, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
