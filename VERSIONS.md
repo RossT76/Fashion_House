@@ -37,5 +37,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.24 | Claude | released, not yet tested in game | Mirror prompt no longer hides the tap. Desk computer is the game's standard one (0.9.23 used Orbital Air's, which shows baggage retrieval). Clothes rails darker. Built on 0.9.23 |
 | 0.9.25 | Claude | released, not yet tested in game | 0.9.24 plus: models are set back on the floor before they are frozen (a male window model floated) |
 | 0.9.26 | Claude | released, not yet tested in game | 0.9.25 plus: ceiling light outside the bathroom shortened, it went through the dividing wall |
+| 0.9.27 | Claude | claimed | Window models floating until V comes near, desk computer's screen, toilet seat position, mirror prompt, bathroom dome light |
 
-**Next free number: 0.9.27**
+**Next free number: 0.9.28**
