@@ -209,6 +209,14 @@
 - Checked: scripts give the same known messages as before
 - **In game (user, 29 Dec 13:56): models no longer float, tags work, headset shows.** Keep the collision removal, the plain tag list and `FHHeadFitter`
 
+## 0.9.31: sunk people outside, third try (29 Dec, built by Claude on 0.9.30, not yet tested in game)
+- **0.9.30 in game (user, 29 Dec 15:04):** people still come to the spot and stand sunk, although the log shows node 2 was deleted
+- **Why:** the game holds the spot in three places: the spot node (`exterior_-37_0_0_0`), a list of all spots (`worldCommunityRegistryNode.workspotsPersistentData` in `always_loaded_1`, 43 MB) and the crowd lanes (`worldTrafficCompiledNode` in `exterior_-10_-1_0_2`). All three say z 12.621; the pavement is at z 12.768
+- **Fix:** new `FashionHouse_Street.reds` (`FHStreetService`) works while the map loads: moves the spot 1500 m down, the way the installed mod Crowd Seat Overlap Fix closes seats, and sets `isEnabled` to false in the list. In memory only. The node deletion is gone from `FashionHouse.archive.xl`
+- **Log:** `Street spot:` should say `moved (2)` and `list N spots, 1 switched off`
+- **If people still come:** only the crowd lanes are left. That data cannot be reached from script; it would need a patched copy of `exterior_-10_-1_0_2`
+- Checked: scripts give the same known messages as before
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -301,7 +309,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.30: person outside, floor line, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.31: person outside, floor line, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

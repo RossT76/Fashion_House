@@ -4,6 +4,7 @@ module FashionHouse.Mannequins
 import EquipmentEx.*
 import FashionHouse.Catalog.*
 import FashionHouse.Storage.*
+import FashionHouse.Street.*
 import RedFileSystem.*
 
 public class FHSlotEntry {
@@ -369,6 +370,7 @@ public class FashionHouseSystem extends ScriptableSystem {
   }
 
   public func SpawnAllMannequins() -> Void {
+    FHStreetService.LogReport();
     this.EnsureInitialized();
     let i = 0;
     while i < 4 {
