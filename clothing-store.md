@@ -163,6 +163,12 @@
 - **Rails:** `colorScale` `7835cc_69039f` (0.10, 0.06, 0.02), about half as bright and less red
 - **Tap prompt was hidden by the mirror's.** Mirror prompt now needs V to look within 25 degrees (was 50) of a point higher on the mirror (z 14.75). Look down for the tap
 
+## 0.9.25: models set back on the floor (29 Dec, built by Claude on 0.9.24, not yet tested in game)
+- **0.9.23 in game (user, 29 Dec 12:08):** clothes work on the male model. He floated above the window floor after Apply
+- **Likely cause (not proven):** `SpawnMannequin` deletes the old model and creates the new one in the same place in the same frame, so the game may push the new one up, and it is then frozen there
+- **Fix:** window and preview models are teleported to their exact spot after dressing, 0.2 s before freezing (stage 4), then frozen in stage 5
+- **Log:** `Floor <which> before/after: z= wanted= off=`. If `before` already equals `wanted` and he still floats, the cause is the male model or pose, not the position
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
