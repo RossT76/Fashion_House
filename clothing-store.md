@@ -242,6 +242,14 @@
 - **Coffee action:** Native Interactions Framework `interactions/coffee` in `interactions/FashionHouse.json`. Seen from where V stands, the machine must be 0.511 m ahead and the mug 0.192 m ahead and 0.05 m right, on a 1.0 m top (same in two working mods). Move counter, machine, mug and action together (`KX`, `KY` in `layout.py`). V drinks and gets the game's Energized effect
 - Checked: packed and read back (269 nodes; only the vases moved, seven pieces added), rendered outside the game, scripts give the same known messages as before. Blender file updated
 
+## 0.9.34: models no longer notice the door (29 Dec, built by Claude on 0.9.33, not yet tested in game)
+- **0.9.33 in game (user, 29 Dec 16:53):** a posed model now stays still, but drops its pose when the shop door is opened. Turning not reported yet (the log shows no turn was tried)
+- **Likely cause, from the game's scripts:** an opening door sends an `OpeningDoor` signal to everyone nearby (`TriggerMoveDoorStimBroadcaster`), and people look round (`ActivateReactionLookAt`). Mannequins are people to the game
+- **Fix:** `FHPosePlayer.StopNoticing` switches off the reaction and senses parts of each mannequin when it is dressed (window and preview)
+- **Safety net:** every 1.5 s the script compares the window models' hands with where they were when frozen. More than 6 cm off: the pose is put back, at most 5 times per model. Log: `DROPPED, putting it back`
+- **If poses still drop at the door:** the other thing the door does is open its own visibility blocker (`DisableOccluder`), so look at how frozen models behave when they go out of view and come back
+- Checked: scripts give the same known messages as before; only three script files changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -334,7 +342,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.33: posed model still and turning, then coffee machine. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.34: pose survives the shop door, then turning, coffee machine. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

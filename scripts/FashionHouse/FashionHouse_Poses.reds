@@ -7,6 +7,22 @@ module FashionHouse.Mannequins
 public class FHPosePlayer extends IScriptable {
   private let m_deviceID: EntityID;
   private let m_anim: CName;
+  private let m_hasHands: Bool;
+  private let m_right: Vector4;
+  private let m_left: Vector4;
+
+  // A mannequin is still a person to the game: an opening door, noise or V nearby makes it look round, which breaks
+  // its pose even when frozen (0.9.33). Without these two parts it notices nothing
+  public static func StopNoticing(npc: ref<NPCPuppet>) -> Void {
+    let reactions = npc.GetStimReactionComponent();
+    if IsDefined(reactions) {
+      reactions.Toggle(false);
+    };
+    let senses = npc.GetSensesComponent();
+    if IsDefined(senses) {
+      senses.Toggle(false);
+    };
+  }
 
   // Pose 0 is the model's normal stance and uses none of this
   public static func GetCount() -> Int32 { return 11; }
@@ -116,7 +132,33 @@ public class FHPosePlayer extends IScriptable {
     FTLog(s"[FashionHouse] Turn: wanted=\(yawDeg) model=\(npc.GetWorldYaw()) turned by=\(e.Yaw)");
   }
 
+  // Remember where the hands are once the model is frozen
+  public func Remember(npc: ref<NPCPuppet>) -> Void {
+    this.m_hasHands = this.GetHandOffset(npc, n"WeaponRight", this.m_right) && this.GetHandOffset(npc, n"WeaponLeft", this.m_left);
+  }
+
+  // True if a hand is more than 6 cm from where it was: something made the model drop its pose
+  public func HasDropped(npc: ref<NPCPuppet>) -> Bool {
+    let right: Vector4;
+    let left: Vector4;
+    if !this.m_hasHands || !this.GetHandOffset(npc, n"WeaponRight", right) || !this.GetHandOffset(npc, n"WeaponLeft", left) {
+      return false;
+    };
+    return Vector4.Distance(right, this.m_right) > 0.06 || Vector4.Distance(left, this.m_left) > 0.06;
+  }
+
+  private func GetHandOffset(npc: ref<NPCPuppet>, slot: CName, out offset: Vector4) -> Bool {
+    let t: WorldTransform;
+    let slots = npc.GetSlotComponent();
+    if !IsDefined(slots) || !slots.GetSlotTransform(slot, t) {
+      return false;
+    };
+    offset = WorldPosition.ToVector4(WorldTransform.GetWorldPosition(t)) - npc.GetWorldPosition();
+    return true;
+  }
+
   public func Clear() -> Void {
+    this.m_hasHands = false;
     this.m_anim = n"None";
     let dyn = GameInstance.GetDynamicEntitySystem();
     if EntityID.IsDefined(this.m_deviceID) && IsDefined(dyn) && dyn.IsReady() {
@@ -134,12 +176,10 @@ public class FHPosePlayer extends IScriptable {
   }
 
   private func GetHand(npc: ref<NPCPuppet>, slot: CName) -> String {
-    let t: WorldTransform;
-    let slots = npc.GetSlotComponent();
-    if !IsDefined(slots) || !slots.GetSlotTransform(slot, t) {
+    let d: Vector4;
+    if !this.GetHandOffset(npc, slot, d) {
       return "-";
     };
-    let d = WorldPosition.ToVector4(WorldTransform.GetWorldPosition(t)) - npc.GetWorldPosition();
     return s"(\(d.X), \(d.Y), \(d.Z))";
   }
 }

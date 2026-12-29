@@ -19,6 +19,7 @@ public class FHMannequinState {
   public let poseIndex: Int32;
   public let stanceIndex: Int32; // real pose, see FHPosePlayer (poseIndex above is only the facing angle)
   public let poser: ref<FHPosePlayer>;
+  public let poseRepairs: Int32; // how often a dropped pose was put back since the model appeared
   public let finishIndex: Int32;
   public let entries: array<ref<FHSlotEntry>>;
   public let entityID: EntityID;
@@ -355,6 +356,13 @@ public class FashionHouseSystem extends ScriptableSystem {
         let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
         if IsDefined(npc) && npc.IsAttached() {
           FHSlotHelper.PinToFloor(npc, this.GetMannequinPosition(i), this.GetMannequinOrientation(i), s"window \(i + 1)");
+          if m.stanceIndex > 0 && IsDefined(m.poser) && m.poseRepairs < 5 && m.poser.HasDropped(npc) {
+            m.poseRepairs += 1;
+            m.poser.LogPose(npc, s"window \(i + 1) DROPPED, putting it back (\(m.poseRepairs))");
+            npc.UnsetIndividualTimeDilation(n"None");
+            m.applyToken += 1;
+            GameInstance.GetDelaySystem(gi).DelayCallback(FHApplyMannequinCallback.Create(this, i, m.applyToken, 4), 0.05);
+          };
           let head = FHSlotHelper.GetHeadHeight(npc);
           if AbsF(head - m.headHeight) > 0.02 {
             m.headHeight = head;
@@ -443,6 +451,7 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     m.entityID = dyn.CreateEntity(spec);
     m.spawned = true;
+    m.poseRepairs = 0;
     this.ScheduleApply(index, 0.70);
   }
 
@@ -484,6 +493,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     if stage == 1 {
       npc.UnsetIndividualTimeDilation(n"None");
       StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Invulnerable");
+      FHPosePlayer.StopNoticing(npc);
       let finishApp = FashionHouseSystem.GetFinishCName(m.finishIndex);
       if NotEquals(npc.GetCurrentAppearanceName(), finishApp) {
         npc.PrefetchAppearanceChange(finishApp);
@@ -605,6 +615,9 @@ public class FashionHouseSystem extends ScriptableSystem {
     if stage == 6 {
       // Now that nothing can move it any more, set it exactly on the floor. TickProximity keeps checking
       m.settledToken = token;
+      if NotEquals(stance, n"None") && IsDefined(m.poser) {
+        m.poser.Remember(npc);
+      };
       FHSlotHelper.PinToFloor(npc, this.GetMannequinPosition(index), this.GetMannequinOrientation(index), s"window \(index + 1)");
     };
   }

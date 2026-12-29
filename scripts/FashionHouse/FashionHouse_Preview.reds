@@ -355,6 +355,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     if stage == 1 {
       npc.UnsetIndividualTimeDilation(n"None");
       StatusEffectHelper.ApplyStatusEffect(npc, t"BaseStatusEffect.Invulnerable");
+      FHPosePlayer.StopNoticing(npc);
       let finishApp = FashionHouseSystem.GetFinishCName(this.m_draftFinishIndex);
       if NotEquals(npc.GetCurrentAppearanceName(), finishApp) {
         npc.PrefetchAppearanceChange(finishApp);
