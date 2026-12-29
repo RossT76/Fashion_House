@@ -437,7 +437,7 @@ public class FashionHousePopup extends InGamePopup {
   private let m_favoritesOnly: Bool;
   private let m_searchQuery: String;
   private let m_page: Int32;
-  private let m_viewMode: Int32; // 0 = Catalog, 1 = Lookbooks, 2 = Slot Override, 3 = Tag picker
+  private let m_viewMode: Int32; // 0 = Catalog, 1 = Lookbooks, 2 = Slot Override, 3 = Tag picker, 4 = Pose picker
   private let m_slotsExpanded: Bool;
   private let m_overrideAllSlots: Bool;
   private let m_overrideItemStr: String;
@@ -692,7 +692,7 @@ public class FashionHousePopup extends InGamePopup {
     let isMale = IsDefined(this.m_prev) && this.m_prev.GetDraftIsMale();
     let genderLabel = isMale ? "MASC" : "FEM";
     let finishLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetFinishName(this.m_prev.GetDraftFinishIndex()) : "WHITE";
-    let poseLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetPoseName(this.m_prev.GetDraftPoseIndex()) : "FRONT";
+    let poseLabel = IsDefined(this.m_prev) ? FHPosePlayer.GetName(this.m_prev.GetDraftStanceIndex()) : "NATURAL";
     let draftEntries: array<ref<FHSlotEntry>>;
     if IsDefined(this.m_prev) {
       draftEntries = this.m_prev.GetDraftEntries();
@@ -724,7 +724,7 @@ public class FashionHousePopup extends InGamePopup {
         h2.SetText(s"\(errMsg)  —  Press CANCEL or ESC to close");
       } else {
         h2.SetTintColor(HDRColor(0.84, 0.80, 0.72, 1.0));
-        h2.SetText(s"TARGET RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   WINDOW POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
+        h2.SetText(s"TARGET RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
       };
       h2.Reparent(this.m_stageHeader);
     };
@@ -750,7 +750,7 @@ public class FashionHousePopup extends InGamePopup {
     let isMale = IsDefined(this.m_prev) && this.m_prev.GetDraftIsMale();
     let genderLabel = isMale ? "MASC" : "FEM";
     let finishLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetFinishName(this.m_prev.GetDraftFinishIndex()) : "WHITE";
-    let poseLabel = IsDefined(this.m_prev) ? FashionHouseSystem.GetPoseName(this.m_prev.GetDraftPoseIndex()) : "FRONT";
+    let poseLabel = IsDefined(this.m_prev) ? FHPosePlayer.GetName(this.m_prev.GetDraftStanceIndex()) : "NATURAL";
 
     this.BuildStageOverlays();
 
@@ -776,7 +776,7 @@ public class FashionHousePopup extends InGamePopup {
     let r1 = this.MakeRow(12.0);
     this.AddBtn(r1, s"RIG: \(genderLabel)", 340.0, 72.0, 32, "gender", 0, "", false);
     this.AddBtn(r1, s"MAT: \(finishLabel)", 390.0, 72.0, 32, "finish", 0, "", false);
-    this.AddBtn(r1, s"POSE: \(poseLabel)", 410.0, 72.0, 32, "pose", 0, "", false);
+    this.AddBtn(r1, s"POSE: \(poseLabel)", 410.0, 72.0, 30, "pose", 0, "", this.m_viewMode == 4);
     this.AddBtn(r1, "STRIP ALL", 320.0, 72.0, 32, "strip", 0, "", false);
     this.AddBtn(r1, "LOOKBOOKS", 360.0, 72.0, 32, "mode_lb", 0, "", this.m_viewMode == 1);
 
@@ -797,6 +797,13 @@ public class FashionHousePopup extends InGamePopup {
     // Mode 3: All tags at once
     if this.m_viewMode == 3 {
       this.BuildTagView();
+      this.BuildFooterBar();
+      return;
+    };
+
+    // Mode 4: Poses
+    if this.m_viewMode == 4 {
+      this.BuildPoseView();
       this.BuildFooterBar();
       return;
     };
@@ -976,6 +983,42 @@ public class FashionHousePopup extends InGamePopup {
     };
   }
 
+  // Click on POSE: every pose as a button, and which way the model faces
+  private func BuildPoseView() -> Void {
+    let topRow = this.MakeRow(18.0);
+    this.AddBtn(topRow, "< BACK TO CATALOG", 420.0, 70.0, 30, "mode_cat", 0, "", false);
+    this.AddLabel(topRow, "CHOOSE A POSE");
+
+    let stance = IsDefined(this.m_prev) ? this.m_prev.GetDraftStanceIndex() : 0;
+    let row = this.MakeRow(12.0);
+    let i = 0;
+    while i < FHPosePlayer.GetCount() {
+      if i > 0 && i % 4 == 0 {
+        row = this.MakeRow(12.0);
+      };
+      this.AddBtn(row, FHPosePlayer.GetName(i), 458.0, 84.0, 30, "stance_set", i, "", i == stance);
+      i += 1;
+    };
+
+    this.AddLabel(this.MakeRow(18.0), "FACING IN THE WINDOW");
+    let facing = IsDefined(this.m_prev) ? this.m_prev.GetDraftPoseIndex() : 0;
+    let r2 = this.MakeRow(12.0);
+    i = 0;
+    while i < FashionHouseSystem.GetPoseCount() {
+      this.AddBtn(r2, FashionHouseSystem.GetPoseName(i), 364.0, 84.0, 30, "facing_set", i, "", i == facing);
+      i += 1;
+    };
+  }
+
+  private func AddLabel(parent: ref<inkCompoundWidget>, text: String) -> Void {
+    let lbl = new inkText();
+    lbl.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+    lbl.SetFontSize(30);
+    lbl.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
+    lbl.SetText(text);
+    lbl.Reparent(parent);
+  }
+
   // Click on the tag name in the catalog: every tag as a button, 60 to a page
   private func BuildTagView() -> Void {
     let tagNames = this.m_catalog.GetTags();
@@ -1114,7 +1157,17 @@ public class FashionHousePopup extends InGamePopup {
       return true;
     };
     if Equals(tag, "pose") {
-      if IsDefined(this.m_prev) { this.m_prev.DraftCyclePose(); };
+      this.m_viewMode = this.m_viewMode == 4 ? 0 : 4;
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "stance_set") {
+      if IsDefined(this.m_prev) { this.m_prev.DraftSetStance(clicked.actionArg); };
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "facing_set") {
+      if IsDefined(this.m_prev) { this.m_prev.DraftSetFacing(clicked.actionArg); };
       this.RebuildUI();
       return true;
     };

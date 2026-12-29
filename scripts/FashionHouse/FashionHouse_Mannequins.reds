@@ -17,6 +17,8 @@ public class FHMannequinState {
   public let index: Int32;
   public let isMale: Bool;
   public let poseIndex: Int32;
+  public let stanceIndex: Int32; // real pose, see FHPosePlayer (poseIndex above is only the facing angle)
+  public let poser: ref<FHPosePlayer>;
   public let finishIndex: Int32;
   public let entries: array<ref<FHSlotEntry>>;
   public let entityID: EntityID;
@@ -246,6 +248,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     isMale: Bool,
     finishIndex: Int32,
     poseIndex: Int32,
+    stanceIndex: Int32,
     entries: array<ref<FHSlotEntry>>
   ) -> Void {
     let m = this.GetMannequin(index);
@@ -255,6 +258,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     m.isMale = isMale;
     m.finishIndex = finishIndex;
     m.poseIndex = poseIndex;
+    m.stanceIndex = FHPosePlayer.Clamp(stanceIndex);
     m.entries = this.CloneEntries(entries);
     this.SaveMannequins();
     this.m_windowActive = true;
@@ -389,6 +393,9 @@ public class FashionHouseSystem extends ScriptableSystem {
         if IsDefined(dyn) && dyn.IsReady() && EntityID.IsDefined(m.entityID) {
           dyn.DeleteEntity(m.entityID);
         };
+        if IsDefined(m.poser) {
+          m.poser.Clear();
+        };
         m.spawned = false;
       };
       i += 1;
@@ -408,6 +415,11 @@ public class FashionHouseSystem extends ScriptableSystem {
     if m.spawned && EntityID.IsDefined(m.entityID) {
       dyn.DeleteEntity(m.entityID);
       m.spawned = false;
+    };
+    if IsDefined(m.poser) {
+      m.poser.Clear();
+    } else {
+      m.poser = new FHPosePlayer();
     };
 
     let spec = new DynamicEntitySpec();
@@ -534,6 +546,36 @@ public class FashionHouseSystem extends ScriptableSystem {
       return;
     };
 
+    let stance = FHPosePlayer.GetAnim(m.stanceIndex, m.isMale);
+    if stage == 4 && NotEquals(stance, n"None") && IsDefined(m.poser) {
+      if m.poser.IsHolding(npc, stance) {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 5), 0.20);
+      } else {
+        m.poser.Prepare(npc, this.GetMannequinPosition(index), this.GetMannequinOrientation(index));
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 7, 1), 0.15);
+      };
+      return;
+    };
+
+    // Stage 7: tell the model to take the pose, as soon as the invisible pose holder is there
+    if stage == 7 {
+      if m.poser.Play(npc, stance) {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 8), 0.60);
+      } else if attempt < 30 {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 7, attempt + 1), 0.10);
+      } else {
+        FTLog(s"[FashionHouse] Pose window \(index + 1): the pose holder did not appear");
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 5), 0.10);
+      };
+      return;
+    };
+
+    if stage == 8 {
+      m.poser.Repeat(npc);
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 5), 0.80);
+      return;
+    };
+
     if stage == 4 {
       let angles: EulerAngles;
       if this.m_previewActive && this.m_previewIndex == index {
@@ -548,6 +590,9 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     if stage == 5 {
       FHSlotHelper.LogFloor(npc, this.GetMannequinPosition(index), s"window \(index + 1)");
+      if NotEquals(stance, n"None") && IsDefined(m.poser) {
+        m.poser.LogPose(npc, s"window \(index + 1)");
+      };
       for e in m.entries {
         FHSlotHelper.LogParts(npc, e.itemStr);
       };
@@ -802,7 +847,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     let lines: array<String>;
     for m in this.m_mannequins {
       let g = m.isMale ? "M" : "F";
-      ArrayPush(lines, s"\(m.index)|\(g)|\(this.SerializeEntries(m.entries))|\(m.poseIndex)|\(m.finishIndex)");
+      ArrayPush(lines, s"\(m.index)|\(g)|\(this.SerializeEntries(m.entries))|\(m.poseIndex)|\(m.finishIndex)|\(m.stanceIndex)");
     };
     let file = storage.GetFile("mannequins.txt");
     if IsDefined(file) {
@@ -832,6 +877,9 @@ public class FashionHouseSystem extends ScriptableSystem {
           };
           if ArraySize(parts) >= 5 {
             this.m_mannequins[idx].finishIndex = StringToInt(parts[4], 0);
+          };
+          if ArraySize(parts) >= 6 {
+            this.m_mannequins[idx].stanceIndex = FHPosePlayer.Clamp(StringToInt(parts[5], 0));
           };
         };
       };

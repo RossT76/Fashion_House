@@ -218,6 +218,17 @@
 - **If people still come:** only the crowd lanes are left. That data cannot be reached from script; it would need a patched copy of `exterior_-10_-1_0_2`
 - Checked: scripts give the same known messages as before
 
+## 0.9.32: real poses (29 Dec, built by Claude on 0.9.31, not yet tested in game)
+- **Who:** user, 29 Dec: Claude takes over Gemini's open tasks (designer menu, dressing, poses, Lookbooks, named characters)
+- **Menu:** POSE opens a page with 11 poses (NATURAL plus 10) and the five facing angles, now a separate choice
+- **Poses are the game's own**, no other mod needed: photo mode idles (single still pictures, so nothing moves before the freeze) plus `stand__rh_on_hip__01` and `stand__2h_on_hip__01`. Same name can be a different pose for men and women; `FHPosePlayer.GetAnim` sorts that out. Chosen by drawing the skeletons from the game files: upright, both feet on the floor
+- **How:** new `FashionHouse_Poses.reds` (`FHPosePlayer`) spawns our invisible `fashion_house\props\fh_poses.ent` on the model's spot, plays `fh_poses.workspot` with `PlayInDeviceSimple`, jumps to the pose with `SendJumpToAnimEnt`, then the model is frozen and pinned to the floor. Method learned from Appearance Menu Mod, files are our own (`build_poses.py`)
+- **Not proven yet:** our holder is a plain `gameObject`; Appearance Menu Mod uses a full device. If models stay in NATURAL, look there first
+- **Log:** `Pose preview:` / `Pose window N:` should say `holder=true active=true`, with hand positions from the feet
+- **Saved** as a sixth field in `mannequins.txt`; older files load as NATURAL. Lookbooks do not keep a pose
+- Flat shoes and heels both stand properly on the floor (user's picture, 29 Dec 15:47)
+- Checked: scripts give the same known messages as before, a deliberate mistake is caught; the archive differs from 0.9.31 only by the two pose files
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -310,7 +321,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.31: person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.32: a real pose on one model first. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

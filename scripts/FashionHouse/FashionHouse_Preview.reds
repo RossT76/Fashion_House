@@ -81,7 +81,10 @@ public class FHPreviewSystem extends ScriptableSystem {
   // Isolated Draft State (never touches live window mannequins until CommitDraftToWindow)
   private let m_draftIsMale: Bool;
   private let m_draftFinishIndex: Int32;
-  private let m_draftPoseIndex: Int32;
+  private let m_draftPoseIndex: Int32;   // facing angle
+  private let m_draftStanceIndex: Int32; // real pose, see FHPosePlayer
+  private let m_poser: ref<FHPosePlayer>;
+  private let m_settledToken: Int32;     // equals m_dummyToken once the posed model is frozen
   private let m_draftEntries: array<ref<FHSlotEntry>>;
 
   public static func GetInstance(gi: GameInstance) -> ref<FHPreviewSystem> {
@@ -139,6 +142,10 @@ public class FHPreviewSystem extends ScriptableSystem {
     return this.m_draftPoseIndex;
   }
 
+  public func GetDraftStanceIndex() -> Int32 {
+    return this.m_draftStanceIndex;
+  }
+
   public func GetDraftEntries() -> array<ref<FHSlotEntry>> {
     return this.m_draftEntries;
   }
@@ -161,6 +168,7 @@ public class FHPreviewSystem extends ScriptableSystem {
         this.m_draftIsMale = m.isMale;
         this.m_draftFinishIndex = m.finishIndex;
         this.m_draftPoseIndex = m.poseIndex;
+        this.m_draftStanceIndex = m.stanceIndex;
         for e in m.entries {
           let copy = new FHSlotEntry();
           copy.slotID = e.slotID;
@@ -256,6 +264,9 @@ public class FHPreviewSystem extends ScriptableSystem {
       };
       this.m_dummySpawned = false;
     };
+    if IsDefined(this.m_poser) {
+      this.m_poser.Clear();
+    };
   }
 
   private func SpawnPreviewDummy() -> Void {
@@ -269,6 +280,9 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
 
     this.DespawnPreviewDummy();
+    if !IsDefined(this.m_poser) {
+      this.m_poser = new FHPosePlayer();
+    };
 
     let spec = new DynamicEntitySpec();
     if this.m_draftIsMale {
@@ -313,6 +327,13 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
+    if this.m_draftStanceIndex > 0 {
+      // A posed model stays frozen while it is turned. Still being dressed: stage 6 uses the new angle
+      if IsDefined(npc) && this.m_settledToken == this.m_dummyToken {
+        this.PinDummy(npc);
+      };
+      return;
+    };
     if IsDefined(npc) && npc.IsAttached() {
       npc.UnsetIndividualTimeDilation(n"None");
       this.m_dummyToken += 1;
@@ -323,6 +344,10 @@ public class FHPreviewSystem extends ScriptableSystem {
     } else {
       this.SpawnPreviewDummy();
     };
+  }
+
+  private func PinDummy(npc: ref<NPCPuppet>) -> Void {
+    FHSlotHelper.PinToFloor(npc, FHPreviewSystem.GetDummyPosition(), EulerAngles.ToQuat(this.MakeYawAngles(this.m_dummyYawDeg)), "preview");
   }
 
   public func RunDummyRotateStage(sessionToken: Int32, dummyToken: Int32, stage: Int32) -> Void {
@@ -467,6 +492,43 @@ public class FHPreviewSystem extends ScriptableSystem {
       return;
     };
 
+    let stance = FHPosePlayer.GetAnim(this.m_draftStanceIndex, this.m_draftIsMale);
+    if stage == 4 && NotEquals(stance, n"None") {
+      if this.m_poser.IsHolding(npc, stance) {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 0.20);
+      } else {
+        this.m_poser.Prepare(npc, FHPreviewSystem.GetDummyPosition(), EulerAngles.ToQuat(this.MakeYawAngles(this.m_dummyYawDeg)));
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 7, 1), 0.10);
+      };
+      return;
+    };
+
+    // Stage 7: tell the model to take the pose, as soon as the invisible pose holder is there
+    if stage == 7 {
+      if this.m_poser.Play(npc, stance) {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 8, 1), 0.50);
+      } else if attempt < 30 {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 7, attempt + 1), 0.10);
+      } else {
+        FTLog("[FashionHouse] Pose preview: the pose holder did not appear");
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 0.10);
+      };
+      return;
+    };
+
+    if stage == 8 {
+      this.m_poser.Repeat(npc);
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 0.50);
+      return;
+    };
+
+    // Stage 6: posed and frozen, now set it exactly on the floor at the chosen angle
+    if stage == 6 {
+      this.m_settledToken = dummyToken;
+      this.PinDummy(npc);
+      return;
+    };
+
     if stage == 4 {
       FHSlotHelper.PutOnFloor(npc, FHPreviewSystem.GetDummyPosition(), this.MakeYawAngles(this.m_dummyYawDeg), "preview");
       ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 0.20);
@@ -479,6 +541,10 @@ public class FHPreviewSystem extends ScriptableSystem {
         FHSlotHelper.LogParts(npc, e.itemStr);
       };
       npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
+      if NotEquals(stance, n"None") {
+        this.m_poser.LogPose(npc, "preview");
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 6, 1), 0.10);
+      };
     };
   }
 
@@ -567,11 +633,33 @@ public class FHPreviewSystem extends ScriptableSystem {
     this.SpawnPreviewDummy();
   }
 
-  public func DraftCyclePose() -> Void {
+  // Choose a real pose. Back to NATURAL needs a fresh model
+  public func DraftSetStance(stanceIndex: Int32) -> Void {
+    let next = FHPosePlayer.Clamp(stanceIndex);
+    if !this.m_active || next == this.m_draftStanceIndex {
+      return;
+    };
+    this.m_draftStanceIndex = next;
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
+    if next == 0 || !IsDefined(npc) || !npc.IsAttached() {
+      this.SpawnPreviewDummy();
+      return;
+    };
+    npc.UnsetIndividualTimeDilation(n"None");
+    this.m_dummyToken += 1;
+    // From stage 2, so that garments still on their way are waited for (stage 2 leaves worn ones alone)
+    GameInstance.GetDelaySystem(gi).DelayCallback(
+      FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 2, 1),
+      0.05
+    );
+  }
+
+  public func DraftSetFacing(poseIndex: Int32) -> Void {
     if !this.m_active {
       return;
     };
-    this.m_draftPoseIndex = (this.m_draftPoseIndex + 1) % FashionHouseSystem.GetPoseCount();
+    this.m_draftPoseIndex = poseIndex;
     this.m_dummyYawDeg = this.NormalizeYaw(FHPreviewSystem.GetDummyBaseYaw() + this.GetPoseRelativeYaw(this.m_draftPoseIndex));
     this.TurnDummyInPlace();
   }
@@ -658,6 +746,7 @@ public class FHPreviewSystem extends ScriptableSystem {
         this.m_draftIsMale,
         this.m_draftFinishIndex,
         this.m_draftPoseIndex,
+        this.m_draftStanceIndex,
         this.m_draftEntries
       );
     };

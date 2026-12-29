@@ -30,7 +30,7 @@ To avoid overwriting each other’s work across sessions:
 | Owner | Scope | Primary Files |
 |---|---|---|
 | **Claude** | **Office / Studio Interior & 3D Assets** — Blender layout, lighting, furniture, collision, world archive, and mannequin mesh/rig assets (e.g., heel/flat feet). | `blender\ClothingStore.blend`, `worldbuilder\FashionHouse_v1.json`, `build_archive.py`, `archive_build\*`, `mannequins\*` |
-| **Gemini** | **Clothing Designer UI & Styling Systems** — Console look-at trigger, On-Screen 3D Preview Designer UI, catalog icons/filters, mannequin poses & dressing, Lookbooks, and Named NPC persistence. | `scripts\FashionHouse\*`, `cet\FashionHouseMarker\*` |
+| **Claude** (was Gemini until 29 Dec) | **Clothing Designer UI & Styling Systems** — Console look-at trigger, On-Screen 3D Preview Designer UI, catalog icons/filters, mannequin poses & dressing, Lookbooks, and Named NPC persistence. | `scripts\FashionHouse\*`, `cet\FashionHouseMarker\*` |
 
 ### Hard Technical Rules (Everyone)
 1. **EP1 sectors first:** Always take `expectedNodes` and deletion indices from `archive\pc\ep1\ep1_1_nightcity.archive` (never `basegame_3_nightcity.archive` when EP1 contains the sector).
