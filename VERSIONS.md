@@ -48,5 +48,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.33 | Claude | released, seen in game: posed model stays still, drops the pose when the door opens. Turning, facing and coffee machine confirmed | 0.9.32 plus: posed models should stand still and turn; vases in front of the pillars; coffee corner with a working machine |
 | 0.9.34 | Claude | released, not yet tested in game | 0.9.33 plus: mannequins no longer react to doors, noise or V; a dropped pose is put back |
 | 0.9.35 | Claude | released, not yet tested in game | 0.9.34 plus: drag, wheel and arrow keys turn, move and zoom the designer's preview |
+| 0.9.36 | Claude | claimed | Poses kept when out of view, preview zoom stays framed, model can be moved |
 
-**Next free number: 0.9.36**
+**Next free number: 0.9.37**
