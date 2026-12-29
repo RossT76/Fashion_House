@@ -26,4 +26,5 @@ nr['nodeData']={**rc['nodeData'],'Data':out} if isinstance(rc['nodeData'],dict) 
 json.dump(new,open(f'{P}/{S}','w')); wk('convert','deserialize',P,*V)
 js=[os.path.join(d,f) for d,_,fs in os.walk(P) for f in fs if f.endswith('.json')]
 for f in js: os.remove(f)
+shutil.copytree(os.path.join(R,'archive_build','props'),f'{P}/props')   # our own models
 wk('pack',f'{T}/raw','-o',f'{T}/out',*V); print(os.listdir(f'{T}/out'))

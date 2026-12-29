@@ -8751,7 +8751,7 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\industrial\\equipment\\cloth_display_stand\\cloth_display_stand_a_wood.mesh",
+            "spawnData": "fashion_house\\props\\fh_clothes_rail.mesh",
             "app": "default",
             "position": {
               "x": -2327.7,
@@ -9262,7 +9262,7 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\industrial\\equipment\\cloth_display_stand\\cloth_display_stand_a_wood.mesh",
+            "spawnData": "fashion_house\\props\\fh_clothes_rail.mesh",
             "app": "default",
             "position": {
               "x": -2325.2,
@@ -10753,7 +10753,7 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\industrial\\equipment\\cloth_display_stand\\cloth_display_stand_a_wood.mesh",
+            "spawnData": "fashion_house\\props\\fh_clothes_rail.mesh",
             "app": "default",
             "position": {
               "x": -2326.6,
@@ -11312,6 +11312,152 @@
               "x": 0.99,
               "y": 0.1,
               "z": 1.03
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.62,
+            "y": 28.818,
+            "z": 12.83,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Door_Trim_Out",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_frame_door_single_aa.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.62,
+              "y": 28.818,
+              "z": 12.83,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 0.9,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.62,
+            "y": 29.042,
+            "z": 12.83,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Bath_Door_Trim_In",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_frame_door_single_aa.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.62,
+              "y": 29.042,
+              "z": 12.83,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 0.9,
+              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,

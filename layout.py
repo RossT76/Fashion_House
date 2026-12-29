@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.16. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.20. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -14,7 +14,7 @@ M.update({'toilet':BA+'rich_toilet\\rich_toilet_a.mesh','seat':BA+'rich_toilet\\
 'mirror':BA+'mirror\\mirror_a.mesh','rack':BA+'towel_rack\\towel_rack_b.mesh','towel':D+'textiles\\bathwear\\towel\\towel_a_hanging.mesh','basinl':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_left.mesh','basinr':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_right.mesh',
 'glass':K+'glass_wall_end_a_h200.mesh','tray':K+'shower_floor_a_middle_w100.mesh','panel1':K+'ceiling_light_l100_bb.mesh'})
 HG=D+'textiles\\clothes\\clothes_hanging_'
-M.update({'rail':D+'industrial\\equipment\\cloth_display_stand\\cloth_display_stand_a_wood.mesh',**{x+c:f'{HG}{n}\\clothes_hanging_{n}_{c}.mesh' for x,n in(('f','female'),('m','male')) for c in 'abcde'}})
+M.update({'trim':K+'frame_door_single_aa.mesh','rail':'fashion_house\\props\\fh_clothes_rail.mesh',**{x+c:f'{HG}{n}\\clothes_hanging_{n}_{c}.mesh' for x,n in(('f','female'),('m','male')) for c in 'abcde'}})
 F,C=12.84,16.84                       # floor, ceiling
 W,E,NE=-2336.92,-2321.92,-2324.92     # west edge, back wall, notch (gate shop) wall
 S,NS,N=10.82,16.82,25.82              # south wall, notch north side, line between showroom and fitting room
@@ -104,6 +104,9 @@ BX,BY=-2324.70,29.13; IE,IN=E-.02,B1-.02; BD=-2322.67; BC=15.64; wm='white_marbl
 # Each face is one flat 3 m panel with a door hole. When open, the door leaf slides through the back wall into the empty shell (to x -2321.17).
 OY=28.73; BZ=1.03; bz=15.37-2.557*BZ
 turned(g,'Bath_Door_Panel','walldoor',E,OY,bz,0,(1,.1,BZ)); turned(g,'Bath_Door_Panel_In','walldoor',NE+.015,BY,bz,180,(.99,.1,BZ),wm)
+# The panel's hole is 1.6 m wide with rounded top corners, the door's casing 1.5 m and square. The kit's own trim closes the gap: opening 1.5 m, outside 1.65 m.
+# One on each side, standing 2 cm out from the wall. Its opening is centred 0.8 m from its origin, the door's 0.75 m from the hinge.
+for n,y in(('Out',OY-.02+.108),('In',BY+.02-.108)): P(g,f'Bath_Door_Trim_{n}','trim',BD+.05,y,12.83,0,(1,.9,1))
 P(g,'Bath_West','wall3',NE,OY+.02,F,-90,((B1-OY-.02)/3,1,1))
 sk=lambda l:(l/3,.1,1)               # inner skin and ceiling stop 1 cm inside the wood walls, so no edge shows outside
 P(g,'Bath_In_West','wall3',BX,B1,F,90,sk(B1-BY+.01),wm); P(g,'Bath_In_East','wall3',IE,BY-.01,F,-90,sk(B1-BY+.01),wm); P(g,'Bath_In_North','wall3',E,IN,F,0,sk(E-BX+.01),wm)

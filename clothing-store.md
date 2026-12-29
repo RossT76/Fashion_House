@@ -121,6 +121,13 @@
 - If still bare: read those lines first. `attached=true` with an empty gender or garment name means the version choice still fails; `attached=false` means the item never arrived
 - **Every build must use** `mannequins\FashionHouse_Mannequins.archive`, md5 `b889b9eac656891aee1ba96b055b4a71`
 
+## 0.9.20: bathroom door trim, brown clothes rails (29 Dec, built by Claude on 0.9.19, not yet tested in game)
+- **Bathroom door (user's screenshot, 29 Dec):** the wood panel's hole is 1.6 m wide with rounded top corners; the door's casing is 1.5 m and square, so there was a 5 cm gap each side. All the `single_door.ent` styles that fit this wall share that casing, except the glass ones, so a different style would not help. The door's own outer frame is in its file but does not show in game
+- **Fix:** `int_nkt_apartment_a_frame_door_single_aa.mesh`, the kit's own trim for this panel, on both sides (`Bath_Door_Trim_Out`, `_In`). Opening 1.5 m with rounded corners, outside 1.65 m, stands 2 cm out from the wall. Real colour not seen yet
+- **Clothes rails:** the game's stand has one colour, so ours is a copy: `fashion_house\props\fh_clothes_rail.mesh` with its own `.mlsetup`. Frame and feet dark brown and no longer metal; wooden shelf unchanged. Made by `props_rail.py`, kept in `archive_build\props`; `pack.py` adds that folder to the archive
+- **Building without `pack.py` leaves the rails out.** To change the colour: `colorScale` in `props_rail.py`
+- Checked: packed and read back (257 nodes: two trims added, three rails changed, nothing else), door rendered outside the game
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
