@@ -433,10 +433,11 @@ public class FashionHousePopup extends InGamePopup {
   private let m_category: Int32;
   private let m_brandIndex: Int32;
   private let m_tagIndex: Int32;
+  private let m_tagPage: Int32;
   private let m_favoritesOnly: Bool;
   private let m_searchQuery: String;
   private let m_page: Int32;
-  private let m_viewMode: Int32; // 0 = Catalog, 1 = Lookbooks, 2 = Slot Override
+  private let m_viewMode: Int32; // 0 = Catalog, 1 = Lookbooks, 2 = Slot Override, 3 = Tag picker
   private let m_slotsExpanded: Bool;
   private let m_overrideAllSlots: Bool;
   private let m_overrideItemStr: String;
@@ -793,6 +794,13 @@ public class FashionHousePopup extends InGamePopup {
       return;
     };
 
+    // Mode 3: All tags at once
+    if this.m_viewMode == 3 {
+      this.BuildTagView();
+      this.BuildFooterBar();
+      return;
+    };
+
     // Row 2: Search Input + Brand Filter + Tag Filter (widths and gaps add up to 1868 px)
     let r2 = this.MakeRow(10.0);
     let searchBox = HubTextInput.Create();
@@ -820,7 +828,7 @@ public class FashionHousePopup extends InGamePopup {
       curTag = StrLeft(curTag, 14) + ".";
     };
     this.AddBtn(r2, "<", 64.0, 74.0, 36, "tag_prev", 0, "", false);
-    this.AddBtn(r2, curTag, 328.0, 74.0, 28, "tag_next", 0, "", this.m_tagIndex > 0);
+    this.AddBtn(r2, curTag, 328.0, 74.0, 28, "tag_pick", 0, "", this.m_tagIndex > 0);
     this.AddBtn(r2, ">", 64.0, 74.0, 36, "tag_next", 0, "", false);
 
     // Row 3: Primary EquipmentEx Slot Filters + FAV + Expandable MORE SLOTS toggle
@@ -964,6 +972,43 @@ public class FashionHousePopup extends InGamePopup {
       let row = this.MakeRow(14.0);
       this.AddBtn(row, s"LOAD: \(lb.name)  [\(rig) | \(ArraySize(lb.entries)) pieces]", 1580.0, 74.0, 34, "apply_lb", i, "", false);
       this.AddBtn(row, "DELETE", 280.0, 74.0, 32, "del_lb", i, "", false);
+      i += 1;
+    };
+  }
+
+  // Click on the tag name in the catalog: every tag as a button, 60 to a page
+  private func BuildTagView() -> Void {
+    let tagNames = this.m_catalog.GetTags();
+    let pageSize = 60;
+    let pages = (ArraySize(tagNames) + pageSize - 1) / pageSize;
+    if this.m_tagPage >= pages { this.m_tagPage = pages - 1; };
+    if this.m_tagPage < 0 { this.m_tagPage = 0; };
+
+    let topRow = this.MakeRow(18.0);
+    this.AddBtn(topRow, "< BACK TO CATALOG", 420.0, 70.0, 30, "mode_cat", 0, "", false);
+    this.AddBtn(topRow, "< PREV", 220.0, 70.0, 30, "tagpage", -1, "", false);
+    this.AddBtn(topRow, "NEXT >", 220.0, 70.0, 30, "tagpage", 1, "", false);
+    let lbl = new inkText();
+    lbl.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+    lbl.SetFontSize(30);
+    lbl.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
+    lbl.SetText(s"CHOOSE A TAG   (\(ArraySize(tagNames) - 1) TAGS, PAGE \(this.m_tagPage + 1) / \(pages))");
+    lbl.Reparent(topRow);
+
+    let row = this.MakeRow(12.0);
+    let col = 0;
+    let i = this.m_tagPage * pageSize;
+    while i < ArraySize(tagNames) && i < (this.m_tagPage + 1) * pageSize {
+      if col == 5 {
+        row = this.MakeRow(12.0);
+        col = 0;
+      };
+      let name = UTF8StrUpper(tagNames[i]);
+      if StrLen(name) > 20 {
+        name = StrLeft(name, 19) + ".";
+      };
+      this.AddBtn(row, name, 364.0, 64.0, 26, "tag_set", i, "", i == this.m_tagIndex);
+      col += 1;
       i += 1;
     };
   }
@@ -1123,6 +1168,25 @@ public class FashionHousePopup extends InGamePopup {
         this.m_brandIndex = this.m_brandIndex - 1;
         if this.m_brandIndex < 0 { this.m_brandIndex = ArraySize(brands) - 1; };
       };
+      this.m_page = 0;
+      this.RefreshFiltered();
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "tag_pick") {
+      this.m_tagPage = this.m_tagIndex / 60;
+      this.m_viewMode = 3;
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "tagpage") {
+      this.m_tagPage += clicked.actionArg;
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "tag_set") {
+      this.m_tagIndex = clicked.actionArg;
+      this.m_viewMode = 0;
       this.m_page = 0;
       this.RefreshFiltered();
       this.RebuildUI();

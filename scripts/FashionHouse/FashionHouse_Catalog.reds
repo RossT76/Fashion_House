@@ -42,6 +42,7 @@ public class FHCatalog {
   private let m_items: array<ref<FHClothingItem>>;
   private let m_brands: array<String>;
   private let m_tags: array<String>;
+  private let m_tagKeys: array<CName>; // same order as m_tagBoxes
   private let m_tagBoxes: array<ref<FHTagBox>>;
   private let m_favorites: array<String>;
 
@@ -90,7 +91,7 @@ public class FHCatalog {
 
     let brandByHash = new inkHashMap();
     ArrayClear(this.m_tagBoxes);
-    let tagByHash = new inkHashMap();
+    ArrayClear(this.m_tagKeys);
     this.CollectAtelierBrands(gi, brandByHash);
 
     let outfitSys = OutfitSystem.GetInstance(gi);
@@ -143,8 +144,8 @@ public class FHCatalog {
           };
 
           let tagText = "";
-          this.AddTags(item, rec.VisualTags(), tagByHash);
-          this.AddTags(item, rec.Tags(), tagByHash);
+          this.AddTags(item, rec.VisualTags());
+          this.AddTags(item, rec.Tags());
           for tagName in item.tags {
             tagText += " " + tagName;
           };
@@ -158,17 +159,27 @@ public class FHCatalog {
 
     this.BuildTagList();
     FTLog(s"[FashionHouse] Catalog indexed \(ArraySize(this.m_items)) clothing items across \(ArraySize(this.m_brands) - 1) brands and \(ArraySize(this.m_tags) - 1) tags (\(ArraySize(this.m_tagBoxes)) different ones seen).");
+    let sample = "";
+    for name in this.m_tags {
+      if StrLen(sample) < 400 {
+        sample += " " + name;
+      };
+    };
+    FTLog(s"[FashionHouse] Tags:\(sample)");
   }
 
-  // Each different tag is judged and named once, then looked up by its hash: there are tens of thousands of items
-  private func AddTags(item: ref<FHClothingItem>, tags: array<CName>, tagByHash: ref<inkHashMap>) -> Void {
+  // Each different tag is judged and named once, then found again by its CName (a hash map keyed with NameToHash never
+  // found anything again: in 0.9.28 every one of 89186 tags counted as new, so none reached the list)
+  private func AddTags(item: ref<FHClothingItem>, tags: array<CName>) -> Void {
     for tag in tags {
-      let key = NameToHash(tag);
-      let box = tagByHash.Get(key) as FHTagBox;
-      if !IsDefined(box) {
+      let at = ArrayFindFirst(this.m_tagKeys, tag);
+      let box: ref<FHTagBox>;
+      if at >= 0 {
+        box = this.m_tagBoxes[at];
+      } else {
         box = new FHTagBox();
         box.name = FHCatalog.CleanTag(NameToString(tag));
-        tagByHash.Insert(key, box);
+        ArrayPush(this.m_tagKeys, tag);
         ArrayPush(this.m_tagBoxes, box);
       };
       if NotEquals(box.name, "") && !ArrayContains(item.tags, box.name) {

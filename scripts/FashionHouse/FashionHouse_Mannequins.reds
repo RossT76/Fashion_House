@@ -485,7 +485,7 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     if stage == 2 {
       for e in m.entries {
-        let tid = FHSlotHelper.GetWornID(e.itemStr);
+        let tid = TDBID.Create(e.itemStr);
         if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
           let itemID = ItemID.FromTDBID(tid);
           if ItemID.IsValid(itemID) {
@@ -507,6 +507,14 @@ public class FashionHouseSystem extends ScriptableSystem {
         if IsDefined(TweakDBInterface.GetClothingRecord(TDBID.Create(e.itemStr)))
         && !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
           waiting = true;
+        };
+      };
+      if !waiting {
+        let fitter = FHHeadFitter.GetInstance(gi);
+        for e in m.entries {
+          if fitter.IsWaiting(npc, e.slotID, e.itemStr) {
+            waiting = true;
+          };
         };
       };
       if waiting && attempt < 40 {
@@ -538,6 +546,9 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     if stage == 5 {
       FHSlotHelper.LogFloor(npc, this.GetMannequinPosition(index), s"window \(index + 1)");
+      for e in m.entries {
+        FHSlotHelper.LogParts(npc, e.itemStr);
+      };
       // Freeze completely motionless like a display mannequin
       npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
       ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 6), 0.10);
@@ -585,7 +596,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     if IsDefined(npc) && npc.IsAttached() {
       npc.UnsetIndividualTimeDilation(n"None");
       let ts = GameInstance.GetTransactionSystem(gi);
-      let tid = FHSlotHelper.GetWornID(itemStr);
+      let tid = TDBID.Create(itemStr);
       let itemID = ItemID.FromTDBID(tid);
       if ItemID.IsValid(itemID) {
         ts.RemoveItemFromSlot(npc, slotID);

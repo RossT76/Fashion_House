@@ -200,6 +200,14 @@
 - The explanations in 0.9.25, 0.9.27 and 0.9.28 were wrong. The mannequin settings changed in 0.9.28 are probably not needed, but stay in for now
 - **How to find such boxes:** WolvenKit 9.1.1 cannot open these files. `worldCookedCollisionNode` holds a list of inner nodes (48 bytes each) that point into its `compiledData` buffer: actors (48 bytes, position as int32 / 131072), then shapes. The layout is in RED4ext.SDK, `worldCookedCollisionNode.hpp`. **Rule: when removing a game object, remove its collision too, and look in the larger map files as well**
 
+## 0.9.30: tags, headset, sunk person outside (29 Dec, built by Claude on 0.9.29, not yet tested in game)
+- **0.9.28 in game (user, 29 Dec 13:32):** menu icons, monitor stand, dome light, desk chair and sofas all good. Tag selector and headset still not working. A person still stands sunk in the pavement
+- **0.9.29's box confirmed by the log:** the heads of models 2 and 3 were drawn at z 15.21 instead of 15.06, then dropped to 15.06
+- **Tags:** the log said 89,186 "different" tags, so the hash map lookup never found a repeat and every tag had a count of 1. The 0.9.28 explanation (`ArrayInsert`) was wrong or not enough. Tags are now found again with a plain list of names. Clicking the tag name opens a page with all tags. Log: `Tags:`
+- **Headset:** the log shows its parts were never built on the model. The mod has only a `&camera=tpp` version. ArchiveXL's way to ask for it (`+camera=tpp`) cannot work in 1.29: `Dynamic.cpp` calls `FNV1a64(text, length)`, which is really `FNV1a64(text, seed)`. `FHHeadFitter` (`FashionHouse_Slots.reds`) now adds a copy of that version to the loaded `.app` file under the exact name asked for, without conditions. In memory only; V is not affected. Works for any modded dynamic item with only a third-person version. The record copies of 0.9.28 are gone. Log: `Third-person version of`, `Parts with`
+- **Person outside:** the standing spot (node 2 in `exterior_-37_0_0_0`) is deleted, so nobody should stand there. Raising it in 0.9.16 did nothing
+- Checked: scripts give the same known messages as before
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -292,7 +300,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.29: window models from outside first.
+- Test 0.9.30: window models from outside first.
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

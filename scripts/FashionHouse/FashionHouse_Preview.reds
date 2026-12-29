@@ -401,7 +401,7 @@ public class FHPreviewSystem extends ScriptableSystem {
       let v = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
       let vGender = IsDefined(v) ? NameToString(v.GetResolvedGenderName()) : "-";
       for e in this.m_draftEntries {
-        let tid = FHSlotHelper.GetWornID(e.itemStr);
+        let tid = TDBID.Create(e.itemStr);
         if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
           let itemID = ItemID.FromTDBID(tid);
           if ItemID.IsValid(itemID) {
@@ -431,10 +431,18 @@ public class FHPreviewSystem extends ScriptableSystem {
           waiting = true;
         };
       };
+      if !waiting {
+        let fitter = FHHeadFitter.GetInstance(gi);
+        for e in this.m_draftEntries {
+          if fitter.IsWaiting(npc, e.slotID, e.itemStr) {
+            waiting = true;
+          };
+        };
+      };
       // Log the first look, two in between, and always the last one
       let report = !waiting || attempt == 1 || attempt == 4 || attempt == 12 || attempt >= 40;
       for e in this.m_draftEntries {
-        let tid = FHSlotHelper.GetWornID(e.itemStr);
+        let tid = TDBID.Create(e.itemStr);
         if report && IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
           let itemObj = ts.GetItemInSlot(npc, e.slotID);
           let attached = IsDefined(itemObj);
@@ -467,6 +475,9 @@ public class FHPreviewSystem extends ScriptableSystem {
 
     if stage == 5 {
       FHSlotHelper.LogFloor(npc, FHPreviewSystem.GetDummyPosition(), "preview");
+      for e in this.m_draftEntries {
+        FHSlotHelper.LogParts(npc, e.itemStr);
+      };
       npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
     };
   }

@@ -104,42 +104,12 @@ public abstract class FHSlotHelper {
     FTLog(s"[FashionHouse] Floor \(label) after: z=\(now.Z) wanted=\(pos.Z) off=\(Vector4.Distance(now, pos))");
   }
 
-  // The record a mannequin really wears. Usually the item itself. For modded (ArchiveXL dynamic) head and ear items, e.g.
-  // scorpion_opscore_headset!void, it is a copy of the record whose appearance name asks for the third-person version
-  // from the start: switching it afterwards (0.9.23 to 0.9.27) was accepted but nothing showed.
-  // Extra parts after "+" can override a condition. ArchiveXL 1.29 measures an override's text wrongly (it uses the length
-  // of the value only), so the first camera part is padded by six letters to come out as exactly "camera=tpp"; the second
-  // is the plain form. "variant=" keeps {variant} working, because the extra parts would otherwise become part of it.
-  public static func GetWornID(itemStr: String) -> TweakDBID {
-    let tid = TDBID.Create(itemStr);
-    let rec = TweakDBInterface.GetClothingRecord(tid);
-    if !IsDefined(rec) || !rec.UseHeadgearGarmentAggregator() {
-      return tid;
-    };
-    let base = NameToString(rec.AppearanceName());
-    if !StrContains(base, "!") || StrContains(base, "camera=") {
-      return tid;
-    };
-    let copyStr = "FashionHouse.Worn_" + StrReplaceAll(itemStr, ".", "_");
-    let copyID = TDBID.Create(copyStr);
-    if IsDefined(TweakDBInterface.GetClothingRecord(copyID)) {
-      return copyID;
-    };
-    let variant = StrAfterFirst(base, "!");
-    let wanted = base;
-    if StrLen(variant) > 0 && !StrContains(variant, "+") {
-      wanted += "+variant=" + variant;
-    };
-    wanted += "+camera=tppxxxxxx+camera=tpp";
-    let made = TweakDBManager.CloneRecord(StringToName(copyStr), tid)
-      && TweakDBManager.SetFlat(copyID + t".appearanceName", ToVariant(StringToName(wanted)))
-      && TweakDBManager.UpdateRecord(copyID);
-    FTLog(s"[FashionHouse] Worn copy of \(itemStr): made=\(made) appearance=\(wanted)");
-    return made && IsDefined(TweakDBInterface.GetClothingRecord(copyID)) ? copyID : tid;
-  }
-
   // Log only: the drawn parts of a modded head item, to see whether they exist and are switched on
-  private static func LogParts(npc: ref<NPCPuppet>, itemStr: String) -> Void {
+  public static func LogParts(npc: ref<NPCPuppet>, itemStr: String) -> Void {
+    let rec = TweakDBInterface.GetClothingRecord(TDBID.Create(itemStr));
+    if !IsDefined(rec) || !rec.UseHeadgearGarmentAggregator() || !StrContains(NameToString(rec.AppearanceName()), "!") {
+      return;
+    };
     let list = "";
     let count = 0;
     for c in npc.GetComponents() {
@@ -164,13 +134,15 @@ public abstract class FHSlotHelper {
   // Hats, masks and glasses come in a first-person version (fully hidden) and a third-person version.
   // Mannequins seem to get the hidden one, so switch to the third-person one. Returns true if anything changed.
   public static func ShowHeadgear(npc: ref<NPCPuppet>, itemStr: String, log: Bool) -> Bool {
-    let tid = FHSlotHelper.GetWornID(itemStr);
+    let tid = TDBID.Create(itemStr);
     let rec = TweakDBInterface.GetClothingRecord(tid);
-    if !IsDefined(rec) || !rec.UseHeadgearGarmentAggregator() {
+    if !IsDefined(rec) {
       return false;
     };
-    if StrContains(NameToString(rec.AppearanceName()), "camera=") {
-      FHSlotHelper.LogParts(npc, itemStr); // worn as a third-person copy already
+    if StrContains(NameToString(rec.AppearanceName()), "!") {
+      return FHHeadFitter.GetInstance(npc.GetGame()).Apply(npc, itemStr); // ArchiveXL dynamic item
+    };
+    if !rec.UseHeadgearGarmentAggregator() {
       return false;
     };
     let ts = GameInstance.GetTransactionSystem(npc.GetGame());
@@ -315,5 +287,183 @@ public abstract class FHSlotHelper {
     };
 
     return 22;
+  }
+}
+
+// Shows modded (ArchiveXL dynamic) items that exist only in a third-person version, e.g. scorpion_opscore_headset&camera=tpp.
+// Mannequins do not count as "third person", so ArchiveXL finds no version for them and the item stays invisible.
+// ArchiveXL has a way to force it (ConvertAppearanceNameToTPP, "...!variant+camera=tpp"), but in 1.29 its check is broken:
+// Dynamic.cpp calls FNV1a64(text, length), which really means FNV1a64(text, seed), so the condition never matches.
+// So this adds a copy of the third-person version to the item's loaded .app file, named after exactly that request
+// ("...!variant+camera=tpp") and without conditions. ArchiveXL then finds it as a named variant. Nobody else asks for that
+// name, so V and other people are not affected. Nothing is written to disk.
+public class FHHeadFitter extends ScriptableSystem {
+  private let m_tokens: array<ref<ResourceToken>>; // keeps the changed files loaded
+  private let m_ready: array<String>;
+  private let m_failed: array<String>;
+
+  public static func GetInstance(gi: GameInstance) -> ref<FHHeadFitter> {
+    return GameInstance.GetScriptableSystemsContainer(gi).Get(n"EquipmentEx.FHHeadFitter") as FHHeadFitter;
+  }
+
+  private func Load(path: ResRef) -> ref<ResourceToken> {
+    for t in this.m_tokens {
+      if Equals(t.GetPath(), path) {
+        return t;
+      };
+    };
+    let token = GameInstance.GetResourceDepot().LoadResource(path);
+    if IsDefined(token) {
+      ArrayPush(this.m_tokens, token);
+    };
+    return token;
+  }
+
+  private func Key(npc: ref<NPCPuppet>, itemStr: String) -> String {
+    return itemStr + "/" + NameToString(npc.GetResolvedGenderName());
+  }
+
+  private func Fail(key: String, why: String) -> Bool {
+    ArrayPush(this.m_failed, key);
+    FTLog(s"[FashionHouse] Third-person version of \(key): \(why)");
+    return false;
+  }
+
+  // Returns true while files are still loading: ask again a little later
+  public func IsWaiting(npc: ref<NPCPuppet>, slotID: TweakDBID, itemStr: String) -> Bool {
+    let rec = TweakDBInterface.GetClothingRecord(TDBID.Create(itemStr));
+    if !IsDefined(rec) || !StrContains(NameToString(rec.AppearanceName()), "!") {
+      return false;
+    };
+    let key = this.Key(npc, itemStr);
+    if ArrayContains(this.m_ready, key) || ArrayContains(this.m_failed, key) {
+      return false;
+    };
+    let itemObj = GameInstance.GetTransactionSystem(npc.GetGame()).GetItemInSlot(npc, slotID);
+    if !IsDefined(itemObj) {
+      return false;
+    };
+
+    // The item's .ent file says which .app file holds its versions
+    let entToken = this.Load(itemObj.GetTemplatePath());
+    if !IsDefined(entToken) || entToken.IsFailed() {
+      return this.Fail(key, "its .ent file did not load");
+    };
+    if !entToken.IsLoaded() {
+      return true;
+    };
+    let template = entToken.GetResource() as entEntityTemplate;
+    if !IsDefined(template) {
+      return this.Fail(key, "no entity template");
+    };
+    let full = NameToString(rec.AppearanceName());
+    let base = StrBeforeFirst(full, "!");
+    let variant = StrAfterFirst(full, "!");
+    let appName = "";
+    let appPath: ResourceAsyncRef;
+    for ta in template.appearances {
+      if Equals(appName, "") && Equals(NameToString(ta.name), base) {
+        appName = NotEquals(ta.appearanceName, n"None") ? NameToString(ta.appearanceName) : base;
+        appPath = ta.appearanceResource;
+      };
+    };
+    if Equals(appName, "") {
+      return this.Fail(key, s"no appearance \(base) among \(ArraySize(template.appearances))");
+    };
+    let appToken = this.Load(ResourceAsyncRef.GetPath(appPath));
+    if !IsDefined(appToken) || appToken.IsFailed() {
+      return this.Fail(key, "its .app file did not load");
+    };
+    if !appToken.IsLoaded() {
+      return true;
+    };
+    let app = appToken.GetResource() as appearanceAppearanceResource;
+    if !IsDefined(app) {
+      return this.Fail(key, "no appearance file");
+    };
+
+    // Best third-person version whose conditions fit a mannequin
+    let wanted = appName + "!" + variant + "+camera=tpp";
+    let gender = Equals(npc.GetResolvedGenderName(), n"Male") ? "gender=m" : "gender=w";
+    let best: ref<appearanceAppearanceDefinition>;
+    let bestScore = 0;
+    let exists = false;
+    for def in app.appearances {
+      let name = NameToString(def.name);
+      if Equals(name, wanted) {
+        exists = true;
+      };
+      let score = FHHeadFitter.Score(name, appName, variant, gender);
+      if score > bestScore {
+        bestScore = score;
+        best = def;
+      };
+    };
+    if !IsDefined(best) {
+      return this.Fail(key, "not needed, it has no third-person version of its own");
+    };
+    if !exists {
+      let copy = new appearanceAppearanceDefinition();
+      copy.name = StringToName(wanted);
+      copy.parentAppearance = best.parentAppearance;
+      copy.partsMasks = best.partsMasks;
+      copy.partsValues = best.partsValues;
+      copy.partsOverrides = best.partsOverrides;
+      copy.proxyMesh = best.proxyMesh;
+      copy.proxyMeshAppearance = best.proxyMeshAppearance;
+      copy.forcedLodDistance = best.forcedLodDistance;
+      copy.visualTags = best.visualTags;
+      copy.inheritedVisualTags = best.inheritedVisualTags;
+      copy.resolvedDependencies = best.resolvedDependencies;
+      copy.looseDependencies = best.looseDependencies;
+      copy.censorFlags = best.censorFlags;
+      let all = app.appearances;
+      ArrayPush(all, copy);
+      app.appearances = all;
+    };
+    ArrayPush(this.m_ready, key);
+    FTLog(s"[FashionHouse] Third-person version of \(key): \(wanted) from \(NameToString(best.name)), parts=\(ArraySize(best.partsValues)), new=\(!exists)");
+    return false;
+  }
+
+  // 0 = does not fit. Only versions made for third person count
+  private static func Score(name: String, appName: String, variant: String, gender: String) -> Int32 {
+    if !StrContains(name, "&") || StrContains(name, "%") {
+      return 0;
+    };
+    let main = StrBeforeFirst(name, "&");
+    let score = 1;
+    if StrContains(main, "!") {
+      let variants = StrSplit(StrAfterFirst(main, "!"), "!", false);
+      if NotEquals(StrBeforeFirst(main, "!"), appName) || !ArrayContains(variants, variant) {
+        return 0;
+      };
+      score += 100;
+    } else {
+      if NotEquals(main, appName) {
+        return 0;
+      };
+    };
+    let thirdPerson = false;
+    let conditions = StrSplit(StrAfterFirst(name, "&"), "&", false);
+    for c in conditions {
+      if Equals(c, "camera=tpp") {
+        thirdPerson = true;
+      } else if NotEquals(c, gender) && NotEquals(c, "body=base_body") && NotEquals(c, "feet=flat") && NotEquals(c, "sleeves=full") && NotEquals(c, "hair_type=bald") {
+        return 0;
+      };
+      score += 1;
+    };
+    return thirdPerson ? score : 0;
+  }
+
+  public func Apply(npc: ref<NPCPuppet>, itemStr: String) -> Bool {
+    if !ArrayContains(this.m_ready, this.Key(npc, itemStr)) {
+      return false;
+    };
+    let tid = TDBID.Create(itemStr);
+    let wanted = NameToString(TweakDBInterface.GetClothingRecord(tid).AppearanceName()) + "+camera=tpp";
+    GameInstance.GetTransactionSystem(npc.GetGame()).ChangeItemAppearanceByName(npc, ItemID.FromTDBID(tid), StringToName(wanted));
+    return true;
   }
 }

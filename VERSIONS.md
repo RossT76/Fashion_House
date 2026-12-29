@@ -40,5 +40,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.27 | Claude | released, not yet tested in game | Window models pinned to the floor. Computer uses the standard monitor. Toilet seat, lid and flush panel in the right place (our own copy of the toilet). Mirror prompt works again: look up for the mirror, down for the tap (new small CET mod `FashionHouseMirror`). Small dome light in the bathroom. Clothing tag filter in the designer (Gemini's request). Built on 0.9.26 |
 | 0.9.28 | Claude | released, not yet tested in game | Tag selector works (list was empty). New mannequin files against floating: **every later build must use `mannequins/FashionHouse_Mannequins.archive` md5 e3e6d981...**. Modded headset worn as a third-person copy. Icons shown only once they have their shape. Monitor stand. Dome light centred. Built on 0.9.27 |
 | 0.9.29 | Claude | released, not yet tested in game | 0.9.28 plus: the invisible box of the game's old window terrarium removed (it held the two middle models 15 cm up). Only `FashionHouse.archive.xl` changed |
+| 0.9.30 | Claude | released, not yet tested in game | 0.9.29 plus: tag list works and has its own page, modded headset gets its third-person version, sunk standing spot outside removed |
 
-**Next free number: 0.9.30**
+**Next free number: 0.9.31**
