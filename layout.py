@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.24. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.26. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -133,7 +133,8 @@ P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_G
 P(g,'Towel_Rack','rack',BX,29.79,F+1.35,-90); P(g,'Towel','towel',BX+.10,29.79,F+1.52,-90)   # wall between the door and the shower
 g='40_Lights'
 P(g,'Panel_Bath','panel1',-2323.0+.265,30.6,BC-.01,0,(1,1,1),'warm_white')
-for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('F3',-2324.2,28.65),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
+for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
+P(g,'Panel_F3','panel',-2324.2+.265,27.385+.9,C-.01,0,(1,.6,1),'gold')   # 1.8 m, centred: only 2.7 m between the dividing wall (y 26.04) and the bathroom (28.73)
 for i,y in enumerate((13.6,15.0)): P(g,f'Desk_Pendant_{i+1}','pendant',DX-.40,y,C)
 # the strip's glowing face is local -Y; from 3 m away the game shows only that side, so it must face the room
 for n,x,y,yaw in(('S1',-2332.24,S+.03,180),('S2',-2329.04,S+.03,180),('N1',-2326.7,NW-.03,0),('N2',-2323.7,NW-.03,0)): P(g,f'Wall_Strip_{n}','strip',x,y,14.0,yaw,(1,1,1),'gold_on')

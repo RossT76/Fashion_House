@@ -36,5 +36,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.23 | Claude | released, not yet tested in game | Menu icons keep their shape. Modded (dynamic) headgear shows on mannequins. Desk moved forward, neo-kitsch computer and keyboard on it, chair faces it. Built on 0.9.22 |
 | 0.9.24 | Claude | released, not yet tested in game | Mirror prompt no longer hides the tap. Desk computer is the game's standard one (0.9.23 used Orbital Air's, which shows baggage retrieval). Clothes rails darker. Built on 0.9.23 |
 | 0.9.25 | Claude | released, not yet tested in game | 0.9.24 plus: models are set back on the floor before they are frozen (a male window model floated) |
+| 0.9.26 | Claude | in progress | 0.9.25 plus: ceiling light outside the bathroom shortened, it went through the dividing wall |
 
-**Next free number: 0.9.26**
+**Next free number: 0.9.27**
