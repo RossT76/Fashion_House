@@ -118,6 +118,8 @@
 - **Likely cause (not proven):** `make_game_files.py` emptied `visualTags` on every mannequin appearance. Base-game nightlife people carry `Male` or `Female` (65 of 65 men, 78 of 79 women) and `Average`. Garments pick a male or female version, so with no gender tag the game may find no version to draw
 - **Fix:** all 8 appearances now have `Male`/`Female` + `Average`. Only the two `.app` files changed; the other 10 files are byte-identical. The `.ent` matches the stock one apart from its appearance list and default
 - **Log lines** (CET `gamelog.log`): Stage2 now shows `gender=`, Stage3 shows `garment=` (the garment's appearance name)
+- **In game 29 Dec 09:33 (from gamelog): did NOT fix it.** T-shirt, scarf, trousers and shoes all base-game: `gender=None slots=87 gave=true add=true`, then 0.3 s later `attached=false`. So the game accepts the item but the garment never arrives; nothing is there to draw
+- Untested suspects: (1) Stage3 calls `RemoveItemFromSlot` after only 0.3 s, which may cancel a garment that is still loading, then the model is frozen 0.35 s later. Try: add once, never remove, stay unfrozen, poll `IsSlotSpawningItem` and `GetItemInSlot` for up to 10 s and log both. (2) The slots are on the record but maybe not on the live model: log `CanPlaceItemInSlot`, or call `InitializeSlots(npc, slots)` first, as the game's turrets do. (3) `gender=None`: compare with a normal NPC before relying on it
 - If still bare: read those lines first. `attached=true` with an empty gender or garment name means the version choice still fails; `attached=false` means the item never arrived
 - **Every build must use** `mannequins\FashionHouse_Mannequins.archive`, md5 `b889b9eac656891aee1ba96b055b4a71`
 
