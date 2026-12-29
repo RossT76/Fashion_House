@@ -46,5 +46,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.31 | Claude | released, not yet tested in game | 0.9.30 plus: the sunk standing spot outside is closed while the map loads (new `FashionHouse_Street.reds`) |
 | 0.9.32 | Claude | released, seen in game: poses work, model keeps moving, does not turn | 0.9.31 plus: 10 real poses for the mannequins, chosen on a new POSE page; facing angle is now a separate choice. Claude takes over Gemini's open tasks (user, 29 Dec) |
 | 0.9.33 | Claude | released, not yet tested in game | 0.9.32 plus: posed models should stand still and turn; vases in front of the pillars; coffee corner with a working machine |
+| 0.9.34 | Claude | claimed | Models no longer react to the door |
 
-**Next free number: 0.9.34**
+**Next free number: 0.9.35**
