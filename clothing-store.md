@@ -193,6 +193,13 @@
 - **Dome light** and its light source are now in the middle of the bathroom ceiling (-2323.32, 30.465)
 - Checked: only these pieces changed, scripts give the same known messages as before, monitor stand rendered outside the game
 
+## 0.9.29: the real cause of the floating models (29 Dec, built by Claude on 0.9.28, not yet tested in game)
+- **0.9.28 in game (user, 29 Dec 13:28):** the two middle models still float. Measured from the screenshot: about 15 cm, so feet at about z 13.56
+- **Cause:** the invisible box of the game's old window terrarium was still there. Its lid tops out at z 13.567 and covers y 19.6 to 23.0, so only the models at y 20.4 and 22.2 stood on it. It is in two other map files, not the one with the visible terrarium: `exterior_-5_0_0_3` (entry 1287, actors 82 to 89 of 93) and `exterior_-19_0_0_1` (entry 929, actors 2 to 4 and 27 to 32 of 33). Both now removed in `FashionHouse.archive.xl` with `actorDeletions`
+- **Kept:** actors 15 and 16 in entry 929 are the window floor (top z 13.422)
+- The explanations in 0.9.25, 0.9.27 and 0.9.28 were wrong. The mannequin settings changed in 0.9.28 are probably not needed, but stay in for now
+- **How to find such boxes:** WolvenKit 9.1.1 cannot open these files. `worldCookedCollisionNode` holds a list of inner nodes (48 bytes each) that point into its `compiledData` buffer: actors (48 bytes, position as int32 / 131072), then shapes. The layout is in RED4ext.SDK, `worldCookedCollisionNode.hpp`. **Rule: when removing a game object, remove its collision too, and look in the larger map files as well**
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -285,7 +292,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.28: window models from outside first.
+- Test 0.9.29: window models from outside first.
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
