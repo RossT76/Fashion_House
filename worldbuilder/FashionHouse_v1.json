@@ -13583,79 +13583,6 @@
         {
           "visible": true,
           "pos": {
-            "x": -2323.935,
-            "y": 28.65,
-            "z": 16.83,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Panel_F3",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_ceiling_light_l300_bb.mesh",
-            "app": "gold",
-            "position": {
-              "x": -2323.935,
-              "y": 28.65,
-              "z": 16.83,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 0,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
             "x": -2330.655,
             "y": 34.1,
             "z": 16.83,
@@ -13703,6 +13630,79 @@
             "scale": {
               "x": 1,
               "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2323.935,
+            "y": 28.285,
+            "z": 16.83,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Panel_F3",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_ceiling_light_l300_bb.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2323.935,
+              "y": 28.285,
+              "z": 16.83,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 0.6,
               "z": 1
             },
             "rotationRelative": false,

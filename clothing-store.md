@@ -169,6 +169,9 @@
 - **Fix:** window and preview models are teleported to their exact spot after dressing, 0.2 s before freezing (stage 4), then frozen in stage 5
 - **Log:** `Floor <which> before/after: z= wanted= off=`. If `before` already equals `wanted` and he still floats, the cause is the male model or pose, not the position
 
+## 0.9.26: ceiling light by the bathroom (29 Dec, built by Claude on 0.9.25, not yet tested in game)
+- `Panel_F3` was 3 m long in a 2.7 m space and went through the dividing wall. Now 1.8 m, centred (y 26.485 to 28.285). The other nine ceiling lights were checked and are clear of the walls
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
