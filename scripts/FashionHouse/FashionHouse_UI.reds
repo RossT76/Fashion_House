@@ -417,6 +417,22 @@ public class FHActionButton {
   }
 }
 
+public class FHPreviewKeyTick extends DelayCallback {
+  public let m_popup: wref<FashionHousePopup>;
+
+  public static func Create(popup: ref<FashionHousePopup>) -> ref<FHPreviewKeyTick> {
+    let cb = new FHPreviewKeyTick();
+    cb.m_popup = popup;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_popup) {
+      this.m_popup.TickPreviewKeys();
+    };
+  }
+}
+
 public class FashionHousePopup extends InGamePopup {
   private let m_sys: ref<FashionHouseSystem>;
   private let m_prev: ref<FHPreviewSystem>;
@@ -426,6 +442,16 @@ public class FashionHousePopup extends InGamePopup {
   private let m_stageHeader: wref<inkVerticalPanel>;
   private let m_turntablePanel: wref<inkVerticalPanel>;
   private let m_searchInput: ref<HubTextInput>;
+
+  // Mouse and arrow keys on the preview
+  private let m_overStage: Bool;      // the pointer is over the model's half of the screen
+  private let m_dragging: Bool;
+  private let m_dragLogged: Bool;
+  private let m_wheelAxis: Bool;      // the wheel reports as movement, so ignore it as a key
+  private let m_keyTurn: Float;       // -1, 0 or 1 while an arrow key is held
+  private let m_keyLift: Float;
+  private let m_keyTicking: Bool;
+  private let m_inputOn: Bool;
   private let m_buttons: array<ref<FHActionButton>>;
 
   // UI State
@@ -517,6 +543,34 @@ public class FashionHousePopup extends InGamePopup {
     hdrPanel.Reparent(hdrBar);
     this.m_stageHeader = hdrPanel;
 
+    // Invisible area over the model: tells us that the mouse is meant for the preview
+    let dragArea = new inkCanvas();
+    dragArea.SetName(n"fh_drag_area");
+    dragArea.SetAnchor(inkEAnchor.TopLeft);
+    dragArea.SetMargin(inkMargin(0.0, 114.0, 0.0, 0.0));
+    dragArea.SetSize(Vector2(1660.0, 1724.0));
+    dragArea.SetInteractive(true);
+    dragArea.Reparent(stageFrame);
+    let dragBg = new inkRectangle();
+    dragBg.SetAnchor(inkEAnchor.Fill);
+    dragBg.SetTintColor(HDRColor(0.0, 0.0, 0.0, 1.0));
+    dragBg.SetOpacity(0.005);
+    dragBg.Reparent(dragArea);
+    dragArea.RegisterToCallback(n"OnHoverOver", this, n"OnStageHoverOver");
+    dragArea.RegisterToCallback(n"OnHoverOut", this, n"OnStageHoverOut");
+
+    let hint = new inkText();
+    hint.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+    hint.SetFontStyle(n"Medium");
+    hint.SetFontSize(28);
+    hint.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
+    hint.SetOpacity(0.85);
+    hint.SetAnchor(inkEAnchor.BottomCenter);
+    hint.SetAnchorPoint(Vector2(0.5, 1.0));
+    hint.SetMargin(inkMargin(0.0, 0.0, 0.0, 164.0));
+    hint.SetText("DRAG: TURN, UP / DOWN     WHEEL: ZOOM     ARROW KEYS: TURN, UP / DOWN");
+    hint.Reparent(stageFrame);
+
     // Bottom Turntable Bar inside Left Stage
     let ttBar = new inkCanvas();
     ttBar.SetAnchor(inkEAnchor.BottomLeft);
@@ -596,6 +650,7 @@ public class FashionHousePopup extends InGamePopup {
 
     this.RefreshFiltered();
     this.RebuildUI();
+    this.StartPreviewInput();
 
     // Re-check once after the 3.0s spawn timeout so any silent camera/dummy load failure is shown immediately
     GameInstance.GetDelaySystem(gi).DelayCallback(FHPreviewHealthCallback.Create(this), 3.3);
@@ -629,7 +684,127 @@ public class FashionHousePopup extends InGamePopup {
     };
   }
 
+  // ---- Mouse and arrow keys on the preview ----
+  // Read straight from the device (Codeware), because this menu does not get the game's own mouse actions
+
+  private func StartPreviewInput() -> Void {
+    if !this.m_inputOn {
+      this.m_inputOn = true;
+      GameInstance.GetCallbackSystem().RegisterCallback(n"Input/Key", this, n"OnPreviewKey", true);
+      GameInstance.GetCallbackSystem().RegisterCallback(n"Input/Axis", this, n"OnPreviewAxis", true);
+    };
+  }
+
+  private func StopPreviewInput() -> Void {
+    this.m_dragging = false;
+    this.m_keyTurn = 0.0;
+    this.m_keyLift = 0.0;
+    if this.m_inputOn {
+      this.m_inputOn = false;
+      GameInstance.GetCallbackSystem().UnregisterCallback(n"Input/Key", this, n"OnPreviewKey");
+      GameInstance.GetCallbackSystem().UnregisterCallback(n"Input/Axis", this, n"OnPreviewAxis");
+    };
+  }
+
+  protected cb func OnStageHoverOver(evt: ref<inkPointerEvent>) -> Bool {
+    this.m_overStage = true;
+  }
+
+  protected cb func OnStageHoverOut(evt: ref<inkPointerEvent>) -> Bool {
+    this.m_overStage = false;
+  }
+
+  protected cb func OnPreviewKey(evt: ref<KeyInputEvent>) -> Void {
+    if !this.m_inputOn || !IsDefined(this.m_prev) {
+      return;
+    };
+    let key = evt.GetKey();
+    let down = Equals(evt.GetAction(), EInputAction.IACT_Press);
+    let up = Equals(evt.GetAction(), EInputAction.IACT_Release);
+    if !down && !up {
+      return;
+    };
+
+    if Equals(key, EInputKey.IK_LeftMouse) {
+      this.m_dragging = down && this.m_overStage;
+      return;
+    };
+    if Equals(key, EInputKey.IK_MouseWheelUp) || Equals(key, EInputKey.IK_MouseWheelDown) {
+      if down && this.m_overStage && !this.m_wheelAxis {
+        this.m_prev.ZoomPreview(Equals(key, EInputKey.IK_MouseWheelUp) ? 3.0 : -3.0);
+      };
+      return;
+    };
+
+    // While typing in the search box the arrow keys belong to the text
+    let typing = this.m_viewMode == 0 && IsDefined(this.m_searchInput) && this.m_searchInput.IsFocused();
+    let amount = (down && !typing) ? 1.0 : 0.0;
+    if Equals(key, EInputKey.IK_Left) {
+      this.m_keyTurn = -amount;
+    } else if Equals(key, EInputKey.IK_Right) {
+      this.m_keyTurn = amount;
+    } else if Equals(key, EInputKey.IK_Up) {
+      this.m_keyLift = amount;
+    } else if Equals(key, EInputKey.IK_Down) {
+      this.m_keyLift = -amount;
+    } else {
+      return;
+    };
+    if !this.m_keyTicking && (this.m_keyTurn != 0.0 || this.m_keyLift != 0.0) {
+      this.m_keyTicking = true;
+      this.TickPreviewKeys();
+    };
+  }
+
+  // Runs 50 times a second while an arrow key is held
+  public func TickPreviewKeys() -> Void {
+    if !this.m_inputOn || !IsDefined(this.m_prev) || (this.m_keyTurn == 0.0 && this.m_keyLift == 0.0) {
+      this.m_keyTicking = false;
+      return;
+    };
+    if this.m_keyTurn != 0.0 {
+      this.m_prev.RotatePreview(this.m_keyTurn * 2.0);
+    };
+    if this.m_keyLift != 0.0 {
+      this.m_prev.LiftPreview(this.m_keyLift * 0.014);
+    };
+    GameInstance.GetDelaySystem(this.GetGame()).DelayCallback(FHPreviewKeyTick.Create(this), 0.02, false);
+  }
+
+  protected cb func OnPreviewAxis(evt: ref<AxisInputEvent>) -> Void {
+    if !this.m_inputOn || !IsDefined(this.m_prev) {
+      return;
+    };
+    let key = evt.GetKey();
+    let value = evt.GetValue();
+    if value == 0.0 {
+      return;
+    };
+    if Equals(key, EInputKey.IK_MouseZ) {
+      this.m_wheelAxis = true;
+      if this.m_overStage {
+        this.m_prev.ZoomPreview(value > 0.0 ? 3.0 : -3.0);
+      };
+      return;
+    };
+    if !this.m_dragging {
+      return;
+    };
+    if Equals(key, EInputKey.IK_MouseX) {
+      if !this.m_dragLogged {
+        this.m_dragLogged = true;
+        FTLog(s"[FashionHouse] Preview drag: first movement \(value)");
+      };
+      // The side facing you follows the mouse
+      this.m_prev.RotatePreview(ClampF(value * 0.35, -45.0, 45.0));
+    } else if Equals(key, EInputKey.IK_MouseY) {
+      // Slower when zoomed in
+      this.m_prev.LiftPreview(ClampF(value * 0.00006 * this.m_prev.GetFOV(), -0.3, 0.3));
+    };
+  }
+
   protected cb func OnHide() -> Void {
+    this.StopPreviewInput();
     if IsDefined(this.m_prev) && this.m_prev.IsActive() {
       this.m_prev.ClosePreview();
     };

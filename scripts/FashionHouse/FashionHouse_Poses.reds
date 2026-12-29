@@ -129,7 +129,6 @@ public class FHPosePlayer extends IScriptable {
     let e: EulerAngles;
     e.Yaw = AngleNormalize180(yawDeg - npc.GetWorldYaw());
     root.SetLocalOrientation(EulerAngles.ToQuat(e));
-    FTLog(s"[FashionHouse] Turn: wanted=\(yawDeg) model=\(npc.GetWorldYaw()) turned by=\(e.Yaw)");
   }
 
   // Remember where the hands are once the model is frozen

@@ -250,6 +250,15 @@
 - **If poses still drop at the door:** the other thing the door does is open its own visibility blocker (`DisableOccluder`), so look at how frozen models behave when they go out of view and come back
 - Checked: scripts give the same known messages as before; only three script files changed
 
+## 0.9.35: mouse and arrow keys on the preview (29 Dec, built by Claude on 0.9.34, not yet tested in game)
+- **0.9.33 in game (user, 29 Dec 17:09):** turning the model in the preview works. FACING and Apply works. Coffee machine works, counter and vases are in good positions. A posed window model still dropped its pose at the door, as expected: 0.9.34 was not installed yet
+- **User, 29 Dec 17:08:** wants mouse and/or key movement on the preview, not only buttons
+- **Mouse:** drag on the model's side of the screen to turn it (the near side follows the mouse), up or down to move the view; wheel to zoom. **Arrow keys:** left and right turn, up and down move the view; ignored while the search box is in use. The buttons are still there; user to decide once the mouse is confirmed
+- **How:** Codeware's `Input/Key` and `Input/Axis` callbacks in `FashionHousePopup`, only while the menu is open. An invisible area over the model (`fh_drag_area`) tells whether the mouse is meant for the preview. The view moves by shifting the camera part (`LiftPreview`)
+- **Not proven:** which way up and down goes with the mouse, and the speeds: 0.35 degrees per mouse step, 0.00006 x zoom metres per step
+- **Log:** `Preview drag: first movement`. The `Turn:` lines are gone, there would be too many
+- Checked: scripts give the same known messages as before; only three script files changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -342,7 +351,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.34: pose survives the shop door, then turning, coffee machine. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.35: pose survives the shop door, then mouse and arrow keys. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

@@ -73,6 +73,8 @@ public class FHPreviewSystem extends ScriptableSystem {
   private let m_camSpawned: Bool;
   private let m_camComp: wref<CameraComponent>;
   private let m_camFov: Float;
+  private let m_camLift: Float;     // view moved up or down by the mouse or arrow keys, metres
+  private let m_camHome: Vector4;   // the camera part's own place
 
   // Isolated Draft State (never touches live window mannequins until CommitDraftToWindow)
   private let m_draftIsMale: Bool;
@@ -234,6 +236,8 @@ public class FHPreviewSystem extends ScriptableSystem {
       let cam = entity.FindComponentByName(n"camera") as CameraComponent;
       if IsDefined(cam) {
         this.m_camComp = cam;
+        this.m_camHome = cam.GetLocalPosition();
+        this.m_camLift = 0.0;
         cam.SetFOV(this.m_camFov);
         cam.Activate(0.0, false);
         return;
@@ -664,10 +668,33 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
     this.m_dummyYawDeg = this.NormalizeYaw(FHPreviewSystem.GetDummyBaseYaw() + this.GetPoseRelativeYaw(this.m_draftPoseIndex));
     this.m_camFov = FHPreviewSystem.GetDefaultFOV();
+    this.m_camLift = 0.0;
+    this.ApplyLift();
     if IsDefined(this.m_camComp) {
       this.m_camComp.SetFOV(this.m_camFov);
     };
     this.TurnDummyInPlace();
+  }
+
+  // Moves the view up (+) or down (-), from the shoes to just above the head
+  public func LiftPreview(delta: Float) -> Void {
+    if !this.m_active {
+      return;
+    };
+    this.m_camLift = ClampF(this.m_camLift + delta, -1.0, 0.9);
+    this.ApplyLift();
+  }
+
+  private func ApplyLift() -> Void {
+    if IsDefined(this.m_camComp) {
+      let p = this.m_camHome;
+      p.Z += this.m_camLift;
+      this.m_camComp.SetLocalPosition(p);
+    };
+  }
+
+  public func GetFOV() -> Float {
+    return this.m_camFov;
   }
 
   public func ZoomPreview(fovDelta: Float) -> Void {
