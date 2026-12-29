@@ -460,6 +460,13 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
 
     if stage == 4 {
+      FHSlotHelper.PutOnFloor(npc, FHPreviewSystem.GetDummyPosition(), this.MakeYawAngles(this.m_dummyYawDeg), "preview");
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 0.20);
+      return;
+    };
+
+    if stage == 5 {
+      FHSlotHelper.LogFloor(npc, FHPreviewSystem.GetDummyPosition(), "preview");
       npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
     };
   }

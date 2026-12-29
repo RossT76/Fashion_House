@@ -491,6 +491,19 @@ public class FashionHouseSystem extends ScriptableSystem {
     };
 
     if stage == 4 {
+      let angles: EulerAngles;
+      if this.m_previewActive && this.m_previewIndex == index {
+        angles = this.MakeYawAngles(this.m_previewYawDeg);
+      } else {
+        angles = Quaternion.ToEulerAngles(this.GetPoseOrientation(m.poseIndex));
+      };
+      FHSlotHelper.PutOnFloor(npc, this.GetMannequinPosition(index), angles, s"window \(index + 1)");
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 5), 0.20);
+      return;
+    };
+
+    if stage == 5 {
+      FHSlotHelper.LogFloor(npc, this.GetMannequinPosition(index), s"window \(index + 1)");
       // Freeze completely motionless like a display mannequin
       npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
     };

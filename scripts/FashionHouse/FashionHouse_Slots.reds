@@ -78,6 +78,19 @@ public class RegisterFHOutfitSlotsToNPCs extends ScriptableTweak {
 }
 
 public abstract class FHSlotHelper {
+  // A new model spawns while the old one may still stand in the same place, and the game can push it upwards.
+  // Put it back on its spot shortly before freezing it.
+  public static func PutOnFloor(npc: ref<NPCPuppet>, pos: Vector4, angles: EulerAngles, label: String) -> Void {
+    let now = npc.GetWorldPosition();
+    FTLog(s"[FashionHouse] Floor \(label) before: z=\(now.Z) wanted=\(pos.Z) off=\(Vector4.Distance(now, pos))");
+    GameInstance.GetTeleportationFacility(npc.GetGame()).Teleport(npc, pos, angles);
+  }
+
+  public static func LogFloor(npc: ref<NPCPuppet>, pos: Vector4, label: String) -> Void {
+    let now = npc.GetWorldPosition();
+    FTLog(s"[FashionHouse] Floor \(label) after: z=\(now.Z) wanted=\(pos.Z) off=\(Vector4.Distance(now, pos))");
+  }
+
   // Hats, masks and glasses come in a first-person version (fully hidden) and a third-person version.
   // Mannequins seem to get the hidden one, so switch to the third-person one. Returns true if anything changed.
   public static func ShowHeadgear(npc: ref<NPCPuppet>, itemStr: String, log: Bool) -> Bool {
