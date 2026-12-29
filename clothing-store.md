@@ -141,6 +141,14 @@
 - Several changes went in together, so a success will not show which one did it
 - Compiled with redscript 0.5.31 (patched to read the current script bundle, which has one more header table) against the game's scripts plus EquipmentEx, Virtual Atelier, Codeware, ArchiveXL, TweakXL and RedFileSystem: no errors in Fashion House files
 
+## 0.9.22: hats, desk chair, sofas (29 Dec, built by Claude on 0.9.21, not yet tested in game)
+- **0.9.21 in game (user, 29 Dec 10:57): clothes work** on the designer's model and the window mannequin: jacket, T-shirt, trousers, shoes. Shower, toilet flush and mirror work. Rails are brown. Do not go back to removing and re-adding garments, or to the crowd records
+- **Hats did not show:** the log says `attached=true` for every one, so they were on but hidden. Head and face items pick their version by gender and camera. The first-person version hides the hat completely (`chunkMask` 0); the third-person one shows it. Mannequins probably get the first-person one (not proven)
+- **Fix:** `FHSlotHelper.ShowHeadgear` in `FashionHouse_Slots.reds`, called in the preview and the window once everything has arrived. It switches items with `UseHeadgearGarmentAggregator` to the `&TPP` name, with `&Bald` where the item has a hair version. ArchiveXL dynamic items (`!` in the name) are left alone
+- **Log:** `Headgear item= current= wanted=`. If hats still do not show and `current` already says TPP, the camera idea is wrong; look at the headgear aggregator next
+- **Desk chair:** V stood up onto the desk. Chair moved back 0.4 m to x -2325.55 and turned 50 degrees away from the desk (layout yaw 40), with its collision. How far V steps when standing up is estimated at 0.6 to 0.9 m
+- **Sofas:** sit action on both showroom sofas (one seat each) and the fitting room sofa (left and right; not the middle, where V would stand up onto the table). Same action type as the desk chair. Rule: action yaw = layout yaw minus 180
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay

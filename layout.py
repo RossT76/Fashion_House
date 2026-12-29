@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.20. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.22. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -67,7 +67,7 @@ P(g,'Window_Infill','wall1',-2336.21,NW+.01,F,90,(NW+.01-25.40,.1,1),'marble')  
 P(g,'Podium_End','floor2',POD,NW,13.42,0,(1,(NW-25.29)/3,1),'black_marble')
 g='20_Showroom'
 for i,x in enumerate((-2333.84,-2330.64,-2327.44)): P(g,f'Cabinet_{i+1}','cab',x,11.23,F)
-P(g,'Desk','desk',-2326.6,14.3,F,0); P(g,'Desk_Chair','chair',-2325.95,14.75,F,90)
+P(g,'Desk','desk',-2326.6,14.3,F,0); P(g,'Desk_Chair','chair',-2325.55,14.75,F,40)   # pushed back and turned 50 degrees from the desk: V stands up forwards and must not land on it
 for i,y in enumerate((11.95,16.05)): P(g,f'Pillar_Desk_{i+1}','pillar',NE-.15,y,F,-90)
 for i,y in enumerate((20.1,22.8)): P(g,f'Pillar_Back_{i+1}','pillar',E-.15,y,F,-90)
 P(g,'Back_Sofa_1','sofa2',E-.5,18.6,F,90); P(g,'Back_Sofa_2','sofa2',E-.5,21.75,F,90)

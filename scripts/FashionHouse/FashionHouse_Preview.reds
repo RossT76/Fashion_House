@@ -447,8 +447,14 @@ public class FHPreviewSystem extends ScriptableSystem {
       if waiting && attempt < 40 {
         ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 3, attempt + 1), 0.25);
       } else {
-        // Short pause so the last garment is drawn before freezing
-        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 4, 1), 0.35);
+        let changed = false;
+        for e in this.m_draftEntries {
+          if FHSlotHelper.ShowHeadgear(npc, e.itemStr, true) {
+            changed = true;
+          };
+        };
+        // Short pause so the last garment is drawn before freezing; longer if a hat has to load its other version
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 4, 1), changed ? 1.00 : 0.35);
       };
       return;
     };

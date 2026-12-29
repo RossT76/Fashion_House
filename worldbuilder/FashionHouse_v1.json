@@ -7187,7 +7187,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2325.95,
+            "x": -2325.55,
             "y": 14.75,
             "z": 12.84,
             "w": 0
@@ -7221,14 +7221,14 @@
             "spawnData": "base\\environment\\decoration\\furniture\\office\\rich_office_chair\\rich_office_chair_a.mesh",
             "app": "default",
             "position": {
-              "x": -2325.95,
+              "x": -2325.55,
               "y": 14.75,
               "z": 12.84,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 90,
+              "yaw": 40,
               "roll": 0
             },
             "scale": {

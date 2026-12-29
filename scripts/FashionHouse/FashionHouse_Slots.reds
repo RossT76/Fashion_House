@@ -78,6 +78,41 @@ public class RegisterFHOutfitSlotsToNPCs extends ScriptableTweak {
 }
 
 public abstract class FHSlotHelper {
+  // Hats, masks and glasses come in a first-person version (fully hidden) and a third-person version.
+  // Mannequins seem to get the hidden one, so switch to the third-person one. Returns true if anything changed.
+  public static func ShowHeadgear(npc: ref<NPCPuppet>, itemStr: String, log: Bool) -> Bool {
+    let tid = TDBID.Create(itemStr);
+    let rec = TweakDBInterface.GetClothingRecord(tid);
+    if !IsDefined(rec) || !rec.UseHeadgearGarmentAggregator() {
+      return false;
+    };
+    let ts = GameInstance.GetTransactionSystem(npc.GetGame());
+    let itemID = ItemID.FromTDBID(tid);
+    let current = NameToString(ts.GetItemAppearance(npc, itemID));
+    let base = NameToString(rec.AppearanceName());
+    let wanted = "";
+    if StrContains(current, "TPP") || StrContains(base, "!") {
+      // Already right, or an ArchiveXL dynamic item, whose names work differently
+      wanted = "";
+    } else if StrContains(current, "FPP") {
+      wanted = StrReplace(current, "FPP", "TPP");
+    } else {
+      // The game did not say which version it picked: build the full name, e.g. h1_cap_05_basic_02_&Female&TPP&Bald
+      wanted = base + "&" + NameToString(npc.GetResolvedGenderName()) + "&TPP";
+      if rec.AppearanceSuffixesContains(TweakDBInterface.GetItemsFactoryAppearanceSuffixBaseRecord(t"itemsFactoryAppearanceSuffix.HairType")) {
+        wanted += "&Bald";
+      };
+    };
+    if log {
+      FTLog(s"[FashionHouse] Headgear item=\(itemStr) current=\(current) wanted=\(wanted)");
+    };
+    if Equals(wanted, "") {
+      return false;
+    };
+    ts.ChangeItemAppearanceByName(npc, itemID, StringToName(wanted));
+    return true;
+  }
+
   public static func GetCategoryName(cat: Int32) -> String {
     switch cat {
       // Primary row (0..7)
