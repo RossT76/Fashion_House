@@ -86,6 +86,19 @@ public abstract class FHSlotHelper {
     GameInstance.GetTeleportationFacility(npc.GetGame()).Teleport(npc, pos, angles);
   }
 
+  // Sets the position directly (no teleport, no physics). Only for frozen models
+  public static func PinToFloor(npc: ref<NPCPuppet>, pos: Vector4, rot: Quaternion, label: String) -> Void {
+    let now = npc.GetWorldPosition();
+    let off = Vector4.Distance(now, pos);
+    if off > 0.01 {
+      FTLog(s"[FashionHouse] Floor \(label) pinned: z=\(now.Z) wanted=\(pos.Z) off=\(off)");
+    };
+    let transform: WorldTransform;
+    WorldTransform.SetPosition(transform, pos);
+    WorldTransform.SetOrientation(transform, rot);
+    npc.SetWorldTransform(transform);
+  }
+
   public static func LogFloor(npc: ref<NPCPuppet>, pos: Vector4, label: String) -> Void {
     let now = npc.GetWorldPosition();
     FTLog(s"[FashionHouse] Floor \(label) after: z=\(now.Z) wanted=\(pos.Z) off=\(Vector4.Distance(now, pos))");

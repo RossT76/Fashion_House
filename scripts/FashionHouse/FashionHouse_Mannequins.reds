@@ -21,6 +21,7 @@ public class FHMannequinState {
   public let entityID: EntityID;
   public let spawned: Bool;
   public let applyToken: Int32;
+  public let settledToken: Int32; // equals applyToken once the model is dressed and frozen
 }
 
 public class FHLookbook {
@@ -329,9 +330,36 @@ public class FashionHouseSystem extends ScriptableSystem {
         this.m_windowActive = false;
         this.DespawnAllMannequins();
       };
+      if this.m_windowActive {
+        this.KeepMannequinsOnFloor();
+      };
     };
 
     GameInstance.GetDelaySystem(gi).DelayCallback(FHProximityCallback.Create(this), 1.5);
+  }
+
+  // The two middle window models stood in the air (0.9.26). Their spots are where the game's own terrarium was,
+  // so its invisible box probably still pushes them up. Frozen models are therefore put back on the floor directly.
+  private func KeepMannequinsOnFloor() -> Void {
+    let gi = this.GetGameInstance();
+    let i = 0;
+    while i < ArraySize(this.m_mannequins) {
+      let m = this.m_mannequins[i];
+      if m.spawned && m.settledToken == m.applyToken {
+        let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
+        if IsDefined(npc) && npc.IsAttached() {
+          FHSlotHelper.PinToFloor(npc, this.GetMannequinPosition(i), this.GetMannequinOrientation(i), s"window \(i + 1)");
+        };
+      };
+      i += 1;
+    };
+  }
+
+  private func GetMannequinOrientation(index: Int32) -> Quaternion {
+    if this.m_previewActive && this.m_previewIndex == index {
+      return EulerAngles.ToQuat(this.MakeYawAngles(this.m_previewYawDeg));
+    };
+    return this.GetPoseOrientation(this.GetMannequin(index).poseIndex);
   }
 
   public func SpawnAllMannequins() -> Void {
@@ -506,6 +534,14 @@ public class FashionHouseSystem extends ScriptableSystem {
       FHSlotHelper.LogFloor(npc, this.GetMannequinPosition(index), s"window \(index + 1)");
       // Freeze completely motionless like a display mannequin
       npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 6), 0.10);
+      return;
+    };
+
+    if stage == 6 {
+      // Now that nothing can move it any more, set it exactly on the floor. TickProximity keeps checking
+      m.settledToken = token;
+      FHSlotHelper.PinToFloor(npc, this.GetMannequinPosition(index), this.GetMannequinOrientation(index), s"window \(index + 1)");
     };
   }
 

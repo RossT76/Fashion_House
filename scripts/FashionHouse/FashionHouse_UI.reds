@@ -425,6 +425,7 @@ public class FashionHousePopup extends InGamePopup {
   private let m_selectedMannequin: Int32;
   private let m_category: Int32;
   private let m_brandIndex: Int32;
+  private let m_tagIndex: Int32;
   private let m_favoritesOnly: Bool;
   private let m_searchQuery: String;
   private let m_page: Int32;
@@ -577,6 +578,7 @@ public class FashionHousePopup extends InGamePopup {
     };
     this.m_category = 0;
     this.m_brandIndex = 0;
+    this.m_tagIndex = 0;
     this.m_favoritesOnly = false;
     this.m_searchQuery = "";
     this.m_page = 0;
@@ -651,7 +653,12 @@ public class FashionHousePopup extends InGamePopup {
     if this.m_brandIndex >= 0 && this.m_brandIndex < ArraySize(brands) {
       brand = brands[this.m_brandIndex];
     };
-    this.m_filtered = this.m_catalog.Filter(this.m_category, brand, this.m_searchQuery, this.m_favoritesOnly);
+    let tagNames = this.m_catalog.GetTags();
+    let tagFilter = "ALL TAGS";
+    if this.m_tagIndex >= 0 && this.m_tagIndex < ArraySize(tagNames) {
+      tagFilter = tagNames[this.m_tagIndex];
+    };
+    this.m_filtered = this.m_catalog.Filter(this.m_category, brand, tagFilter, this.m_searchQuery, this.m_favoritesOnly);
     let pageSize = this.GetPageSize();
     let maxPage = (ArraySize(this.m_filtered) - 1) / pageSize;
     if maxPage < 0 { maxPage = 0; };
@@ -777,26 +784,35 @@ public class FashionHousePopup extends InGamePopup {
       return;
     };
 
-    // Row 2: Search Input + Brand Filter
-    let r2 = this.MakeRow(14.0);
+    // Row 2: Search Input + Brand Filter + Tag Filter (widths and gaps add up to 1868 px)
+    let r2 = this.MakeRow(10.0);
     let searchBox = HubTextInput.Create();
-    searchBox.SetDefaultText("Search clothes, IDs, or brands...");
+    searchBox.SetDefaultText("Search name, brand, tag...");
     searchBox.SetText(this.m_searchQuery);
-    searchBox.SetWidth(790.0);
+    searchBox.SetWidth(560.0);
     searchBox.Reparent(r2);
     this.m_searchInput = searchBox;
 
-    this.AddBtn(r2, "SEARCH", 200.0, 74.0, 32, "search_go", 0, "", false);
-    this.AddBtn(r2, "CLR", 130.0, 74.0, 32, "search_clr", 0, "", false);
+    this.AddBtn(r2, "SEARCH", 160.0, 74.0, 32, "search_go", 0, "", false);
+    this.AddBtn(r2, "CLR", 100.0, 74.0, 32, "search_clr", 0, "", false);
 
     let brands = this.m_catalog.GetBrands();
     let curBrand = (this.m_brandIndex >= 0 && this.m_brandIndex < ArraySize(brands)) ? brands[this.m_brandIndex] : "ALL BRANDS";
-    if StrLen(curBrand) > 22 {
-      curBrand = StrLeft(curBrand, 21) + ".";
+    if StrLen(curBrand) > 18 {
+      curBrand = StrLeft(curBrand, 17) + ".";
     };
-    this.AddBtn(r2, "<", 84.0, 74.0, 36, "brand_prev", 0, "", false);
-    this.AddBtn(r2, curBrand, 500.0, 74.0, 30, "brand_next", 0, "", this.m_brandIndex > 0);
-    this.AddBtn(r2, ">", 84.0, 74.0, 36, "brand_next", 0, "", false);
+    this.AddBtn(r2, "<", 64.0, 74.0, 36, "brand_prev", 0, "", false);
+    this.AddBtn(r2, curBrand, 380.0, 74.0, 28, "brand_next", 0, "", this.m_brandIndex > 0);
+    this.AddBtn(r2, ">", 64.0, 74.0, 36, "brand_next", 0, "", false);
+
+    let tagNames = this.m_catalog.GetTags();
+    let curTag = (this.m_tagIndex >= 0 && this.m_tagIndex < ArraySize(tagNames)) ? UTF8StrUpper(tagNames[this.m_tagIndex]) : "ALL TAGS";
+    if StrLen(curTag) > 15 {
+      curTag = StrLeft(curTag, 14) + ".";
+    };
+    this.AddBtn(r2, "<", 64.0, 74.0, 36, "tag_prev", 0, "", false);
+    this.AddBtn(r2, curTag, 328.0, 74.0, 28, "tag_next", 0, "", this.m_tagIndex > 0);
+    this.AddBtn(r2, ">", 64.0, 74.0, 36, "tag_next", 0, "", false);
 
     // Row 3: Primary EquipmentEx Slot Filters + FAV + Expandable MORE SLOTS toggle
     let r3 = this.MakeRow(8.0);
@@ -1073,7 +1089,10 @@ public class FashionHousePopup extends InGamePopup {
       return true;
     };
     if Equals(tag, "search_clr") {
+      // Clears the search text and the brand and tag filters
       this.m_searchQuery = "";
+      this.m_brandIndex = 0;
+      this.m_tagIndex = 0;
       this.m_page = 0;
       this.RefreshFiltered();
       this.RebuildUI();
@@ -1094,6 +1113,27 @@ public class FashionHousePopup extends InGamePopup {
       if ArraySize(brands) > 0 {
         this.m_brandIndex = this.m_brandIndex - 1;
         if this.m_brandIndex < 0 { this.m_brandIndex = ArraySize(brands) - 1; };
+      };
+      this.m_page = 0;
+      this.RefreshFiltered();
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "tag_next") {
+      let tagNames = this.m_catalog.GetTags();
+      if ArraySize(tagNames) > 0 {
+        this.m_tagIndex = (this.m_tagIndex + 1) % ArraySize(tagNames);
+      };
+      this.m_page = 0;
+      this.RefreshFiltered();
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "tag_prev") {
+      let tagNames = this.m_catalog.GetTags();
+      if ArraySize(tagNames) > 0 {
+        this.m_tagIndex = this.m_tagIndex - 1;
+        if this.m_tagIndex < 0 { this.m_tagIndex = ArraySize(tagNames) - 1; };
       };
       this.m_page = 0;
       this.RefreshFiltered();

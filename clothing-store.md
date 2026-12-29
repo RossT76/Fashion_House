@@ -172,6 +172,16 @@
 ## 0.9.26: ceiling light by the bathroom (29 Dec, built by Claude on 0.9.25, not yet tested in game)
 - `Panel_F3` was 3 m long in a 2.7 m space and went through the dividing wall. Now 1.8 m, centred (y 26.485 to 28.285). The other nine ceiling lights were checked and are clear of the walls
 
+## 0.9.27: tag filter, floating models, toilet seat, mirror, computer, dome light (29 Dec, built by Claude on 0.9.26, not yet tested in game)
+- **0.9.26 in game (user, 29 Dec 12:30):** both middle window models float when seen from outside, and are back on the ground after going into the shop. Tap works, mirror does not. Computer screen stands sideways without its frame. Toilet seat too far back
+- **Floating models:** the 0.9.25 explanation (old model pushes the new one up) was wrong or not enough. The two that float (y 20.4 and 22.2) stand where the game's terrarium was (y 19.6 to 23.0); the outer two do not. Likely cause, not proven: its invisible box is still there. It was not found in the nearby sectors. Now a frozen model's position is set directly (`PinToFloor`, `SetWorldTransform`), and again every 1.5 s while V is near. Log: `Floor window N pinned: z= wanted= off=`
+- **Mirror:** my mistake in 0.9.24. Native Interactions Framework only looks at which way V's body faces, never up or down, so a 25 degree limit to a high point could never be met. The mirror is now its own project (`interactions/FashionHouse_Mirror.json`), and `cet/FashionHouseMirror` switches it off while the camera looks down (more than about 19 degrees) near the basin
+- **Toilet:** the game's seat is a physics part. Measured from the screenshot, it stood 22 cm too far back: its offset was applied without the toilet's 180 degree turn. `props_bathroom.py` makes our own `fh_toilet.ent` / `.app` where seat, lid and flush panel are plain mesh parts. **Lesson: check devices with `entPhysicalMeshComponent` parts that have an offset or turn of their own**
+- **Computer:** `computer_computer_1` (standard monitor, no turned parts) instead of `computer_computer_4`. Origin is the middle of the screen
+- **Dome light:** `fh_dome_light.mesh`, made from the bulb of `kitsch_hanging_lamp_a`: 30 cm dome on a thin metal plate. Same light source as before
+- **Tag filter:** `FHCatalog` reads `VisualTags()` and `Tags()`, leaves out game-internal ones, adds the rest to the search text and lists those with 3 or more items (`GetTags()`). `< ALL TAGS >` sits next to the brand selector in the same row, so the list still has 8 rows. CLR now clears search, brand and tag. The base game has no Kitsch, Neokitsch, Entropism or Neomilitarism tags on clothes; the Mox tag is `Moxies`
+- Checked: only these pieces changed, scripts give the same known messages as before, the mirror helper was run against a stand-in for the game
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -264,7 +274,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.21: clothes on the designer's model first. Then bathroom door trim, brown rails, floor opening, person outside the window, chrome and gold, shower, toilet, tap, chair, mirror, rails, designer preview, outfits saved after a restart, both doors
+- Test 0.9.27: window models from outside first.
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

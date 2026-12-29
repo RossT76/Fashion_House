@@ -1,0 +1,41 @@
+{
+ "name": "FashionHouse_Mirror",
+ "enabled": true,
+ "removals": [],
+ "interactions": [
+  {
+   "name": "Bathroom_Mirror",
+   "modulePath": "interactions/mirror",
+   "worldIconRange": 2.5,
+   "interactionAngle": 60,
+   "interactionRange": 1.5,
+   "worldIconPosition": {
+    "x": -2321.985,
+    "y": 29.85,
+    "z": 14.3,
+    "w": 1
+   },
+   "workspotPosition": {
+    "x": -2322.74,
+    "y": 29.85,
+    "z": 12.862,
+    "w": 1
+   },
+   "workspotRotation": {
+    "roll": 0,
+    "pitch": 0,
+    "yaw": -90
+   },
+   "choiceUniqueID": 3953493309,
+   "useWorldIconColor": false,
+   "worldIconColor": {
+    "Red": 0.1583,
+    "Green": 1.3033,
+    "Blue": 1.4142,
+    "Alpha": 1
+   },
+   "mirrorDeviceRef": "$/fashion_house/bathroom_mirror_device",
+   "mirrorMeshRef": "$/fashion_house/bathroom_mirror_mesh"
+  }
+ ]
+}

@@ -20,6 +20,12 @@ public class FHBrandBox {
   }
 }
 
+// One clothing tag: its name as shown ("" = not useful to a player) and how many items have it
+public class FHTagBox {
+  public let name: String;
+  public let count: Int32;
+}
+
 public class FHClothingItem {
   public let recordID: TweakDBID;
   public let idStr: String;
@@ -28,12 +34,14 @@ public class FHClothingItem {
   public let defaultSlot: TweakDBID;
   public let category: Int32;
   public let brand: String;
+  public let tags: array<String>;
 }
 
 public class FHCatalog {
   private let m_built: Bool;
   private let m_items: array<ref<FHClothingItem>>;
   private let m_brands: array<String>;
+  private let m_tags: array<String>;
   private let m_favorites: array<String>;
 
   public func IsBuilt() -> Bool {
@@ -46,6 +54,11 @@ public class FHCatalog {
 
   public func GetBrands() -> array<String> {
     return this.m_brands;
+  }
+
+  // "ALL TAGS" first, then A to Z
+  public func GetTags() -> array<String> {
+    return this.m_tags;
   }
 
   public func IsFavorite(idStr: String) -> Bool {
@@ -75,6 +88,8 @@ public class FHCatalog {
     ArrayPush(this.m_brands, "ALL BRANDS");
 
     let brandByHash = new inkHashMap();
+    let tagBoxes: array<ref<FHTagBox>>;
+    let tagByHash = new inkHashMap();
     this.CollectAtelierBrands(gi, brandByHash);
 
     let outfitSys = OutfitSystem.GetInstance(gi);
@@ -126,14 +141,75 @@ public class FHCatalog {
             ArrayPush(this.m_brands, brand);
           };
 
-          item.searchKey = UTF8StrLower(item.displayName + " " + idStr + " " + brand);
+          let tagText = "";
+          this.AddTags(item, rec.VisualTags(), tagByHash, tagBoxes);
+          this.AddTags(item, rec.Tags(), tagByHash, tagBoxes);
+          for tagName in item.tags {
+            tagText += " " + tagName;
+          };
+
+          item.searchKey = UTF8StrLower(item.displayName + " " + idStr + " " + brand + tagText);
           ArrayPush(this.m_items, item);
         };
       };
       i += 1;
     };
 
-    FTLog(s"[FashionHouse] Catalog indexed \(ArraySize(this.m_items)) clothing items across \(ArraySize(this.m_brands) - 1) brands.");
+    this.BuildTagList(tagBoxes);
+    FTLog(s"[FashionHouse] Catalog indexed \(ArraySize(this.m_items)) clothing items across \(ArraySize(this.m_brands) - 1) brands and \(ArraySize(this.m_tags) - 1) tags.");
+  }
+
+  // Each different tag is judged and named once, then looked up by its hash: there are tens of thousands of items
+  private func AddTags(item: ref<FHClothingItem>, tags: array<CName>, tagByHash: ref<inkHashMap>, out boxes: array<ref<FHTagBox>>) -> Void {
+    for tag in tags {
+      let key = NameToHash(tag);
+      let box = tagByHash.Get(key) as FHTagBox;
+      if !IsDefined(box) {
+        box = new FHTagBox();
+        box.name = FHCatalog.CleanTag(NameToString(tag));
+        tagByHash.Insert(key, box);
+        ArrayPush(boxes, box);
+      };
+      if NotEquals(box.name, "") && !ArrayContains(item.tags, box.name) {
+        ArrayPush(item.tags, box.name);
+        box.count += 1;
+      };
+    };
+  }
+
+  // Returns "" for tags that only mean something to the game or to other mods
+  private static func CleanTag(tag: String) -> String {
+    let noise = ["Clothing", "Equipment", "Outfit", "Underwear", "FabricEnhancer", "DeprecatedFabricEnhancer", "DeprecatedRecipe",
+      "HideInBackpackUI", "HideInUI", "HideAtVendor", "SkipActivityLog", "NoDrop", "Unequip", "UnequipBlocked", "TransmogBlocked",
+      "DummyPart", "CraftingPart", "HasModel", "EmptySlots", "Quest", "Iconic", "EP1", "DLCStashItem", "AutoScalingItem", "ScaleToPlayer",
+      "RescalePL", "FppHead", "TppHead", "Uncommon", "Common", "Rare", "Epic", "Legendary", "Medium", "SQ027", "MQ001", "None"];
+    if StrLen(tag) < 3 || ArrayContains(noise, tag) || StrContains(tag, "_") || StrContains(tag, ".") {
+      return "";
+    };
+    if StrEndsWith(tag, "Mod") || StrEndsWith(tag, "Armor") || StrEndsWith(tag, "Clothing") || StrEndsWith(tag, "Consumable") || StrEndsWith(tag, "Materials")
+    || StrBeginsWith(UTF8StrLower(tag), "hide") || StrBeginsWith(UTF8StrLower(tag), "force") {
+      return "";
+    };
+    return tag;
+  }
+
+  // The selector lists tags with at least 3 items. Rarer ones can still be found by typing them
+  private func BuildTagList(boxes: array<ref<FHTagBox>>) -> Void {
+    let names: array<String>;
+    for box in boxes {
+      if box.count >= 3 && !ArrayContains(names, box.name) {
+        let at = 0;
+        while at < ArraySize(names) && UnicodeStringLessThan(names[at], box.name) {
+          at += 1;
+        };
+        ArrayInsert(names, at, box.name);
+      };
+    };
+    ArrayClear(this.m_tags);
+    ArrayPush(this.m_tags, "ALL TAGS");
+    for name in names {
+      ArrayPush(this.m_tags, name);
+    };
   }
 
   @if(ModuleExists("VirtualAtelier.Systems"))
@@ -163,11 +239,12 @@ public class FHCatalog {
   private func CollectAtelierBrands(gi: GameInstance, brandByHash: ref<inkHashMap>) -> Void {
   }
 
-  public func Filter(category: Int32, brand: String, query: String, favoritesOnly: Bool) -> array<ref<FHClothingItem>> {
+  public func Filter(category: Int32, brand: String, tagFilter: String, query: String, favoritesOnly: Bool) -> array<ref<FHClothingItem>> {
     let out: array<ref<FHClothingItem>>;
     let q = UTF8StrLower(query);
     let hasQuery = NotEquals(q, "");
     let hasBrand = NotEquals(brand, "") && NotEquals(brand, "ALL BRANDS");
+    let hasTag = NotEquals(tagFilter, "") && NotEquals(tagFilter, "ALL TAGS");
 
     for item in this.m_items {
       let ok = true;
@@ -178,6 +255,9 @@ public class FHCatalog {
         ok = false;
       };
       if ok && hasBrand && NotEquals(item.brand, brand) {
+        ok = false;
+      };
+      if ok && hasTag && !ArrayContains(item.tags, tagFilter) {
         ok = false;
       };
       if ok && hasQuery && !StrContains(item.searchKey, q) {
