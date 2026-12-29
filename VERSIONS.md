@@ -28,5 +28,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.17 | Gemini | released | Fix clothes not appearing on mannequins: unconditionally register EquipmentEx + base clothing slots on `FashionHouse_Mannequin_Female`/`Male` (bypassing `AttachmentSlots.Chest` filter) and delay `AddItemToSlot` 0.05s after unfreezing in `DraftEquipItem`. Built on Claude's 0.9.16 |
 | 0.9.18 | Gemini | released | Switch `AddItemToSlot` to 3-arg call (matching NPC Outfit Manager, `isCached=false`) + add Stage 2/3 `FTLog` diagnostics to verify slot count, `GiveItem`, `AddItemToSlot`, and `GetItemInSlot` |
 | 0.9.19 | Claude | released, not yet tested in game | Mannequin files: put back the Male/Female and Average tags that were stripped when the mannequins were made (likely reason clothes attach but are not drawn) + log the gender and garment appearance. Built on 0.9.18 |
+| 0.9.20 | Claude | in progress | Bathroom door: kit door trim on both sides to close the gap round the frame. Clothes rails dark brown. Built on 0.9.19 |
 
-**Next free number: 0.9.20**
+**Next free number: 0.9.21**
