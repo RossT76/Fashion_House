@@ -121,7 +121,7 @@
 - **In game 29 Dec 09:33 (from gamelog): did NOT fix it.** T-shirt, scarf, trousers and shoes all base-game: `gender=None slots=87 gave=true add=true`, then 0.3 s later `attached=false`. So the game accepts the item but the garment never arrives; nothing is there to draw
 - Untested suspects: (1) Stage3 calls `RemoveItemFromSlot` after only 0.3 s, which may cancel a garment that is still loading, then the model is frozen 0.35 s later. Try: add once, never remove, stay unfrozen, poll `IsSlotSpawningItem` and `GetItemInSlot` for up to 10 s and log both. (2) The slots are on the record but maybe not on the live model: log `CanPlaceItemInSlot`, or call `InitializeSlots(npc, slots)` first, as the game's turrets do. (3) `gender=None`: compare with a normal NPC before relying on it
 - If still bare: read those lines first. `attached=true` with an empty gender or garment name means the version choice still fails; `attached=false` means the item never arrived
-- **Every build must use** `mannequins\FashionHouse_Mannequins.archive`, md5 `b889b9eac656891aee1ba96b055b4a71`
+- Every build must use the current `mannequins\FashionHouse_Mannequins.archive` (new file since 0.9.28, see there)
 
 ## 0.9.20: bathroom door trim, brown clothes rails (29 Dec, built by Claude on 0.9.19, not yet tested in game)
 - **Bathroom door (user's screenshot, 29 Dec):** the wood panel's hole is 1.6 m wide with rounded top corners; the door's casing is 1.5 m and square, so there was a 5 cm gap each side. All the `single_door.ent` styles that fit this wall share that casing, except the glass ones, so a different style would not help. The door's own outer frame is in its file but does not show in game
