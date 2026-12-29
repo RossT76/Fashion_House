@@ -91,9 +91,19 @@ public abstract class FHSlotHelper {
     let current = NameToString(ts.GetItemAppearance(npc, itemID));
     let base = NameToString(rec.AppearanceName());
     let wanted = "";
-    if StrContains(current, "TPP") || StrContains(base, "!") {
-      // Already right, or an ArchiveXL dynamic item, whose names work differently
+    if StrContains(current, "TPP") {
       wanted = "";
+    } else if StrContains(base, "!") {
+      // ArchiveXL dynamic item, e.g. scorpion_opscore_headset!void. Extra parts after "+" can override a condition.
+      // ArchiveXL 1.29 measures an override's text wrongly (it uses the length of the value only), so the first
+      // camera part is padded by six letters to come out as exactly "camera=tpp"; the second is the plain form.
+      // "variant=" keeps {variant} working, because the extra parts would otherwise become part of it.
+      let variant = StrAfterFirst(base, "!");
+      wanted = base;
+      if StrLen(variant) > 0 && !StrContains(variant, "+") {
+        wanted += "+variant=" + variant;
+      };
+      wanted += "+camera=tppxxxxxx+camera=tpp";
     } else if StrContains(current, "FPP") {
       wanted = StrReplace(current, "FPP", "TPP");
     } else {

@@ -149,6 +149,14 @@
 - **Desk chair:** V stood up onto the desk. Chair moved back 0.4 m to x -2325.55 and turned 50 degrees away from the desk (layout yaw 40), with its collision. How far V steps when standing up is estimated at 0.6 to 0.9 m
 - **Sofas:** sit action on both showroom sofas (one seat each) and the fitting room sofa (left and right; not the middle, where V would stand up onto the table). Same action type as the desk chair. Rule: action yaw = layout yaw minus 180
 
+## 0.9.23: icons, modded headgear, desk computer (29 Dec, built by Claude on 0.9.22, not yet tested in game)
+- **0.9.22 in game (user, 29 Dec 11:33): hats work.** Mannequins get the first-person version of head and face items, so they have to be switched to the third-person one
+- **Icons stretched:** icons in one picture sheet have different shapes (trousers are about 0.4 as wide as tall), and the menu forced each into a square. `FHIconFitter` in `FashionHouse_UI.reds` reads the icon's shape from its sheet and fits it inside the thumbnail. It checks every 0.1 s while sheets load, up to 5 s. For icons given only as a fraction of the sheet, it also uses the sheet's size; if that is unknown it assumes a square sheet
+- **Ear items not showing:** the log says the headset (`scorpion_opscore_headset_void`) attached. It is an ArchiveXL dynamic item with only a `&camera=tpp` version. `ShowHeadgear` now adds `+camera=tpp` to dynamic names. ArchiveXL 1.29 hashes such overrides with the wrong length, so a padded copy (`+camera=tppxxxxxx`) goes first; keep both. Dynamic items that name their variant in the `.app` file (`name!variant`) may not match
+- **Desk** moved 0.45 m towards the front of the shop (`DX` in `layout.py`), with its lamps, lights and collision. Chair stays, now turned only 20 degrees
+- **Computer:** `ep1\gameplay\devices\masters\computers\computer_oa.ent`, appearance `computer_ep1_oa_neokitsch_21x9`, `ComputerControllerPS`, node ref `$/fashion_house/desk_computer`. **Needs Phantom Liberty.** Its screen faces its own -X; origin 0.4 m above its foot. No files or messages on it yet. Keyboard is decoration (`keyboard_a`, `kitsch`)
+- Checked: packed and read back (259 nodes, 5 devices), scripts compile with no new kinds of error, rendered outside the game
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay

@@ -118,7 +118,111 @@ public abstract class FHIconHelper {
   }
 }
 
+// Icons in one picture sheet all have different shapes (trousers are tall and narrow). This finds an icon's real shape
+// and sizes the image to fit inside the square thumbnail without stretching.
+public class FHIconFitter {
+  private let m_img: wref<inkImage>;
+  private let m_part: CName;
+  private let m_atlas: ref<ResourceToken>;
+  private let m_texture: ref<ResourceToken>;
+  private let m_w: Float;
+  private let m_h: Float;
+  private let m_inPixels: Bool;
+
+  public static func Create(img: ref<inkImage>, atlasPath: ResRef, part: CName) -> ref<FHIconFitter> {
+    let self = new FHIconFitter();
+    self.m_img = img;
+    self.m_part = part;
+    self.m_atlas = GameInstance.GetResourceDepot().LoadResource(atlasPath);
+    return self;
+  }
+
+  private func FindPart(parts: array<inkTextureAtlasMapper>) -> Bool {
+    for p in parts {
+      if Equals(p.partName, this.m_part) {
+        this.m_w = Cast<Float>(p.clippingRectInPixels.right - p.clippingRectInPixels.left);
+        this.m_h = Cast<Float>(p.clippingRectInPixels.bottom - p.clippingRectInPixels.top);
+        this.m_inPixels = this.m_w > 0.0 && this.m_h > 0.0;
+        if !this.m_inPixels {
+          this.m_w = p.clippingRectInUVCoords.Right - p.clippingRectInUVCoords.Left;
+          this.m_h = p.clippingRectInUVCoords.Bottom - p.clippingRectInUVCoords.Top;
+        };
+        return this.m_w > 0.0 && this.m_h > 0.0;
+      };
+    };
+    return false;
+  }
+
+  // Returns true when finished (fitted, or nothing more can be done); false while still loading
+  public func Step() -> Bool {
+    if !IsDefined(this.m_img) || !IsDefined(this.m_atlas) || this.m_atlas.IsFailed() {
+      return true;
+    };
+    if this.m_w <= 0.0 {
+      if !this.m_atlas.IsLoaded() {
+        return false;
+      };
+      let atlas = this.m_atlas.GetResource() as inkTextureAtlas;
+      if !IsDefined(atlas) {
+        return true;
+      };
+      let slot = atlas.slots[0];
+      let texRef = slot.texture;
+      if !this.FindPart(slot.parts) {
+        if !this.FindPart(atlas.parts) {
+          this.m_atlas = null;
+          return true;
+        };
+        texRef = atlas.texture;
+      };
+      if !this.m_inPixels && !ResourceAsyncRef.IsEmpty(texRef) {
+        this.m_texture = GameInstance.GetResourceDepot().LoadResource(ResourceAsyncRef.GetPath(texRef));
+      };
+    };
+    let w = this.m_w;
+    let h = this.m_h;
+    if !this.m_inPixels && IsDefined(this.m_texture) && !this.m_texture.IsFailed() {
+      if !this.m_texture.IsLoaded() {
+        return false;
+      };
+      // The icon's place is a fraction of the sheet, so the sheet's own shape counts too. Unknown size: assume square
+      let tex = this.m_texture.GetResource() as CBitmapTexture;
+      if IsDefined(tex) && tex.width > 0u && tex.height > 0u {
+        w *= Cast<Float>(tex.width);
+        h *= Cast<Float>(tex.height);
+      };
+    };
+    let k = 92.0 / MaxF(w, h);
+    w *= k;
+    h *= k;
+    this.m_img.SetSize(w, h);
+    this.m_img.SetMargin(inkMargin(3.0 + (92.0 - w) * 0.5, 3.0 + (92.0 - h) * 0.5, 0.0, 0.0));
+    return true;
+  }
+}
+
+public class FHIconFitTick extends DelayCallback {
+  public let m_popup: wref<FashionHousePopup>;
+  public let m_token: Int32;
+  public let m_tries: Int32;
+
+  public static func Create(p: ref<FashionHousePopup>, token: Int32, tries: Int32) -> ref<FHIconFitTick> {
+    let cb = new FHIconFitTick();
+    cb.m_popup = p;
+    cb.m_token = token;
+    cb.m_tries = tries;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_popup) {
+      this.m_popup.FitIcons(this.m_token, this.m_tries);
+    };
+  }
+}
+
 public class FHActionButton {
+  public let iconFitter: ref<FHIconFitter>;
   public let root: ref<inkCanvas>;
   public let bg: ref<inkRectangle>;
   public let border: ref<FHBorder>;
@@ -260,6 +364,7 @@ public class FHActionButton {
       img.SetAtlasResource(iconRec.AtlasResourcePath());
       img.SetTexturePart(iconRec.AtlasPartName());
       img.Reparent(thumbBox);
+      b.iconFitter = FHIconFitter.Create(img, iconRec.AtlasResourcePath(), iconRec.AtlasPartName());
     } else {
       let fallback = new inkText();
       fallback.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
@@ -308,6 +413,7 @@ public class FHActionButton {
 public class FashionHousePopup extends InGamePopup {
   private let m_sys: ref<FashionHouseSystem>;
   private let m_prev: ref<FHPreviewSystem>;
+  private let m_fitToken: Int32;
   private let m_catalog: ref<FHCatalog>;
   private let m_panel: wref<inkVerticalPanel>;
   private let m_stageHeader: wref<inkVerticalPanel>;
@@ -483,6 +589,26 @@ public class FashionHousePopup extends InGamePopup {
 
     // Re-check once after the 3.0s spawn timeout so any silent camera/dummy load failure is shown immediately
     GameInstance.GetDelaySystem(gi).DelayCallback(FHPreviewHealthCallback.Create(this), 3.3);
+  }
+
+  // Gives every icon on the page its real shape; tries again every 0.1 s (up to 5 s) for sheets that are still loading
+  public func FitIcons(token: Int32, tries: Int32) -> Void {
+    if token != this.m_fitToken {
+      return;
+    };
+    let waiting = false;
+    for b in this.m_buttons {
+      if IsDefined(b.iconFitter) {
+        if b.iconFitter.Step() {
+          b.iconFitter = null;
+        } else {
+          waiting = true;
+        };
+      };
+    };
+    if waiting && tries < 50 {
+      GameInstance.GetDelaySystem(this.GetGame()).DelayCallback(FHIconFitTick.Create(this, token, tries + 1), 0.1, false);
+    };
   }
 
   public func CheckPreviewError() -> Void {
@@ -735,6 +861,9 @@ public class FashionHousePopup extends InGamePopup {
       this.AddBtn(row, isFav ? "FAV" : "+", 140.0, 114.0, 32, "fav_toggle", idx, item.idStr, isFav);
       idx += 1;
     };
+
+    this.m_fitToken += 1;
+    this.FitIcons(this.m_fitToken, 0);
 
     // Pagination bar
     let pRow = this.MakeRow(18.0);

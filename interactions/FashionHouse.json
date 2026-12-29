@@ -10,21 +10,21 @@
    "interactionAngle": 80,
    "interactionRange": 1.5,
    "worldIconPosition": {
-    "x": -2325.589,
-    "y": 14.796,
+    "x": -2325.606,
+    "y": 14.771,
     "z": 13.44,
     "w": 1
    },
    "workspotPosition": {
-    "x": -2325.589,
-    "y": 14.796,
+    "x": -2325.606,
+    "y": 14.771,
     "z": 12.84,
     "w": 1
    },
    "workspotRotation": {
     "roll": 0,
     "pitch": 0,
-    "yaw": -140
+    "yaw": -110
    },
    "choiceUniqueID": 2499895752,
    "useWorldIconColor": false,

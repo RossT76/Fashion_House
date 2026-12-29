@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.22. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.23. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -14,7 +14,7 @@ M.update({'toilet':BA+'rich_toilet\\rich_toilet_a.mesh','seat':BA+'rich_toilet\\
 'mirror':BA+'mirror\\mirror_a.mesh','rack':BA+'towel_rack\\towel_rack_b.mesh','towel':D+'textiles\\bathwear\\towel\\towel_a_hanging.mesh','basinl':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_left.mesh','basinr':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_right.mesh',
 'glass':K+'glass_wall_end_a_h200.mesh','tray':K+'shower_floor_a_middle_w100.mesh','panel1':K+'ceiling_light_l100_bb.mesh'})
 HG=D+'textiles\\clothes\\clothes_hanging_'
-M.update({'trim':K+'frame_door_single_aa.mesh','rail':'fashion_house\\props\\fh_clothes_rail.mesh',**{x+c:f'{HG}{n}\\clothes_hanging_{n}_{c}.mesh' for x,n in(('f','female'),('m','male')) for c in 'abcde'}})
+M.update({'keyboard':D+'electronics\\hardware\\keyboard\\keyboard_a.mesh','trim':K+'frame_door_single_aa.mesh','rail':'fashion_house\\props\\fh_clothes_rail.mesh',**{x+c:f'{HG}{n}\\clothes_hanging_{n}_{c}.mesh' for x,n in(('f','female'),('m','male')) for c in 'abcde'}})
 F,C=12.84,16.84                       # floor, ceiling
 W,E,NE=-2336.92,-2321.92,-2324.92     # west edge, back wall, notch (gate shop) wall
 S,NS,N=10.82,16.82,25.82              # south wall, notch north side, line between showroom and fitting room
@@ -67,7 +67,8 @@ P(g,'Window_Infill','wall1',-2336.21,NW+.01,F,90,(NW+.01-25.40,.1,1),'marble')  
 P(g,'Podium_End','floor2',POD,NW,13.42,0,(1,(NW-25.29)/3,1),'black_marble')
 g='20_Showroom'
 for i,x in enumerate((-2333.84,-2330.64,-2327.44)): P(g,f'Cabinet_{i+1}','cab',x,11.23,F)
-P(g,'Desk','desk',-2326.6,14.3,F,0); P(g,'Desk_Chair','chair',-2325.55,14.75,F,40)   # pushed back and turned 50 degrees from the desk: V stands up forwards and must not land on it
+DX=-2327.05; P(g,'Desk','desk',DX,14.3,F,0); P(g,'Desk_Chair','chair',-2325.55,14.75,F,70)   # room for V to stand up between chair and desk (0.9 m), turned 20 degrees
+P(g,'Desk_Keyboard','keyboard',DX-.22,14.75,F+.80,90,(1,1,1),'kitsch')   # the computer itself is a device: see X
 for i,y in enumerate((11.95,16.05)): P(g,f'Pillar_Desk_{i+1}','pillar',NE-.15,y,F,-90)
 for i,y in enumerate((20.1,22.8)): P(g,f'Pillar_Back_{i+1}','pillar',E-.15,y,F,-90)
 P(g,'Back_Sofa_1','sofa2',E-.5,18.6,F,90); P(g,'Back_Sofa_2','sofa2',E-.5,21.75,F,90)
@@ -117,7 +118,9 @@ TX=(SG+IE)/2                          # toilet: centred between the shower glass
 # two closed ends make a whole sink; the l100 piece is an open-ended middle section
 P(g,'Basin_L','basinl',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.85,F+.88,90,(.88,.6,1)); MZ=F+1.70; MR=IE-.045                 # working mirror: frame, then the game's mirror device and reflection just in front of the frame's own dark glass (0.035 out)
 P(g,'Basin_Mirror','mirror',IE,29.85,MZ,90,(2.1,1,.8),'default',0,90)
-X=[dict(name='Bath_Mirror_Device',data='base\\gameplay\\devices\\mirrors\\smart_mirror.ent',app='default',ref='$/fashion_house/bathroom_mirror_device',pos=(MR,29.85,MZ),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
+# Neo-kitsch widescreen computer (needs Phantom Liberty). Its origin is 0.4 m above its foot and its screen faces its own -X, so yaw 180 faces the chair
+X=[dict(name='Desk_Computer',data='ep1\\gameplay\\devices\\masters\\computers\\computer_oa.ent',app='computer_ep1_oa_neokitsch_21x9',ref='$/fashion_house/desk_computer',pos=(DX-.50,14.75,F+.80+.40),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ComputerControllerPS'),
+   dict(name='Bath_Mirror_Device',data='base\\gameplay\\devices\\mirrors\\smart_mirror.ent',app='default',ref='$/fashion_house/bathroom_mirror_device',pos=(MR,29.85,MZ),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
    dict(name='Bath_Mirror_Reflection',data='base\\items\\quest\\q000__misc\\q000_miror_plane.mesh',app='mirror_clear',ref='$/fashion_house/bathroom_mirror_mesh',pos=(MR+.004,29.85,MZ),yaw=-90,pitch=90,scale=(1.29,1.0,1),kind='Static Mesh'),
    # flushing toilet (same model as before), tap with running water (its back plate is 5 cm behind its origin), shower with water.
    # The shower's origin is 1.69 m above the shower floor; Native Interactions Framework runs it (interactions/FashionHouse.json)
@@ -130,7 +133,7 @@ P(g,'Towel_Rack','rack',BX,29.79,F+1.35,-90); P(g,'Towel','towel',BX+.10,29.79,F
 g='40_Lights'
 P(g,'Panel_Bath','panel1',-2323.0+.265,30.6,BC-.01,0,(1,1,1),'warm_white')
 for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('F3',-2324.2,28.65),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
-for i,y in enumerate((13.6,15.0)): P(g,f'Desk_Pendant_{i+1}','pendant',-2327.0,y,C)
+for i,y in enumerate((13.6,15.0)): P(g,f'Desk_Pendant_{i+1}','pendant',DX-.40,y,C)
 # the strip's glowing face is local -Y; from 3 m away the game shows only that side, so it must face the room
 for n,x,y,yaw in(('S1',-2332.24,S+.03,180),('S2',-2329.04,S+.03,180),('N1',-2326.7,NW-.03,0),('N2',-2323.7,NW-.03,0)): P(g,f'Wall_Strip_{n}','strip',x,y,14.0,yaw,(1,1,1),'gold_on')
 def apply(src,dst):

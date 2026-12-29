@@ -148,10 +148,10 @@ def main():
     add_box_collider("01_Collisions / FH_Wall_Bay_NW", (-2335.561, 33.461, 14.84), (2.2, 0.2, 2.2), 45.0)
     add_box_collider("01_Collisions / FH_Wall_Bay_NE", (-2326.279, 33.461, 14.84), (2.2, 0.2, 2.2), -45.0)
     add_box_collider("01_Collisions / FH_Stage", (-2330.92, 32.6, 12.95), (1.5, 1.5, 0.11))
-    add_box_collider("01_Collisions / FH_Desk", (-2327.025, 14.3, 13.24), (0.525, 1.6, 0.4))
-    add_box_collider("01_Collisions / FH_Desk_Return", (-2326.075, 13.025, 13.14), (0.425, 0.325, 0.3))
-    add_box_collider("01_Collisions / FH_Desk_Chair", (-2325.55, 14.75, 13.17), (0.28, 0.28, 0.33), 40.0)
-    add_box_collider("01_Collisions / FH_Desk_Chair_Back", (-2325.338, 14.497, 13.55), (0.28, 0.06, 0.5), 40.0)
+    add_box_collider("01_Collisions / FH_Desk", (-2327.475, 14.3, 13.24), (0.525, 1.6, 0.4))
+    add_box_collider("01_Collisions / FH_Desk_Return", (-2326.525, 13.025, 13.14), (0.425, 0.325, 0.3))
+    add_box_collider("01_Collisions / FH_Desk_Chair", (-2325.55, 14.75, 13.17), (0.28, 0.28, 0.33), 70.0)
+    add_box_collider("01_Collisions / FH_Desk_Chair_Back", (-2325.240, 14.637, 13.55), (0.28, 0.06, 0.5), 70.0)
     add_box_collider("01_Collisions / FH_Rail_1", (-2327.7, 25.36, 13.79), (0.69, 0.3, 0.95))
     add_box_collider("01_Collisions / FH_Rail_2", (-2325.2, 25.36, 13.79), (0.69, 0.3, 0.95))
     add_box_collider("01_Collisions / FH_Rail_3", (-2326.6, 26.44, 13.8), (0.69, 0.3, 0.95))
@@ -236,8 +236,8 @@ def main():
         ("FH_Light_Show_A3", (-2331.2, 23.1, 16.5), 800.0, 8.0),
         ("FH_Light_Show_B2", (-2325.4, 18.5, 16.5), 900.0, 8.0),
         ("FH_Light_Show_B3", (-2325.4, 23.1, 16.5), 900.0, 8.0),
-        ("FH_Light_Desk_Lamp_1", (-2327.0, 13.6, 15.68), 250.0, 5.0),
-        ("FH_Light_Desk_Lamp_2", (-2327.0, 15.0, 15.68), 250.0, 5.0),
+        ("FH_Light_Desk_Lamp_1", (-2327.45, 13.6, 15.68), 250.0, 5.0),
+        ("FH_Light_Desk_Lamp_2", (-2327.45, 15.0, 15.68), 250.0, 5.0),
         ("FH_Light_Strip_S1", (-2332.24, 11.15, 14.8), 120.0, 3.0),
         ("FH_Light_Strip_S2", (-2329.04, 11.15, 14.8), 120.0, 3.0),
         ("FH_Light_Strip_N1", (-2326.7, 25.43, 14.8), 120.0, 3.0),
