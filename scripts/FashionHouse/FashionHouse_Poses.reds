@@ -48,20 +48,9 @@ public class FHPosePlayer extends IScriptable {
     return (pose < 0 || pose >= FHPosePlayer.GetCount()) ? 0 : pose;
   }
 
-  // The model already stands in this pose
-  public func IsHolding(npc: ref<NPCPuppet>, anim: CName) -> Bool {
-    return Equals(this.m_anim, anim) && this.IsPosed(npc);
-  }
-
-  private func IsPosed(npc: ref<NPCPuppet>) -> Bool {
-    return EntityID.IsDefined(this.m_deviceID)
-      && IsDefined(GameInstance.FindEntityByID(npc.GetGame(), this.m_deviceID))
-      && GameInstance.GetWorkspotSystem(npc.GetGame()).IsActorInWorkspot(npc);
-  }
-
-  // Step 1: put the invisible pose holder on the spot (unless this model is using it already)
+  // Step 1: put the invisible pose holder on the spot, unless it is there already
   public func Prepare(npc: ref<NPCPuppet>, pos: Vector4, rot: Quaternion) -> Void {
-    if this.IsPosed(npc) {
+    if EntityID.IsDefined(this.m_deviceID) && IsDefined(GameInstance.FindEntityByID(npc.GetGame(), this.m_deviceID)) {
       return;
     };
     this.Clear();
@@ -88,9 +77,12 @@ public class FHPosePlayer extends IScriptable {
       return false;
     };
     let ws = GameInstance.GetWorkspotSystem(npc.GetGame());
-    if !ws.IsActorInWorkspot(npc) {
-      ws.PlayInDeviceSimple(holder, npc, false, n"fh_poses", n"None", n"None", 0.0, WorkspotSlidingBehaviour.DontPlayAtResourcePosition);
+    if ws.IsActorInWorkspot(npc) {
+      // Changing from one pose to another inside the holder was late by a second or more (log, 0.9.32). Leave first
+      ws.StopInDevice(npc);
+      return false;
     };
+    ws.PlayInDeviceSimple(holder, npc, false, n"fh_poses", n"None", n"None", 0.0, WorkspotSlidingBehaviour.DontPlayAtResourcePosition);
     ws.SendJumpToAnimEnt(npc, anim, true);
     this.m_anim = anim;
     return true;
@@ -99,6 +91,29 @@ public class FHPosePlayer extends IScriptable {
   // Step 3: ask again, in case the animations were still loading the first time
   public func Repeat(npc: ref<NPCPuppet>) -> Void {
     GameInstance.GetWorkspotSystem(npc.GetGame()).SendJumpToAnimEnt(npc, this.m_anim, true);
+  }
+
+  // Step 4: hold still. While the model uses the holder, the game keeps moving it, frozen or not (0.9.32).
+  // So it leaves the holder and is stopped completely in the same moment, before it can change its pose
+  public func Freeze(npc: ref<NPCPuppet>, reason: CName) -> Void {
+    let ws = GameInstance.GetWorkspotSystem(npc.GetGame());
+    if ws.IsActorInWorkspot(npc) {
+      ws.StopInDevice(npc);
+    };
+    npc.SetIndividualTimeDilation(reason, 0.0);
+  }
+
+  // Turns only the drawn body, so it works on a frozen model
+  public static func Face(npc: ref<NPCPuppet>, yawDeg: Float) -> Void {
+    let root = npc.FindComponentByName(n"root") as IPlacedComponent;
+    if !IsDefined(root) {
+      FTLog("[FashionHouse] Turn: the model has no root part");
+      return;
+    };
+    let e: EulerAngles;
+    e.Yaw = AngleNormalize180(yawDeg - npc.GetWorldYaw());
+    root.SetLocalOrientation(EulerAngles.ToQuat(e));
+    FTLog(s"[FashionHouse] Turn: wanted=\(yawDeg) model=\(npc.GetWorldYaw()) turned by=\(e.Yaw)");
   }
 
   public func Clear() -> Void {

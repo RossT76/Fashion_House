@@ -44,7 +44,7 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.29 | Claude | released, not yet tested in game | 0.9.28 plus: the invisible box of the game's old window terrarium removed (it held the two middle models 15 cm up). Only `FashionHouse.archive.xl` changed |
 | 0.9.30 | Claude | released, **floating, tags and headset confirmed in game** | 0.9.29 plus: tag list works and has its own page, modded headset gets its third-person version, sunk standing spot outside removed |
 | 0.9.31 | Claude | released, not yet tested in game | 0.9.30 plus: the sunk standing spot outside is closed while the map loads (new `FashionHouse_Street.reds`) |
-| 0.9.32 | Claude | released, not yet tested in game | 0.9.31 plus: 10 real poses for the mannequins, chosen on a new POSE page; facing angle is now a separate choice. Claude takes over Gemini's open tasks (user, 29 Dec) |
-| 0.9.33 | Claude | claimed | Posed models stand still and turn. Vases moved, coffee corner |
+| 0.9.32 | Claude | released, seen in game: poses work, model keeps moving, does not turn | 0.9.31 plus: 10 real poses for the mannequins, chosen on a new POSE page; facing angle is now a separate choice. Claude takes over Gemini's open tasks (user, 29 Dec) |
+| 0.9.33 | Claude | released, not yet tested in game | 0.9.32 plus: posed models should stand still and turn; vases in front of the pillars; coffee corner with a working machine |
 
 **Next free number: 0.9.34**

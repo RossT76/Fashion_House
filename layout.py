@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.28. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.33. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -13,6 +13,7 @@ BA=D+'furniture\\bathroom\\'
 M.update({'toilet':BA+'rich_toilet\\rich_toilet_a.mesh','seat':BA+'rich_toilet\\rich_toilet_a_seat.mesh','lid':BA+'rich_toilet\\rich_toilet_a_cover.mesh','shower':BA+'neokitsh_shower\\neokitsch_shower_a.mesh','tap':BA+'taps\\kitsch_tap_sink_b.mesh',
 'mirror':BA+'mirror\\mirror_a.mesh','rack':BA+'towel_rack\\towel_rack_b.mesh','towel':D+'textiles\\bathwear\\towel\\towel_a_hanging.mesh','basinl':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_left.mesh','basinr':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_right.mesh',
 'glass':K+'glass_wall_end_a_h200.mesh','tray':K+'shower_floor_a_middle_w100.mesh','panel1':K+'ceiling_light_l100_bb.mesh'})
+M.update({'counter':LR+'rich_asian_side_table\\rich_asian_side_table_b.mesh','mug':D+'dining_accessories\\tableware\\tableware_neokitsch\\tableware_neokitsch_a_mug_b.mesh'})
 HG=D+'textiles\\clothes\\clothes_hanging_'
 MA=D+'electronics\\attachments\\monitor_arm\\monitor_arm_'
 M.update({'mon_bracket':MA+'s.mesh','mon_post':MA+'g.mesh','mon_foot':MA+'l.mesh','keyboard':D+'electronics\\hardware\\keyboard\\keyboard_a.mesh','trim':K+'frame_door_single_aa.mesh','rail':'fashion_house\\props\\fh_clothes_rail.mesh','dome':'fashion_house\\props\\fh_dome_light.mesh',**{x+c:f'{HG}{n}\\clothes_hanging_{n}_{c}.mesh' for x,n in(('f','female'),('m','male')) for c in 'abcde'}})
@@ -75,7 +76,11 @@ P(g,'Desk_Keyboard','keyboard',DX-.22,14.75,F+.80,90,(1,1,1),'kitsch')   # the c
 for i,y in enumerate((11.95,16.05)): P(g,f'Pillar_Desk_{i+1}','pillar',NE-.15,y,F,-90)
 for i,y in enumerate((20.1,22.8)): P(g,f'Pillar_Back_{i+1}','pillar',E-.15,y,F,-90)
 P(g,'Back_Sofa_1','sofa2',E-.5,18.6,F,90); P(g,'Back_Sofa_2','sofa2',E-.5,21.75,F,90)
-P(g,'Vase_1','vase',E-.4,17.2,F); P(g,'Vase_2','vase',E-.4,24.6,F)
+for i,y in enumerate((20.4,23.1)): P(g,f'Vase_{i+1}','vase',E-.33,y,F+FU*max(0,(y-22.82)/3))   # in front of the two pillars (user, 29 Dec)
+# Coffee corner: a side table raised to 1 m, its closed back towards the room. The coffee action needs machine and mug at these exact places from where V stands
+# (0.511 m and 0.192 m ahead, 1.0 m up; the same in two working mods), see interactions/FashionHouse.json
+KY=24.75; KF=F+FU*(KY-22.82)/3; KX=E-.17; P(g,'Coffee_Counter','counter',E-.302,KY,KF,90,(.75,.9,1.25))
+for i,(dx,dy,a) in enumerate(((.10,.42,20),(.21,.50,75),(.09,.56,140))): P(g,f'Coffee_Cup_{i+1}','mug',E-dx-.06,KY+dy,KF+1.0,a)
 t=math.radians(35); sc=1.7
 # tablet lies face up, picture-top away from the room: turn -90, then tip -35 (yaw, pitch)
 for i in range(4):
@@ -125,7 +130,9 @@ P(g,'Basin_Mirror','mirror',IE,29.85,MZ,90,(2.1,1,.8),'default',0,90)
 # It has no foot of its own: Desk_Monitor_* above are the game's monitor arm parts. MX, MH = back of the screen, height of its middle.
 # Not the neo-kitsch monitor (computer_4): in game (0.9.26) its frame was missing and its screen stood sideways with the text turned.
 # Do not use ep1 computer_oa.ent: it looks the same but always shows Orbital Air's baggage retrieval
-X=[dict(name='Desk_Computer',data='base\\gameplay\\devices\\masters\\computers\\computer_1.ent',app='computer_computer_1',ref='$/fashion_house/desk_computer',pos=(MX,14.75,MH),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ComputerControllerPS'),
+X=[dict(name='Coffee_Machine',data='dlc\\dlc6_apart\\loc_dlc6_apart_cct_dtn\\quest\\entities\\dlc6_apart_cct_dtn_coffee_machine.ent',app='default',ref='$/fashion_house/coffee_machine',pos=(KX,KY,KF+1.002),yaw=180,pitch=0,scale=(1,1,1),kind='Entity Template'),
+   dict(name='Coffee_Mug',data='dlc\\dlc6_apart\\loc_dlc6_apart_cct_dtn\\quest\\entities\\dlc6_apart_cct_dtn_coffee_mug.ent',app='item_appearance_0',ref='$/fashion_house/coffee_mug',pos=(KX-.319,KY-.043,KF+1.002),yaw=82,pitch=0,scale=(1,1,1),kind='Entity Template'),
+   dict(name='Desk_Computer',data='base\\gameplay\\devices\\masters\\computers\\computer_1.ent',app='computer_computer_1',ref='$/fashion_house/desk_computer',pos=(MX,14.75,MH),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ComputerControllerPS'),
    dict(name='Bath_Mirror_Device',data='base\\gameplay\\devices\\mirrors\\smart_mirror.ent',app='default',ref='$/fashion_house/bathroom_mirror_device',pos=(MR,29.85,MZ),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
    dict(name='Bath_Mirror_Reflection',data='base\\items\\quest\\q000__misc\\q000_miror_plane.mesh',app='mirror_clear',ref='$/fashion_house/bathroom_mirror_mesh',pos=(MR+.004,29.85,MZ),yaw=-90,pitch=90,scale=(1.29,1.0,1),kind='Static Mesh'),
    # flushing toilet (our copy, see props_bathroom.py: the game's own put its seat 22 cm too far back here), tap with running water (its back plate is 5 cm behind its origin), shower with water.

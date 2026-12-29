@@ -230,6 +230,18 @@
 - Flat shoes and heels both stand properly on the floor (user's picture, 29 Dec 15:47)
 - Checked: scripts give the same known messages as before, a deliberate mistake is caught; the archive differs from 0.9.31 only by the two pose files
 
+## 0.9.33: posed models stand still and turn, coffee corner (29 Dec, built by Claude on 0.9.32, not yet tested in game)
+- **0.9.32 in game (user, 29 Dec 16:18):** poses work, so a plain `gameObject` is good enough as pose holder. But a posed model keeps moving, and neither facing nor turning in the preview works
+- **Likely cause of both:** while a model uses the holder, the game keeps driving it, whatever its time setting, and puts it back at the holder's angle
+- **Fix, moving:** `FHPosePlayer.Freeze` takes the model out of the holder and sets its time to 0.0 in the same moment, so it cannot leave the pose. Appearance Menu Mod freezes posed people the same way
+- **Fix, turning:** `FHPosePlayer.Face` turns only the drawn body (the `root` part) of the frozen model, for posed and NATURAL models alike. The old unfreeze-teleport-freeze turning (stages 10, 11) is gone. Window models get their angle from the holder
+- **Pose changes** came through more than a second late (log: hands still in the previous pose). The model now leaves the holder first and starts afresh, and is frozen 1.2 s after the last pose command
+- **Log:** `Pose preview:` (hands), `Turn: wanted= model= turned by=`
+- **Vases** moved in front of the two pillars (y 20.4 and 23.1)
+- **Coffee corner** in the showroom's north-east corner: `rich_asian_side_table_b` raised to 1.0 m, the Corpo Plaza apartment's coffee machine and mug (`dlc6_apart_cct_dtn_coffee_machine.ent`, `_coffee_mug.ent`, node refs `$/fashion_house/coffee_machine`, `coffee_mug`), three spare cups, collision box. Needs the free DLC apartments, part of the current game
+- **Coffee action:** Native Interactions Framework `interactions/coffee` in `interactions/FashionHouse.json`. Seen from where V stands, the machine must be 0.511 m ahead and the mug 0.192 m ahead and 0.05 m right, on a 1.0 m top (same in two working mods). Move counter, machine, mug and action together (`KX`, `KY` in `layout.py`). V drinks and gets the game's Energized effect
+- Checked: packed and read back (269 nodes; only the vases moved, seven pieces added), rendered outside the game, scripts give the same known messages as before. Blender file updated
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -322,7 +334,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.32: a real pose on one model first. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.33: posed model still and turning, then coffee machine. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

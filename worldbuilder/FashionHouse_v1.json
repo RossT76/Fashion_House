@@ -7990,8 +7990,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.32,
-            "y": 17.2,
+            "x": -2322.25,
+            "y": 20.4,
             "z": 12.84,
             "w": 0
           },
@@ -8024,8 +8024,8 @@
             "spawnData": "base\\environment\\decoration\\containers\\vases\\rich_vase_large\\rich_vase_large_a.mesh",
             "app": "default",
             "position": {
-              "x": -2322.32,
-              "y": 17.2,
+              "x": -2322.25,
+              "y": 20.4,
               "z": 12.84,
               "w": 0
             },
@@ -8063,9 +8063,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.32,
-            "y": 24.6,
-            "z": 12.84,
+            "x": -2322.25,
+            "y": 23.1,
+            "z": 12.84112,
             "w": 0
           },
           "hiddenByParent": false,
@@ -8097,14 +8097,306 @@
             "spawnData": "base\\environment\\decoration\\containers\\vases\\rich_vase_large\\rich_vase_large_a.mesh",
             "app": "default",
             "position": {
-              "x": -2322.32,
-              "y": 24.6,
-              "z": 12.84,
+              "x": -2322.25,
+              "y": 23.1,
+              "z": 12.84112,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
               "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.222,
+            "y": 24.75,
+            "z": 12.84772,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Coffee_Counter",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\furniture\\living_room\\rich_asian_side_table\\rich_asian_side_table_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.222,
+              "y": 24.75,
+              "z": 12.84772,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.9,
+              "z": 1.25
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.08,
+            "y": 25.17,
+            "z": 13.84772,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Coffee_Cup_1",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\dining_accessories\\tableware\\tableware_neokitsch\\tableware_neokitsch_a_mug_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.08,
+              "y": 25.17,
+              "z": 13.84772,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 20,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.19,
+            "y": 25.25,
+            "z": 13.84772,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Coffee_Cup_2",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\dining_accessories\\tableware\\tableware_neokitsch\\tableware_neokitsch_a_mug_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.19,
+              "y": 25.25,
+              "z": 13.84772,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 75,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.07,
+            "y": 25.31,
+            "z": 13.84772,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Coffee_Cup_3",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\dining_accessories\\tableware\\tableware_neokitsch\\tableware_neokitsch_a_mug_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.07,
+              "y": 25.31,
+              "z": 13.84772,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 140,
               "roll": 0
             },
             "scale": {
@@ -12719,6 +13011,162 @@
             "castRayTracedGlobalShadows": 1,
             "castRayTracedLocalShadows": 1,
             "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.09,
+            "y": 24.75,
+            "z": 13.849720000000001,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldDeviceNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Coffee_Machine",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": true,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Entity Template",
+            "modulePath": "entity/entityTemplate",
+            "spawnData": "dlc\\dlc6_apart\\loc_dlc6_apart_cct_dtn\\quest\\entities\\dlc6_apart_cct_dtn_coffee_machine.ent",
+            "app": "default",
+            "position": {
+              "x": -2322.09,
+              "y": 24.75,
+              "z": 13.849720000000001,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0.0,
+              "yaw": 180.0,
+              "roll": 0.0
+            },
+            "rotationRelative": false,
+            "primaryRange": 100,
+            "secondaryRange": 120,
+            "nodeRef": "$/fashion_house/coffee_machine",
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "deviceClassName": "GenericDeviceControllerPS",
+            "deviceConnections": [],
+            "persistent": false,
+            "controllerComponent": "",
+            "instanceDataChanges": {},
+            "defaultComponentData": {},
+            "componentOverridesByName": {},
+            "componentHelpers": {},
+            "previewed": true,
+            "showPositionMarker": false,
+            "showDoorsHelper": true,
+            "showSpeakerHelper": false,
+            "showSpeakerRangeSphere": false,
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.409,
+            "y": 24.707,
+            "z": 13.849720000000001,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldDeviceNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Coffee_Mug",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": true,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Entity Template",
+            "modulePath": "entity/entityTemplate",
+            "spawnData": "dlc\\dlc6_apart\\loc_dlc6_apart_cct_dtn\\quest\\entities\\dlc6_apart_cct_dtn_coffee_mug.ent",
+            "app": "item_appearance_0",
+            "position": {
+              "x": -2322.409,
+              "y": 24.707,
+              "z": 13.849720000000001,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0.0,
+              "yaw": 82.0,
+              "roll": 0.0
+            },
+            "rotationRelative": false,
+            "primaryRange": 100,
+            "secondaryRange": 120,
+            "nodeRef": "$/fashion_house/coffee_mug",
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "deviceClassName": "GenericDeviceControllerPS",
+            "deviceConnections": [],
+            "persistent": false,
+            "controllerComponent": "",
+            "instanceDataChanges": {},
+            "defaultComponentData": {},
+            "componentOverridesByName": {},
+            "componentHelpers": {},
+            "previewed": true,
+            "showPositionMarker": false,
+            "showDoorsHelper": true,
+            "showSpeakerHelper": false,
+            "showSpeakerRangeSphere": false,
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
           }
         },
         {

@@ -154,6 +154,7 @@ def main():
     add_box_collider("01_Collisions / FH_Desk_Chair_Back", (-2325.240, 14.637, 13.55), (0.28, 0.06, 0.5), 70.0)
     add_box_collider("01_Collisions / FH_Rail_1", (-2327.7, 25.36, 13.79), (0.69, 0.3, 0.95))
     add_box_collider("01_Collisions / FH_Rail_2", (-2325.2, 25.36, 13.79), (0.69, 0.3, 0.95))
+    add_box_collider("01_Collisions / FH_Coffee_Counter", (-2322.14, 24.75, 13.34), (0.22, 0.75, 0.5))
     add_box_collider("01_Collisions / FH_Rail_3", (-2326.6, 26.44, 13.8), (0.69, 0.3, 0.95))
     add_box_collider("01_Collisions / FH_Cabinet_1", (-2333.84, 11.21, 14.14), (0.68, 0.39, 1.3))
     add_box_collider("01_Collisions / FH_Cabinet_2", (-2330.64, 11.21, 14.14), (0.68, 0.39, 1.3))

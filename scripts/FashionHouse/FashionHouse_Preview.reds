@@ -44,11 +44,7 @@ public class FHPreviewDummyCallback extends DelayCallback {
 
   public func Call() -> Void {
     if IsDefined(this.m_sys) {
-      if this.m_stage == 10 || this.m_stage == 11 {
-        this.m_sys.RunDummyRotateStage(this.m_sessionToken, this.m_dummyToken, this.m_stage);
-      } else {
-        this.m_sys.RunDummyApplyStage(this.m_sessionToken, this.m_dummyToken, this.m_stage, this.m_attempt);
-      };
+      this.m_sys.RunDummyApplyStage(this.m_sessionToken, this.m_dummyToken, this.m_stage, this.m_attempt);
     };
   }
 }
@@ -84,7 +80,7 @@ public class FHPreviewSystem extends ScriptableSystem {
   private let m_draftPoseIndex: Int32;   // facing angle
   private let m_draftStanceIndex: Int32; // real pose, see FHPosePlayer
   private let m_poser: ref<FHPosePlayer>;
-  private let m_settledToken: Int32;     // equals m_dummyToken once the posed model is frozen
+  private let m_settledToken: Int32;     // equals m_dummyToken once the model is dressed and frozen
   private let m_draftEntries: array<ref<FHSlotEntry>>;
 
   public static func GetInstance(gi: GameInstance) -> ref<FHPreviewSystem> {
@@ -320,63 +316,14 @@ public class FHPreviewSystem extends ScriptableSystem {
     );
   }
 
-  // Turn the existing dummy in place (unfreeze -> Teleport -> verify yaw -> re-freeze; respawn only if Teleport ignored yaw)
+  // Turn the frozen dummy on the spot. Still being dressed: stage 6 uses the new angle
   private func TurnDummyInPlace() -> Void {
-    if !this.m_active || !this.m_dummySpawned {
+    if !this.m_active || !this.m_dummySpawned || this.m_settledToken != this.m_dummyToken {
       return;
     };
-    let gi = this.GetGameInstance();
-    let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
-    if this.m_draftStanceIndex > 0 {
-      // A posed model stays frozen while it is turned. Still being dressed: stage 6 uses the new angle
-      if IsDefined(npc) && this.m_settledToken == this.m_dummyToken {
-        this.PinDummy(npc);
-      };
-      return;
-    };
+    let npc = GameInstance.FindEntityByID(this.GetGameInstance(), this.m_dummyID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
-      npc.UnsetIndividualTimeDilation(n"None");
-      this.m_dummyToken += 1;
-      GameInstance.GetDelaySystem(gi).DelayCallback(
-        FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 10, 1),
-        0.05
-      );
-    } else {
-      this.SpawnPreviewDummy();
-    };
-  }
-
-  private func PinDummy(npc: ref<NPCPuppet>) -> Void {
-    FHSlotHelper.PinToFloor(npc, FHPreviewSystem.GetDummyPosition(), EulerAngles.ToQuat(this.MakeYawAngles(this.m_dummyYawDeg)), "preview");
-  }
-
-  public func RunDummyRotateStage(sessionToken: Int32, dummyToken: Int32, stage: Int32) -> Void {
-    if !this.m_active || this.m_sessionToken != sessionToken || !this.m_dummySpawned || this.m_dummyToken != dummyToken {
-      return;
-    };
-    let gi = this.GetGameInstance();
-    let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
-    if !IsDefined(npc) || !npc.IsAttached() {
-      return;
-    };
-    if stage == 10 {
-      let basePos = FHPreviewSystem.GetDummyPosition();
-      let nudgePos = Vector4(basePos.X, basePos.Y, basePos.Z + 0.002, 1.0);
-      GameInstance.GetTeleportationFacility(gi).Teleport(npc, nudgePos, this.MakeYawAngles(this.m_dummyYawDeg));
-      GameInstance.GetDelaySystem(gi).DelayCallback(
-        FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 11, 1),
-        0.15
-      );
-      return;
-    };
-    if stage == 11 {
-      let curYaw = npc.GetWorldYaw();
-      if AbsF(AngleDistance(curYaw, this.m_dummyYawDeg)) > 12.0 {
-        // Fallback if Teleport ignored yaw on this puppet
-        this.SpawnPreviewDummy();
-      } else {
-        npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
-      };
+      FHPosePlayer.Face(npc, this.m_dummyYawDeg);
     };
   }
 
@@ -494,12 +441,8 @@ public class FHPreviewSystem extends ScriptableSystem {
 
     let stance = FHPosePlayer.GetAnim(this.m_draftStanceIndex, this.m_draftIsMale);
     if stage == 4 && NotEquals(stance, n"None") {
-      if this.m_poser.IsHolding(npc, stance) {
-        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 0.20);
-      } else {
-        this.m_poser.Prepare(npc, FHPreviewSystem.GetDummyPosition(), EulerAngles.ToQuat(this.MakeYawAngles(this.m_dummyYawDeg)));
-        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 7, 1), 0.10);
-      };
+      this.m_poser.Prepare(npc, FHPreviewSystem.GetDummyPosition(), EulerAngles.ToQuat(this.MakeYawAngles(this.m_dummyYawDeg)));
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 7, 1), 0.10);
       return;
     };
 
@@ -518,14 +461,14 @@ public class FHPreviewSystem extends ScriptableSystem {
 
     if stage == 8 {
       this.m_poser.Repeat(npc);
-      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 0.50);
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 1.20);
       return;
     };
 
-    // Stage 6: posed and frozen, now set it exactly on the floor at the chosen angle
+    // Stage 6: dressed and frozen, now turn it to the chosen angle
     if stage == 6 {
       this.m_settledToken = dummyToken;
-      this.PinDummy(npc);
+      this.TurnDummyInPlace();
       return;
     };
 
@@ -540,11 +483,13 @@ public class FHPreviewSystem extends ScriptableSystem {
       for e in this.m_draftEntries {
         FHSlotHelper.LogParts(npc, e.itemStr);
       };
-      npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
       if NotEquals(stance, n"None") {
         this.m_poser.LogPose(npc, "preview");
-        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 6, 1), 0.10);
+        this.m_poser.Freeze(npc, n"FashionHousePreviewDummy");
+      } else {
+        npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
       };
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 6, 1), 0.10);
     };
   }
 

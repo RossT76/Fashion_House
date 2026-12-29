@@ -548,12 +548,8 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     let stance = FHPosePlayer.GetAnim(m.stanceIndex, m.isMale);
     if stage == 4 && NotEquals(stance, n"None") && IsDefined(m.poser) {
-      if m.poser.IsHolding(npc, stance) {
-        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 5), 0.20);
-      } else {
-        m.poser.Prepare(npc, this.GetMannequinPosition(index), this.GetMannequinOrientation(index));
-        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 7, 1), 0.15);
-      };
+      m.poser.Prepare(npc, this.GetMannequinPosition(index), this.GetMannequinOrientation(index));
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 7, 1), 0.15);
       return;
     };
 
@@ -572,7 +568,7 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     if stage == 8 {
       m.poser.Repeat(npc);
-      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 5), 0.80);
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 5), 1.20);
       return;
     };
 
@@ -597,7 +593,11 @@ public class FashionHouseSystem extends ScriptableSystem {
         FHSlotHelper.LogParts(npc, e.itemStr);
       };
       // Freeze completely motionless like a display mannequin
-      npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
+      if NotEquals(stance, n"None") && IsDefined(m.poser) {
+        m.poser.Freeze(npc, n"FashionHouseMannequin");
+      } else {
+        npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
+      };
       ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 6), 0.10);
       return;
     };
