@@ -50,5 +50,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.35 | Claude | released, seen in game: mouse works, zoom loses the model, pose still drops and is put back | 0.9.34 plus: drag, wheel and arrow keys turn, move and zoom the designer's preview |
 | 0.9.36 | Claude | withdrawn, do not use | Script errors; zip removed |
 | 0.9.37 | Claude | released, not yet tested in game | 0.9.35 plus: mannequins count as always in view, so poses should hold; preview zoom keeps the model framed; right drag moves it |
+| 0.9.38 | Claude | claimed | Every stance stays in the pose holder, motionless; no twisted legs when turning |
 
-**Next free number: 0.9.38**
+**Next free number: 0.9.39**
