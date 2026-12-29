@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.23. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.24. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -118,8 +118,9 @@ TX=(SG+IE)/2                          # toilet: centred between the shower glass
 # two closed ends make a whole sink; the l100 piece is an open-ended middle section
 P(g,'Basin_L','basinl',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.85,F+.88,90,(.88,.6,1)); MZ=F+1.70; MR=IE-.045                 # working mirror: frame, then the game's mirror device and reflection just in front of the frame's own dark glass (0.035 out)
 P(g,'Basin_Mirror','mirror',IE,29.85,MZ,90,(2.1,1,.8),'default',0,90)
-# Neo-kitsch widescreen computer (needs Phantom Liberty). Its origin is 0.4 m above its foot and its screen faces its own -X, so yaw 180 faces the chair
-X=[dict(name='Desk_Computer',data='ep1\\gameplay\\devices\\masters\\computers\\computer_oa.ent',app='computer_ep1_oa_neokitsch_21x9',ref='$/fashion_house/desk_computer',pos=(DX-.50,14.75,F+.80+.40),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ComputerControllerPS'),
+# The game's standard computer in its neo-kitsch monitor (computer_4). Its origin is at its foot and its screen faces its own -X, so yaw 180 faces the chair.
+# Do not use ep1 computer_oa.ent: it looks the same but always shows Orbital Air's baggage retrieval
+X=[dict(name='Desk_Computer',data='base\\gameplay\\devices\\masters\\computers\\computer_1.ent',app='computer_computer_4',ref='$/fashion_house/desk_computer',pos=(DX-.50,14.75,F+.80),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ComputerControllerPS'),
    dict(name='Bath_Mirror_Device',data='base\\gameplay\\devices\\mirrors\\smart_mirror.ent',app='default',ref='$/fashion_house/bathroom_mirror_device',pos=(MR,29.85,MZ),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
    dict(name='Bath_Mirror_Reflection',data='base\\items\\quest\\q000__misc\\q000_miror_plane.mesh',app='mirror_clear',ref='$/fashion_house/bathroom_mirror_mesh',pos=(MR+.004,29.85,MZ),yaw=-90,pitch=90,scale=(1.29,1.0,1),kind='Static Mesh'),
    # flushing toilet (same model as before), tap with running water (its back plate is 5 cm behind its origin), shower with water.
