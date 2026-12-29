@@ -29,6 +29,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.18 | Gemini | released | Switch `AddItemToSlot` to 3-arg call (matching NPC Outfit Manager, `isCached=false`) + add Stage 2/3 `FTLog` diagnostics to verify slot count, `GiveItem`, `AddItemToSlot`, and `GetItemInSlot` |
 | 0.9.19 | Claude | released, not yet tested in game | Mannequin files: put back the Male/Female and Average tags that were stripped when the mannequins were made (likely reason clothes attach but are not drawn) + log the gender and garment appearance. Built on 0.9.18 |
 | 0.9.20 | Claude | released, not yet tested in game | Bathroom door: kit door trim on both sides to close the gap round the frame. Clothes rails dark brown. Built on 0.9.19 |
-| 0.9.21 | Claude | in progress | Clothes not attaching: gender on the mannequin records, no longer crowd, and wait for each garment to load instead of removing it after 0.3 s |
+| 0.9.21 | Claude | released, not yet tested in game | Clothes not attaching: `genders` list on both mannequin records, no longer crowd, and both dressing routines now wait up to 10 s for garments instead of removing them after 0.3 s. More log fields. Built on 0.9.20; mannequin archive unchanged |
 
 **Next free number: 0.9.22**

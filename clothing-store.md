@@ -130,6 +130,17 @@
 - **Building without `pack.py` leaves the rails out.** To change the colour: `colorScale` in `props_rail.py`
 - Checked: packed and read back (257 nodes: two trims added, three rails changed, nothing else), door rendered outside the game
 
+## 0.9.21: clothes not attaching, second try (29 Dec, built by Claude on 0.9.20, not yet tested in game)
+- **Checked in the game's own files (REDmod tweaks, unpacked `.ent` files):**
+  - `Character` records have no `gender` field, so `gender: Gender.Female` would do nothing. Gender is in a `genders` list (`GenderEntity`: `initial`, `gender`, `entity`). The game's NPC copies of V (`Character.q110_tpp_female_v` / `_male_v`) use it. Judy has none, so `gender=None` may be normal for NPCs
+  - The mannequin `.ent` is not missing anything: `AttachmentSlots`, `Item_Attachment_Slot` (44 slots) and `Inventory` are there as in `judy.ent` and `player_wa_tpp.ent`. No new `.ent` needed
+  - `isCrowd: true` is confirmed on the parent records. Nothing found that says crowds refuse clothes, but it is switched off anyway, as the game does for `Character.HobotownHomelessWoman`
+- **Changed:** `genders`, `isCrowd: false`, `priority: Regular`, `items: []` on both records. Preview and window dressing no longer remove and re-add after 0.3 s; the model stays unfrozen until every garment arrives, for up to 10 s, then freezes
+- **Log:** Stage2 adds `vGender` (V, for comparison), `crowd`, `can` (`CanPlaceItemInSlot`), `loading` (`IsSlotSpawningItem`). Stage3 adds `try` and `loading`
+- **Reading it:** `loading=true` then `attached=true` = the old retry was probably cancelling it. `loading=false attached=false` from the start = the game drops the item; next step is the same test on a stock NPC. `attached=true` but bare = look at `garment=`
+- Several changes went in together, so a success will not show which one did it
+- Compiled with redscript 0.5.31 (patched to read the current script bundle, which has one more header table) against the game's scripts plus EquipmentEx, Virtual Atelier, Codeware, ArchiveXL, TweakXL and RedFileSystem: no errors in Fashion House files
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -222,7 +233,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.16: floor opening, person outside the window, chrome and gold, shower, toilet, tap, chair, mirror, rails, designer preview, outfits saved after a restart, both doors
+- Test 0.9.21: clothes on the designer's model first. Then bathroom door trim, brown rails, floor opening, person outside the window, chrome and gold, shower, toilet, tap, chair, mirror, rails, designer preview, outfits saved after a restart, both doors
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager
