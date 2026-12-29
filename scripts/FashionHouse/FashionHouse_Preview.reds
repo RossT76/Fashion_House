@@ -448,6 +448,10 @@ public class FHPreviewSystem extends ScriptableSystem {
 
     let stance = FHPosePlayer.GetAnim(this.m_draftStanceIndex, this.m_draftIsMale);
     if stage == 4 && NotEquals(stance, n"None") {
+      if this.m_poser.IsHolding(npc, stance) {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 5, 1), 0.20);
+        return;
+      };
       this.m_poser.Prepare(npc, FHPreviewSystem.GetDummyPosition(), EulerAngles.ToQuat(this.MakeYawAngles(this.m_dummyYawDeg)));
       ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 7, 1), 0.10);
       return;
@@ -585,7 +589,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     this.SpawnPreviewDummy();
   }
 
-  // Choose a real pose. Back to NATURAL needs a fresh model
+  // Choose a pose
   public func DraftSetStance(stanceIndex: Int32) -> Void {
     let next = FHPosePlayer.Clamp(stanceIndex);
     if !this.m_active || next == this.m_draftStanceIndex {
@@ -594,7 +598,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     this.m_draftStanceIndex = next;
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
-    if next == 0 || !IsDefined(npc) || !npc.IsAttached() {
+    if !IsDefined(npc) || !npc.IsAttached() {
       this.SpawnPreviewDummy();
       return;
     };

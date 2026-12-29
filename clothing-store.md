@@ -270,6 +270,15 @@
 - **Mouse:** left drag turns, right (or middle) drag moves the model in the picture, wheel zooms. Arrow keys as before. RESET VIEW puts everything back
 - Checked: scripts give the same known messages as before; the framing was worked out for four zoom levels; only four script files changed
 
+## 0.9.38: every stance stays in the holder, motionless (29 Dec, built by Claude on 0.9.37, not yet tested in game)
+- **0.9.37 in game (user, 29 Dec 18:54 and 18:57):** turning a NATURAL model with the mouse crossed its legs. Posed window models look good
+- **Twisted legs:** NATURAL was the only stance outside the pose holder, so the game's foot planting still worked on it: the body turned, the feet stayed. NATURAL is now a pose like the others (`fh_natural`)
+- **Dropped poses:** the log shows 0.9.37 still dropped one 12 s after Apply, so "always in view" was not enough. After it was put back in the holder (17:51:53) no more drops were logged. So the model now always stays in the holder; `Freeze` no longer takes it out
+- **No movement:** `build_pose_anims.py` makes motionless copies of three standing animations for women and men (`archive_build/props/fh_woman_*.anims`, `fh_man_*.anims`): each movement key gets the value of the first. The photo mode poses are single pictures already
+- **Faster:** changing a garment no longer makes the model take its pose again
+- **Animation file format:** movement keys are 10 bytes (time, bone + kind + sign, three packed values), then 16-byte raw keys, 16-byte constant keys (bone first), 8-byte weights
+- Checked: the six files read back motionless and drawn as skeletons, feet on the floor; the archive differs only by the pose files; scripts give the same known messages as before
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -362,7 +371,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.37: preview zoom and moving the model, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.38: turning a NATURAL model, then pose kept on leaving the shop, preview zoom and moving. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

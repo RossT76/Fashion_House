@@ -27,7 +27,8 @@ public class FHPosePlayer extends IScriptable {
     GameObject.ToggleForcedVisibilityInAnimSystemEvent(npc, n"FashionHouse", true);
   }
 
-  // Pose 0 is the model's normal stance and uses none of this
+  // Pose 0 is the model's normal stance. It uses the holder too: without it the game keeps the feet planted when the
+  // body is turned, which crossed the legs (0.9.37)
   public static func GetCount() -> Int32 { return 11; }
 
   public static func GetName(pose: Int32) -> String {
@@ -50,8 +51,8 @@ public class FHPosePlayer extends IScriptable {
   public static func GetAnim(pose: Int32, isMale: Bool) -> CName {
     switch pose {
       case 1: return n"idle_stand_01";
-      case 2: return n"stand__rh_on_hip__01";
-      case 3: return n"stand__2h_on_hip__01";
+      case 2: return n"fh_hand_on_hip";
+      case 3: return n"fh_hands_on_hips";
       case 4: return isMale ? n"idle_stand_03" : n"idle_stand_05";
       case 5: return isMale ? n"idle_stand_04" : n"idle_stand_06";
       case 6: return n"idle_stand_08";
@@ -60,11 +61,16 @@ public class FHPosePlayer extends IScriptable {
       case 9: return n"idle_posing_02";
       case 10: return isMale ? n"idle_stand_06" : n"idle_stand_04";
     };
-    return n"None";
+    return n"fh_natural";
   }
 
   public static func Clamp(pose: Int32) -> Int32 {
     return (pose < 0 || pose >= FHPosePlayer.GetCount()) ? 0 : pose;
+  }
+
+  // The model already stands in this pose, for example when only a garment changes
+  public func IsHolding(npc: ref<NPCPuppet>, anim: CName) -> Bool {
+    return Equals(this.m_anim, anim) && GameInstance.GetWorkspotSystem(npc.GetGame()).IsActorInWorkspot(npc);
   }
 
   // Step 1: put the invisible pose holder on the spot, unless it is there already
@@ -112,14 +118,9 @@ public class FHPosePlayer extends IScriptable {
     GameInstance.GetWorkspotSystem(npc.GetGame()).SendJumpToAnimEnt(npc, this.m_anim, true);
   }
 
-  // Step 4: hold still. While the model uses the holder, the game keeps moving it, frozen or not (0.9.32).
-  // So it leaves the holder and is stopped completely in the same moment, before it can change its pose
-  // stayInHolder: second choice, after a dropped pose. It cannot drop that way, but may move a little
-  public func Freeze(npc: ref<NPCPuppet>, reason: CName, opt stayInHolder: Bool) -> Void {
-    let ws = GameInstance.GetWorkspotSystem(npc.GetGame());
-    if !stayInHolder && ws.IsActorInWorkspot(npc) {
-      ws.StopInDevice(npc);
-    };
+  // Step 4: hold still. The model stays in the holder for good. 0.9.33 to 0.9.37 took it out at this moment, and the
+  // pose was then lost whenever the game started the body afresh. The poses themselves have no movement in them
+  public func Freeze(npc: ref<NPCPuppet>, reason: CName) -> Void {
     npc.SetIndividualTimeDilation(reason, 0.0);
   }
 

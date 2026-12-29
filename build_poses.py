@@ -3,10 +3,10 @@ Usage: python build_poses.py <any base game .workspot as WolvenKit json> <a smal
 The list of names in scripts/FashionHouse/FashionHouse_Poses.reds must match POSES."""
 import copy,json,os,shutil,subprocess,sys
 WS,ENT,WK,T=sys.argv[1:5]; H=os.path.dirname(os.path.abspath(__file__))
-G='base\\animations\\npc\\generic_characters\\'
-def sets(s): return ['base\\animations\\ui\\photomode\\photomode__%s__idle.anims'%s]+[G+'%s_average\\interactive_scene\\generic_%s_average__stand__%s__01.anims'%(s,s,p) for p in('rh_on_hip','2h_on_hip')]
-RIGS={'base\\characters\\base_entities\\woman_base\\woman_base.rig':sets('female'),'base\\characters\\base_entities\\man_base\\man_base.rig':sets('male')}
-POSES=['idle_stand_01','stand__rh_on_hip__01','stand__2h_on_hip__01','idle_stand_03','idle_stand_04','idle_stand_05','idle_stand_06','idle_stand_08','idle_stand_09','idle_posing_01','idle_posing_02']
+# photo mode poses are the game's own files; the other three are our motionless copies (build_pose_anims.py)
+def sets(s,g): return ['base\\animations\\ui\\photomode\\photomode__%s__idle.anims'%s]+['fashion_house\\props\\fh_%s_%s.anims'%(g,p) for p in('natural','hand_on_hip','hands_on_hips')]
+RIGS={'base\\characters\\base_entities\\woman_base\\woman_base.rig':sets('female','woman'),'base\\characters\\base_entities\\man_base\\man_base.rig':sets('male','man')}
+POSES=['fh_natural','fh_hand_on_hip','fh_hands_on_hips','idle_stand_01','idle_stand_03','idle_stand_04','idle_stand_05','idle_stand_06','idle_stand_08','idle_stand_09','idle_posing_01','idle_posing_02']
 cn=lambda s:{'$type':'CName','$storage':'string','$value':s}
 ref=lambda p,f:{'DepotPath':{'$type':'ResourcePath','$storage':'string','$value':p},'Flags':f}
 def fnv(a):   # any unique number, 0 may be read as 'no animations'

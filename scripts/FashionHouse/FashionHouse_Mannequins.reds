@@ -356,7 +356,7 @@ public class FashionHouseSystem extends ScriptableSystem {
         let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
         if IsDefined(npc) && npc.IsAttached() {
           FHSlotHelper.PinToFloor(npc, this.GetMannequinPosition(i), this.GetMannequinOrientation(i), s"window \(i + 1)");
-          if m.stanceIndex > 0 && IsDefined(m.poser) && m.poseRepairs < 3 && m.poser.HasDropped(npc) {
+          if IsDefined(m.poser) && m.poseRepairs < 3 && m.poser.HasDropped(npc) {
             m.poseRepairs += 1;
             m.poser.LogPose(npc, s"window \(i + 1) DROPPED, putting it back (\(m.poseRepairs))");
             npc.UnsetIndividualTimeDilation(n"None");
@@ -558,6 +558,10 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     let stance = FHPosePlayer.GetAnim(m.stanceIndex, m.isMale);
     if stage == 4 && NotEquals(stance, n"None") && IsDefined(m.poser) {
+      if m.poser.IsHolding(npc, stance) {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 5), 0.20);
+        return;
+      };
       m.poser.Prepare(npc, this.GetMannequinPosition(index), this.GetMannequinOrientation(index));
       ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 7, 1), 0.15);
       return;
@@ -604,7 +608,7 @@ public class FashionHouseSystem extends ScriptableSystem {
       };
       // Freeze completely motionless like a display mannequin
       if NotEquals(stance, n"None") && IsDefined(m.poser) {
-        m.poser.Freeze(npc, n"FashionHouseMannequin", m.poseRepairs > 0);
+        m.poser.Freeze(npc, n"FashionHouseMannequin");
       } else {
         npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
       };
