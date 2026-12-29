@@ -328,6 +328,17 @@ streaming:
           type: worldEntityProxyMeshNode
         - index: 158
           type: worldEntityProxyMeshNode
+        - index: 929   # invisible collision of the old window terrarium. Actors 15, 16 are the window floor itself: keep
+          type: worldCookedCollisionNode
+          expectedActors: 33
+          actorDeletions: [2, 3, 4, 27, 28, 29, 30, 31, 32]
+    - path: base\worlds\03_night_city\_compiled\default\exterior_-5_0_0_3.streamingsector
+      expectedNodes: 1341
+      nodeDeletions:
+        - index: 1287   # the rest of it. Its lid (top z 13.567) held the two middle models 15 cm above the window floor (z 13.42)
+          type: worldCookedCollisionNode
+          expectedActors: 93
+          actorDeletions: [82, 83, 84, 85, 86, 87, 88, 89]
     - path: base\worlds\03_night_city\_compiled\default\exterior_-3_0_0_4.streamingsector
       expectedNodes: 430
       nodeDeletions:
