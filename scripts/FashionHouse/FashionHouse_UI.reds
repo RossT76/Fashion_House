@@ -445,7 +445,8 @@ public class FashionHousePopup extends InGamePopup {
 
   // Mouse and arrow keys on the preview
   private let m_overStage: Bool;      // the pointer is over the model's half of the screen
-  private let m_dragging: Bool;
+  private let m_dragging: Bool;       // left button: turn
+  private let m_moving: Bool;         // right or middle button: move
   private let m_dragLogged: Bool;
   private let m_wheelAxis: Bool;      // the wheel reports as movement, so ignore it as a key
   private let m_keyTurn: Float;       // -1, 0 or 1 while an arrow key is held
@@ -568,7 +569,7 @@ public class FashionHousePopup extends InGamePopup {
     hint.SetAnchor(inkEAnchor.BottomCenter);
     hint.SetAnchorPoint(Vector2(0.5, 1.0));
     hint.SetMargin(inkMargin(0.0, 0.0, 0.0, 164.0));
-    hint.SetText("DRAG: TURN, UP / DOWN     WHEEL: ZOOM     ARROW KEYS: TURN, UP / DOWN");
+    hint.SetText("LEFT DRAG: TURN     RIGHT DRAG: MOVE     WHEEL: ZOOM     ARROW KEYS: TURN, UP / DOWN");
     hint.Reparent(stageFrame);
 
     // Bottom Turntable Bar inside Left Stage
@@ -697,6 +698,7 @@ public class FashionHousePopup extends InGamePopup {
 
   private func StopPreviewInput() -> Void {
     this.m_dragging = false;
+    this.m_moving = false;
     this.m_keyTurn = 0.0;
     this.m_keyLift = 0.0;
     if this.m_inputOn {
@@ -727,6 +729,10 @@ public class FashionHousePopup extends InGamePopup {
 
     if Equals(key, EInputKey.IK_LeftMouse) {
       this.m_dragging = down && this.m_overStage;
+      return;
+    };
+    if Equals(key, EInputKey.IK_RightMouse) || Equals(key, EInputKey.IK_MiddleMouse) {
+      this.m_moving = down && this.m_overStage;
       return;
     };
     if Equals(key, EInputKey.IK_MouseWheelUp) || Equals(key, EInputKey.IK_MouseWheelDown) {
@@ -787,6 +793,14 @@ public class FashionHousePopup extends InGamePopup {
       };
       return;
     };
+    if this.m_moving {
+      if Equals(key, EInputKey.IK_MouseX) {
+        this.m_prev.MovePreview(value, 0.0);
+      } else if Equals(key, EInputKey.IK_MouseY) {
+        this.m_prev.MovePreview(0.0, value);
+      };
+      return;
+    };
     if !this.m_dragging {
       return;
     };
@@ -797,9 +811,6 @@ public class FashionHousePopup extends InGamePopup {
       };
       // The side facing you follows the mouse
       this.m_prev.RotatePreview(ClampF(value * 0.35, -45.0, 45.0));
-    } else if Equals(key, EInputKey.IK_MouseY) {
-      // Slower when zoomed in
-      this.m_prev.LiftPreview(ClampF(value * 0.00006 * this.m_prev.GetFOV(), -0.3, 0.3));
     };
   }
 

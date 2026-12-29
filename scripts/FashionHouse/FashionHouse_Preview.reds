@@ -74,6 +74,7 @@ public class FHPreviewSystem extends ScriptableSystem {
   private let m_camComp: wref<CameraComponent>;
   private let m_camFov: Float;
   private let m_camLift: Float;     // view moved up or down by the mouse or arrow keys, metres
+  private let m_camSide: Float;     // how far left of the middle of the screen the model stands, in half screen heights
   private let m_camHome: Vector4;   // the camera part's own place
 
   // Isolated Draft State (never touches live window mannequins until CommitDraftToWindow)
@@ -238,7 +239,8 @@ public class FHPreviewSystem extends ScriptableSystem {
         this.m_camComp = cam;
         this.m_camHome = cam.GetLocalPosition();
         this.m_camLift = 0.0;
-        cam.SetFOV(this.m_camFov);
+        this.m_camSide = this.GetDefaultSide();
+        this.ApplyView();
         cam.Activate(0.0, false);
         return;
       };
@@ -669,10 +671,8 @@ public class FHPreviewSystem extends ScriptableSystem {
     this.m_dummyYawDeg = this.NormalizeYaw(FHPreviewSystem.GetDummyBaseYaw() + this.GetPoseRelativeYaw(this.m_draftPoseIndex));
     this.m_camFov = FHPreviewSystem.GetDefaultFOV();
     this.m_camLift = 0.0;
-    this.ApplyLift();
-    if IsDefined(this.m_camComp) {
-      this.m_camComp.SetFOV(this.m_camFov);
-    };
+    this.m_camSide = this.GetDefaultSide();
+    this.ApplyView();
     this.TurnDummyInPlace();
   }
 
@@ -682,19 +682,41 @@ public class FHPreviewSystem extends ScriptableSystem {
       return;
     };
     this.m_camLift = ClampF(this.m_camLift + delta, -1.0, 0.9);
-    this.ApplyLift();
+    this.ApplyView();
   }
 
-  private func ApplyLift() -> Void {
+  // The model stands to the left of the camera's middle, because the menu covers the right half. Zooming only narrows
+  // the view, which pushed the model out at the side. So the camera also moves sideways: the model keeps its place
+  private func ApplyView() -> Void {
     if IsDefined(this.m_camComp) {
       let p = this.m_camHome;
+      p.X += this.m_camSide * this.GetHalfHeight(this.m_camFov) - this.GetSideDistance();
       p.Z += this.m_camLift;
       this.m_camComp.SetLocalPosition(p);
+      this.m_camComp.SetFOV(this.m_camFov);
     };
   }
 
-  public func GetFOV() -> Float {
-    return this.m_camFov;
+  // Half of what the camera sees from top to bottom, at the model, in metres
+  private func GetHalfHeight(fov: Float) -> Float {
+    return (FHPreviewSystem.GetDummyPosition().Y - FHPreviewSystem.GetCameraPosition().Y) * TanF(Deg2Rad(fov * 0.5));
+  }
+
+  private func GetSideDistance() -> Float {
+    return FHPreviewSystem.GetCameraPosition().X - FHPreviewSystem.GetDummyPosition().X;
+  }
+
+  private func GetDefaultSide() -> Float {
+    return this.GetSideDistance() / this.GetHalfHeight(FHPreviewSystem.GetDefaultFOV());
+  }
+
+  // Moves the model in the picture with the mouse: right and down are positive, in mouse steps
+  public func MovePreview(right: Float, down: Float) -> Void {
+    if !this.m_active {
+      return;
+    };
+    this.m_camSide = ClampF(this.m_camSide - right / 720.0, 0.25, 1.6);
+    this.LiftPreview(down / 720.0 * this.GetHalfHeight(this.m_camFov));
   }
 
   public func ZoomPreview(fovDelta: Float) -> Void {
@@ -702,10 +724,9 @@ public class FHPreviewSystem extends ScriptableSystem {
       return;
     };
     // Lower FOV = zoom in, higher FOV = zoom out
-    this.m_camFov = ClampF(this.m_camFov - fovDelta, 18.0, 65.0);
-    if IsDefined(this.m_camComp) {
-      this.m_camComp.SetFOV(this.m_camFov);
-    };
+    // Smaller steps when zoomed in, so it feels even
+    this.m_camFov = ClampF(this.m_camFov * (1.0 - fovDelta / 35.0), 9.0, 50.0);
+    this.ApplyView();
   }
 
   public func CommitDraftToWindow() -> Void {

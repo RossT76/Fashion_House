@@ -22,6 +22,9 @@ public class FHPosePlayer extends IScriptable {
     if IsDefined(senses) {
       senses.Toggle(false);
     };
+    // The game stops working out the body of people who are out of view, and starts it afresh when they come back.
+    // A frozen model then stands in its normal stance again (0.9.35: seen on leaving the shop). So: always in view
+    GameObject.ToggleForcedVisibilityInAnimSystemEvent(npc, n"FashionHouse", true);
   }
 
   // Pose 0 is the model's normal stance and uses none of this
@@ -111,9 +114,10 @@ public class FHPosePlayer extends IScriptable {
 
   // Step 4: hold still. While the model uses the holder, the game keeps moving it, frozen or not (0.9.32).
   // So it leaves the holder and is stopped completely in the same moment, before it can change its pose
-  public func Freeze(npc: ref<NPCPuppet>, reason: CName) -> Void {
+  // stayInHolder: second choice, after a dropped pose. It cannot drop that way, but may move a little
+  public func Freeze(npc: ref<NPCPuppet>, reason: CName, opt stayInHolder: Bool) -> Void {
     let ws = GameInstance.GetWorkspotSystem(npc.GetGame());
-    if ws.IsActorInWorkspot(npc) {
+    if !stayInHolder && ws.IsActorInWorkspot(npc) {
       ws.StopInDevice(npc);
     };
     npc.SetIndividualTimeDilation(reason, 0.0);
