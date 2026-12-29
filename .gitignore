@@ -12,10 +12,10 @@ __pycache__/
 *.blend@
 
 # Release zips are shared from 0.9.4 on; older ones stay on the PC only
-release/FashionHouse_v0.[0-8]*.zip
-release/FashionHouse_v0.9.[0-3].zip
-release/FashionHouse_Mannequins_v1.zip
-release/FashionHouse_Phase0_*.zip
+release/RT-FashionHouse_v0.[0-8]*.zip
+release/RT-FashionHouse_v0.9.[0-3].zip
+release/RT-FashionHouse_Mannequins_v1.zip
+release/RT-FashionHouse_Phase0_*.zip
 
 # OS junk
 Thumbs.db

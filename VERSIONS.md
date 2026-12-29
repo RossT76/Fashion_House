@@ -7,6 +7,8 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 3. When done, `git pull` again, build from the combined code, put the zip in `release/`, set the status to "released", commit and push.
 4. Never replace a zip that is already in `release/`. Any change, however small, gets a new number.
 
+**Zip names start with `RT-` (user, 29 Dec):** `RT-FashionHouse_v0.9.33.zip` and so on, so all the user's own mods sit together in Vortex. The older zips in `release` were renamed too, contents unchanged; notes written before then use the names without `RT-`.
+
 **One folder for zips (user, 29 Dec):** every release zip goes in `release` and nowhere else, not in `backups`. Whoever builds a version also brings the PC's copy up to date in the same session, so the zip is in `release` on the PC before the user is told about it.
 
 | Version | By | Status | What changed |
