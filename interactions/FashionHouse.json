@@ -167,12 +167,12 @@
    "name": "Bathroom_Mirror",
    "modulePath": "interactions/mirror",
    "worldIconRange": 2.5,
-   "interactionAngle": 50,
+   "interactionAngle": 25,
    "interactionRange": 1.5,
    "worldIconPosition": {
     "x": -2321.985,
     "y": 29.85,
-    "z": 14.44,
+    "z": 14.75,
     "w": 1
    },
    "workspotPosition": {

@@ -157,6 +157,12 @@
 - **Computer:** `ep1\gameplay\devices\masters\computers\computer_oa.ent`, appearance `computer_ep1_oa_neokitsch_21x9`, `ComputerControllerPS`, node ref `$/fashion_house/desk_computer`. **Needs Phantom Liberty.** Its screen faces its own -X; origin 0.4 m above its foot. No files or messages on it yet. Keyboard is decoration (`keyboard_a`, `kitsch`)
 - Checked: packed and read back (259 nodes, 5 devices), scripts compile with no new kinds of error, rendered outside the game
 
+## 0.9.24: standard computer, darker rails, tap prompt (29 Dec, built by Claude on 0.9.23, not yet tested in game)
+- **0.9.23 in game (user, 29 Dec 12:04):** bathroom door trim fits, no gap. Shop door and window edge look right. The computer showed Orbital Air's baggage retrieval
+- **Computer:** now `base\gameplay\devices\masters\computers\computer_1.ent`, appearance `computer_computer_4`: the same neo-kitsch monitor with the standard screen (`computer_21_9.inkwidget`, `ComputerUIPresets.DefaultPreset`). No longer needs Phantom Liberty. Origin is at its foot. Lesson: check a device's `WorldWidgetComponent` and `stylePreset`, not only its class
+- **Rails:** `colorScale` `7835cc_69039f` (0.10, 0.06, 0.02), about half as bright and less red
+- **Tap prompt was hidden by the mirror's.** Mirror prompt now needs V to look within 25 degrees (was 50) of a point higher on the mirror (z 14.75). Look down for the tap
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay

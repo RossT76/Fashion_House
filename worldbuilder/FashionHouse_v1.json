@@ -12507,7 +12507,7 @@
           "pos": {
             "x": -2327.55,
             "y": 14.75,
-            "z": 14.040000000000001,
+            "z": 13.64,
             "w": 0
           },
           "hiddenByParent": false,
@@ -12536,12 +12536,12 @@
           "spawnable": {
             "dataType": "Device",
             "modulePath": "entity/device",
-            "spawnData": "ep1\\gameplay\\devices\\masters\\computers\\computer_oa.ent",
-            "app": "computer_ep1_oa_neokitsch_21x9",
+            "spawnData": "base\\gameplay\\devices\\masters\\computers\\computer_1.ent",
+            "app": "computer_computer_4",
             "position": {
               "x": -2327.55,
               "y": 14.75,
-              "z": 14.040000000000001,
+              "z": 13.64,
               "w": 0
             },
             "rotation": {
