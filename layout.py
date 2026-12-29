@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.27. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.28. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -14,7 +14,8 @@ M.update({'toilet':BA+'rich_toilet\\rich_toilet_a.mesh','seat':BA+'rich_toilet\\
 'mirror':BA+'mirror\\mirror_a.mesh','rack':BA+'towel_rack\\towel_rack_b.mesh','towel':D+'textiles\\bathwear\\towel\\towel_a_hanging.mesh','basinl':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_left.mesh','basinr':'base\\environment\\architecture\\common\\int\\int_mlt_office_bathroom_a\\int_mlt_office_bathroom_sink_a_right.mesh',
 'glass':K+'glass_wall_end_a_h200.mesh','tray':K+'shower_floor_a_middle_w100.mesh','panel1':K+'ceiling_light_l100_bb.mesh'})
 HG=D+'textiles\\clothes\\clothes_hanging_'
-M.update({'keyboard':D+'electronics\\hardware\\keyboard\\keyboard_a.mesh','trim':K+'frame_door_single_aa.mesh','rail':'fashion_house\\props\\fh_clothes_rail.mesh','dome':'fashion_house\\props\\fh_dome_light.mesh',**{x+c:f'{HG}{n}\\clothes_hanging_{n}_{c}.mesh' for x,n in(('f','female'),('m','male')) for c in 'abcde'}})
+MA=D+'electronics\\attachments\\monitor_arm\\monitor_arm_'
+M.update({'mon_bracket':MA+'s.mesh','mon_post':MA+'g.mesh','mon_foot':MA+'l.mesh','keyboard':D+'electronics\\hardware\\keyboard\\keyboard_a.mesh','trim':K+'frame_door_single_aa.mesh','rail':'fashion_house\\props\\fh_clothes_rail.mesh','dome':'fashion_house\\props\\fh_dome_light.mesh',**{x+c:f'{HG}{n}\\clothes_hanging_{n}_{c}.mesh' for x,n in(('f','female'),('m','male')) for c in 'abcde'}})
 F,C=12.84,16.84                       # floor, ceiling
 W,E,NE=-2336.92,-2321.92,-2324.92     # west edge, back wall, notch (gate shop) wall
 S,NS,N=10.82,16.82,25.82              # south wall, notch north side, line between showroom and fitting room
@@ -68,6 +69,8 @@ P(g,'Podium_End','floor2',POD,NW,13.42,0,(1,(NW-25.29)/3,1),'black_marble')
 g='20_Showroom'
 for i,x in enumerate((-2333.84,-2330.64,-2327.44)): P(g,f'Cabinet_{i+1}','cab',x,11.23,F)
 DX=-2327.05; P(g,'Desk','desk',DX,14.3,F,0); P(g,'Desk_Chair','chair',-2325.55,14.75,F,70)   # room for V to stand up between chair and desk (0.9 m), turned 20 degrees
+MX,MH=DX-.46,F+.80+.33             # monitor: 12 cm clear of the desk top
+P(g,'Desk_Monitor_Bracket','mon_bracket',MX-.055,14.75,MH,180); P(g,'Desk_Monitor_Post','mon_post',MX-.10,14.75,F+.80+.19,0,(1,1.45,1),'default',90); P(g,'Desk_Monitor_Foot','mon_foot',MX-.06,14.75,F+.80,0)
 P(g,'Desk_Keyboard','keyboard',DX-.22,14.75,F+.80,90,(1,1,1),'kitsch')   # the computer itself is a device: see X
 for i,y in enumerate((11.95,16.05)): P(g,f'Pillar_Desk_{i+1}','pillar',NE-.15,y,F,-90)
 for i,y in enumerate((20.1,22.8)): P(g,f'Pillar_Back_{i+1}','pillar',E-.15,y,F,-90)
@@ -118,10 +121,11 @@ TX=(SG+IE)/2                          # toilet: centred between the shower glass
 # two closed ends make a whole sink; the l100 piece is an open-ended middle section
 P(g,'Basin_L','basinl',IE,29.85,F+.88,90,(.88,.6,1)); P(g,'Basin_R','basinr',IE,29.85,F+.88,90,(.88,.6,1)); MZ=F+1.70; MR=IE-.045                 # working mirror: frame, then the game's mirror device and reflection just in front of the frame's own dark glass (0.035 out)
 P(g,'Basin_Mirror','mirror',IE,29.85,MZ,90,(2.1,1,.8),'default',0,90)
-# The game's standard computer with its standard monitor (computer_1). Its origin is the middle of the screen, 0.211 above its foot; the screen faces its own -X, so yaw 180 faces the chair.
+# The game's standard computer with its standard monitor (computer_1). Its origin is the middle of the back of the screen; the screen faces its own -X, so yaw 180 faces the chair.
+# It has no foot of its own: Desk_Monitor_* above are the game's monitor arm parts. MX, MH = back of the screen, height of its middle.
 # Not the neo-kitsch monitor (computer_4): in game (0.9.26) its frame was missing and its screen stood sideways with the text turned.
 # Do not use ep1 computer_oa.ent: it looks the same but always shows Orbital Air's baggage retrieval
-X=[dict(name='Desk_Computer',data='base\\gameplay\\devices\\masters\\computers\\computer_1.ent',app='computer_computer_1',ref='$/fashion_house/desk_computer',pos=(DX-.50,14.75,F+.80+.212),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ComputerControllerPS'),
+X=[dict(name='Desk_Computer',data='base\\gameplay\\devices\\masters\\computers\\computer_1.ent',app='computer_computer_1',ref='$/fashion_house/desk_computer',pos=(MX,14.75,MH),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ComputerControllerPS'),
    dict(name='Bath_Mirror_Device',data='base\\gameplay\\devices\\mirrors\\smart_mirror.ent',app='default',ref='$/fashion_house/bathroom_mirror_device',pos=(MR,29.85,MZ),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
    dict(name='Bath_Mirror_Reflection',data='base\\items\\quest\\q000__misc\\q000_miror_plane.mesh',app='mirror_clear',ref='$/fashion_house/bathroom_mirror_mesh',pos=(MR+.004,29.85,MZ),yaw=-90,pitch=90,scale=(1.29,1.0,1),kind='Static Mesh'),
    # flushing toilet (our copy, see props_bathroom.py: the game's own put its seat 22 cm too far back here), tap with running water (its back plate is 5 cm behind its origin), shower with water.
@@ -133,7 +137,7 @@ X=[dict(name='Desk_Computer',data='base\\gameplay\\devices\\masters\\computers\\
 P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,IN,F+.02,180,(1,(IN-30.45)/2,.7))
 P(g,'Towel_Rack','rack',BX,29.79,F+1.35,-90); P(g,'Towel','towel',BX+.10,29.79,F+1.52,-90)   # wall between the door and the shower
 g='40_Lights'
-P(g,'Dome_Bath','dome',-2323.0,30.1,BC-.001,0,(1,1,1),'on')   # our own small dome, see props_bathroom.py
+P(g,'Dome_Bath','dome',(BX+IE)/2,(BY+IN)/2,BC-.001,0,(1,1,1),'on')   # our own small dome, in the middle of the bathroom ceiling; FH_Light_Bath in build_archive.py goes with it
 for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
 P(g,'Panel_F3','panel',-2324.2+.265,27.385+.9,C-.01,0,(1,.6,1),'gold')   # 1.8 m, centred: only 2.7 m between the dividing wall (y 26.04) and the bathroom (28.73)
 for i,y in enumerate((13.6,15.0)): P(g,f'Desk_Pendant_{i+1}','pendant',DX-.40,y,C)

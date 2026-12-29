@@ -21,6 +21,7 @@ public class FHMannequinState {
   public let entityID: EntityID;
   public let spawned: Bool;
   public let applyToken: Int32;
+  public let headHeight: Float; // last logged height of the drawn head
   public let settledToken: Int32; // equals applyToken once the model is dressed and frozen
 }
 
@@ -349,6 +350,11 @@ public class FashionHouseSystem extends ScriptableSystem {
         let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
         if IsDefined(npc) && npc.IsAttached() {
           FHSlotHelper.PinToFloor(npc, this.GetMannequinPosition(i), this.GetMannequinOrientation(i), s"window \(i + 1)");
+          let head = FHSlotHelper.GetHeadHeight(npc);
+          if AbsF(head - m.headHeight) > 0.02 {
+            m.headHeight = head;
+            FTLog(s"[FashionHouse] Head window \(i + 1): z=\(head)");
+          };
         };
       };
       i += 1;
@@ -479,7 +485,7 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     if stage == 2 {
       for e in m.entries {
-        let tid = TDBID.Create(e.itemStr);
+        let tid = FHSlotHelper.GetWornID(e.itemStr);
         if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
           let itemID = ItemID.FromTDBID(tid);
           if ItemID.IsValid(itemID) {
@@ -579,7 +585,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     if IsDefined(npc) && npc.IsAttached() {
       npc.UnsetIndividualTimeDilation(n"None");
       let ts = GameInstance.GetTransactionSystem(gi);
-      let tid = TDBID.Create(itemStr);
+      let tid = FHSlotHelper.GetWornID(itemStr);
       let itemID = ItemID.FromTDBID(tid);
       if ItemID.IsValid(itemID) {
         ts.RemoveItemFromSlot(npc, slotID);

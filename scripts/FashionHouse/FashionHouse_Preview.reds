@@ -401,7 +401,7 @@ public class FHPreviewSystem extends ScriptableSystem {
       let v = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
       let vGender = IsDefined(v) ? NameToString(v.GetResolvedGenderName()) : "-";
       for e in this.m_draftEntries {
-        let tid = TDBID.Create(e.itemStr);
+        let tid = FHSlotHelper.GetWornID(e.itemStr);
         if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
           let itemID = ItemID.FromTDBID(tid);
           if ItemID.IsValid(itemID) {
@@ -434,7 +434,7 @@ public class FHPreviewSystem extends ScriptableSystem {
       // Log the first look, two in between, and always the last one
       let report = !waiting || attempt == 1 || attempt == 4 || attempt == 12 || attempt >= 40;
       for e in this.m_draftEntries {
-        let tid = TDBID.Create(e.itemStr);
+        let tid = FHSlotHelper.GetWornID(e.itemStr);
         if report && IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
           let itemObj = ts.GetItemInSlot(npc, e.slotID);
           let attached = IsDefined(itemObj);

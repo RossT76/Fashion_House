@@ -182,6 +182,17 @@
 - **Tag filter:** `FHCatalog` reads `VisualTags()` and `Tags()`, leaves out game-internal ones, adds the rest to the search text and lists those with 3 or more items (`GetTags()`). `< ALL TAGS >` sits next to the brand selector in the same row, so the list still has 8 rows. CLR now clears search, brand and tag. The base game has no Kitsch, Neokitsch, Entropism or Neomilitarism tags on clothes; the Mox tag is `Moxies`
 - Checked: only these pieces changed, scripts give the same known messages as before, the mirror helper was run against a stand-in for the game
 
+## 0.9.28: tags, floating models, headset, icons, monitor stand, dome (29 Dec, built by Claude on 0.9.27, not yet tested in game)
+- **0.9.27 in game (user, 29 Dec 13:04):** mirror and tap both work. Toilet seat, lid and flush panel good. Rail colour and shortened light good. Computer better but had no stand. Dome light not in the middle. Middle models still float from outside, then come down. Tag selector shows but does nothing. Headset not showing. Icons first show stretched, then correct themselves
+- **Tags:** the log said "0 tags". Very likely `ArrayInsert` does nothing at the end of an array, so the sorted list stayed empty. Now added with `ArrayPush` and moved into place. The log line also gives the number of different tags seen
+- **Floating:** the log shows every model exactly on the floor (z 13.42) while it looked raised, so only the drawn body is off. `PinToFloor` could not cure that. `mannequins/fix_floating.py` changed three settings in both mannequin `.ent` files: the skeleton no longer hangs from `visualOffset`, `snapToGround` off, skeleton detail forced to the near version. Not proven. Log: `Head window N: z=` whenever a drawn head's height changes by 2 cm
+- **New mannequin archive, md5 `e3e6d981cd921f7204f6861cbc771a93`.** Every build must use it. It replaces `b889b9ea...`
+- **Headset:** modded dynamic head and ear items are now worn as a copy of their record (`FashionHouse.Worn_...`, made at run time) that asks for the third-person version from the start (`GetWornID`). Saved outfits keep the real item. Log: `Worn copy of`, `Parts with`
+- **Icons** stay hidden until they have their real shape (5 s at most)
+- **Monitor stand:** the game's `monitor_arm_l` (foot), `_g` (post), `_s` (bracket). `MX`, `MH` in `layout.py` move the lot
+- **Dome light** and its light source are now in the middle of the bathroom ceiling (-2323.32, 30.465)
+- Checked: only these pieces changed, scripts give the same known messages as before, monitor stand rendered outside the game
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -274,7 +285,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.27: window models from outside first.
+- Test 0.9.28: window models from outside first.
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet for heels and flat shoes
 - Test dressing an NPC with NPC Outfit Manager

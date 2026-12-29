@@ -132,6 +132,7 @@ public class FHIconFitter {
   public static func Create(img: ref<inkImage>, atlasPath: ResRef, part: CName) -> ref<FHIconFitter> {
     let self = new FHIconFitter();
     self.m_img = img;
+    img.SetVisible(false); // shown by Show(), once it has its real shape
     self.m_part = part;
     self.m_atlas = GameInstance.GetResourceDepot().LoadResource(atlasPath);
     return self;
@@ -151,6 +152,12 @@ public class FHIconFitter {
       };
     };
     return false;
+  }
+
+  public func Show() -> Void {
+    if IsDefined(this.m_img) {
+      this.m_img.SetVisible(true);
+    };
   }
 
   // Returns true when finished (fitted, or nothing more can be done); false while still loading
@@ -601,7 +608,9 @@ public class FashionHousePopup extends InGamePopup {
     let waiting = false;
     for b in this.m_buttons {
       if IsDefined(b.iconFitter) {
-        if b.iconFitter.Step() {
+        // After 5 s show it as it is rather than leave the frame empty
+        if b.iconFitter.Step() || tries >= 50 {
+          b.iconFitter.Show();
           b.iconFitter = null;
         } else {
           waiting = true;

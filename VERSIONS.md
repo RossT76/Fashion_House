@@ -38,6 +38,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.25 | Claude | released, not yet tested in game | 0.9.24 plus: models are set back on the floor before they are frozen (a male window model floated) |
 | 0.9.26 | Claude | released, not yet tested in game | 0.9.25 plus: ceiling light outside the bathroom shortened, it went through the dividing wall |
 | 0.9.27 | Claude | released, not yet tested in game | Window models pinned to the floor. Computer uses the standard monitor. Toilet seat, lid and flush panel in the right place (our own copy of the toilet). Mirror prompt works again: look up for the mirror, down for the tap (new small CET mod `FashionHouseMirror`). Small dome light in the bathroom. Clothing tag filter in the designer (Gemini's request). Built on 0.9.26 |
-| 0.9.28 | Claude | claimed | Tag list empty, floating window models (mannequin files), modded headset, icons shown only when fitted, dome light centred, monitor stand |
+| 0.9.28 | Claude | released, not yet tested in game | Tag selector works (list was empty). New mannequin files against floating: **every later build must use `mannequins/FashionHouse_Mannequins.archive` md5 e3e6d981...**. Modded headset worn as a third-person copy. Icons shown only once they have their shape. Monitor stand. Dome light centred. Built on 0.9.27 |
 
 **Next free number: 0.9.29**

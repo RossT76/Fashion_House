@@ -104,12 +104,73 @@ public abstract class FHSlotHelper {
     FTLog(s"[FashionHouse] Floor \(label) after: z=\(now.Z) wanted=\(pos.Z) off=\(Vector4.Distance(now, pos))");
   }
 
-  // Hats, masks and glasses come in a first-person version (fully hidden) and a third-person version.
-  // Mannequins seem to get the hidden one, so switch to the third-person one. Returns true if anything changed.
-  public static func ShowHeadgear(npc: ref<NPCPuppet>, itemStr: String, log: Bool) -> Bool {
+  // The record a mannequin really wears. Usually the item itself. For modded (ArchiveXL dynamic) head and ear items, e.g.
+  // scorpion_opscore_headset!void, it is a copy of the record whose appearance name asks for the third-person version
+  // from the start: switching it afterwards (0.9.23 to 0.9.27) was accepted but nothing showed.
+  // Extra parts after "+" can override a condition. ArchiveXL 1.29 measures an override's text wrongly (it uses the length
+  // of the value only), so the first camera part is padded by six letters to come out as exactly "camera=tpp"; the second
+  // is the plain form. "variant=" keeps {variant} working, because the extra parts would otherwise become part of it.
+  public static func GetWornID(itemStr: String) -> TweakDBID {
     let tid = TDBID.Create(itemStr);
     let rec = TweakDBInterface.GetClothingRecord(tid);
     if !IsDefined(rec) || !rec.UseHeadgearGarmentAggregator() {
+      return tid;
+    };
+    let base = NameToString(rec.AppearanceName());
+    if !StrContains(base, "!") || StrContains(base, "camera=") {
+      return tid;
+    };
+    let copyStr = "FashionHouse.Worn_" + StrReplaceAll(itemStr, ".", "_");
+    let copyID = TDBID.Create(copyStr);
+    if IsDefined(TweakDBInterface.GetClothingRecord(copyID)) {
+      return copyID;
+    };
+    let variant = StrAfterFirst(base, "!");
+    let wanted = base;
+    if StrLen(variant) > 0 && !StrContains(variant, "+") {
+      wanted += "+variant=" + variant;
+    };
+    wanted += "+camera=tppxxxxxx+camera=tpp";
+    let made = TweakDBManager.CloneRecord(StringToName(copyStr), tid)
+      && TweakDBManager.SetFlat(copyID + t".appearanceName", ToVariant(StringToName(wanted)))
+      && TweakDBManager.UpdateRecord(copyID);
+    FTLog(s"[FashionHouse] Worn copy of \(itemStr): made=\(made) appearance=\(wanted)");
+    return made && IsDefined(TweakDBInterface.GetClothingRecord(copyID)) ? copyID : tid;
+  }
+
+  // Log only: the drawn parts of a modded head item, to see whether they exist and are switched on
+  private static func LogParts(npc: ref<NPCPuppet>, itemStr: String) -> Void {
+    let list = "";
+    let count = 0;
+    for c in npc.GetComponents() {
+      if IsDefined(c) && (c.IsA(n"entSkinnedMeshComponent") || c.IsA(n"entGarmentSkinnedMeshComponent")) {
+        list += " " + NameToString(c.GetName()) + (c.IsEnabled() ? "" : "(off)");
+        count += 1;
+      };
+    };
+    FTLog(s"[FashionHouse] Parts with \(itemStr): \(count) -\(list)");
+  }
+
+  // How high the head is drawn. The model's own position stayed on the floor while its body looked raised (0.9.27)
+  public static func GetHeadHeight(npc: ref<NPCPuppet>) -> Float {
+    let head: WorldTransform;
+    let slots = npc.GetSlotComponent();
+    if IsDefined(slots) && slots.GetSlotTransform(n"Head", head) {
+      return WorldPosition.GetZ(WorldTransform.GetWorldPosition(head));
+    };
+    return 0.0;
+  }
+
+  // Hats, masks and glasses come in a first-person version (fully hidden) and a third-person version.
+  // Mannequins seem to get the hidden one, so switch to the third-person one. Returns true if anything changed.
+  public static func ShowHeadgear(npc: ref<NPCPuppet>, itemStr: String, log: Bool) -> Bool {
+    let tid = FHSlotHelper.GetWornID(itemStr);
+    let rec = TweakDBInterface.GetClothingRecord(tid);
+    if !IsDefined(rec) || !rec.UseHeadgearGarmentAggregator() {
+      return false;
+    };
+    if StrContains(NameToString(rec.AppearanceName()), "camera=") {
+      FHSlotHelper.LogParts(npc, itemStr); // worn as a third-person copy already
       return false;
     };
     let ts = GameInstance.GetTransactionSystem(npc.GetGame());
@@ -119,17 +180,6 @@ public abstract class FHSlotHelper {
     let wanted = "";
     if StrContains(current, "TPP") {
       wanted = "";
-    } else if StrContains(base, "!") {
-      // ArchiveXL dynamic item, e.g. scorpion_opscore_headset!void. Extra parts after "+" can override a condition.
-      // ArchiveXL 1.29 measures an override's text wrongly (it uses the length of the value only), so the first
-      // camera part is padded by six letters to come out as exactly "camera=tpp"; the second is the plain form.
-      // "variant=" keeps {variant} working, because the extra parts would otherwise become part of it.
-      let variant = StrAfterFirst(base, "!");
-      wanted = base;
-      if StrLen(variant) > 0 && !StrContains(variant, "+") {
-        wanted += "+variant=" + variant;
-      };
-      wanted += "+camera=tppxxxxxx+camera=tpp";
     } else if StrContains(current, "FPP") {
       wanted = StrReplace(current, "FPP", "TPP");
     } else {

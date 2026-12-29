@@ -42,6 +42,7 @@ public class FHCatalog {
   private let m_items: array<ref<FHClothingItem>>;
   private let m_brands: array<String>;
   private let m_tags: array<String>;
+  private let m_tagBoxes: array<ref<FHTagBox>>;
   private let m_favorites: array<String>;
 
   public func IsBuilt() -> Bool {
@@ -88,7 +89,7 @@ public class FHCatalog {
     ArrayPush(this.m_brands, "ALL BRANDS");
 
     let brandByHash = new inkHashMap();
-    let tagBoxes: array<ref<FHTagBox>>;
+    ArrayClear(this.m_tagBoxes);
     let tagByHash = new inkHashMap();
     this.CollectAtelierBrands(gi, brandByHash);
 
@@ -142,8 +143,8 @@ public class FHCatalog {
           };
 
           let tagText = "";
-          this.AddTags(item, rec.VisualTags(), tagByHash, tagBoxes);
-          this.AddTags(item, rec.Tags(), tagByHash, tagBoxes);
+          this.AddTags(item, rec.VisualTags(), tagByHash);
+          this.AddTags(item, rec.Tags(), tagByHash);
           for tagName in item.tags {
             tagText += " " + tagName;
           };
@@ -155,12 +156,12 @@ public class FHCatalog {
       i += 1;
     };
 
-    this.BuildTagList(tagBoxes);
-    FTLog(s"[FashionHouse] Catalog indexed \(ArraySize(this.m_items)) clothing items across \(ArraySize(this.m_brands) - 1) brands and \(ArraySize(this.m_tags) - 1) tags.");
+    this.BuildTagList();
+    FTLog(s"[FashionHouse] Catalog indexed \(ArraySize(this.m_items)) clothing items across \(ArraySize(this.m_brands) - 1) brands and \(ArraySize(this.m_tags) - 1) tags (\(ArraySize(this.m_tagBoxes)) different ones seen).");
   }
 
   // Each different tag is judged and named once, then looked up by its hash: there are tens of thousands of items
-  private func AddTags(item: ref<FHClothingItem>, tags: array<CName>, tagByHash: ref<inkHashMap>, out boxes: array<ref<FHTagBox>>) -> Void {
+  private func AddTags(item: ref<FHClothingItem>, tags: array<CName>, tagByHash: ref<inkHashMap>) -> Void {
     for tag in tags {
       let key = NameToHash(tag);
       let box = tagByHash.Get(key) as FHTagBox;
@@ -168,7 +169,7 @@ public class FHCatalog {
         box = new FHTagBox();
         box.name = FHCatalog.CleanTag(NameToString(tag));
         tagByHash.Insert(key, box);
-        ArrayPush(boxes, box);
+        ArrayPush(this.m_tagBoxes, box);
       };
       if NotEquals(box.name, "") && !ArrayContains(item.tags, box.name) {
         ArrayPush(item.tags, box.name);
@@ -194,15 +195,19 @@ public class FHCatalog {
   }
 
   // The selector lists tags with at least 3 items. Rarer ones can still be found by typing them
-  private func BuildTagList(boxes: array<ref<FHTagBox>>) -> Void {
+  private func BuildTagList() -> Void {
     let names: array<String>;
-    for box in boxes {
+    for box in this.m_tagBoxes {
       if box.count >= 3 && !ArrayContains(names, box.name) {
-        let at = 0;
-        while at < ArraySize(names) && UnicodeStringLessThan(names[at], box.name) {
-          at += 1;
+        // Add at the end, then move forward to its place. (ArrayInsert does nothing at the end of an array, so 0.9.27's list stayed empty)
+        ArrayPush(names, box.name);
+        let at = ArraySize(names) - 1;
+        while at > 0 && UnicodeStringLessThan(names[at], names[at - 1]) {
+          let earlier = names[at - 1];
+          names[at - 1] = names[at];
+          names[at] = earlier;
+          at -= 1;
         };
-        ArrayInsert(names, at, box.name);
       };
     };
     ArrayClear(this.m_tags);
