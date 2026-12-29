@@ -214,6 +214,7 @@
 - **Why:** the game holds the spot in three places: the spot node (`exterior_-37_0_0_0`), a list of all spots (`worldCommunityRegistryNode.workspotsPersistentData` in `always_loaded_1`, 43 MB) and the crowd lanes (`worldTrafficCompiledNode` in `exterior_-10_-1_0_2`). All three say z 12.621; the pavement is at z 12.768
 - **Fix:** new `FashionHouse_Street.reds` (`FHStreetService`) works while the map loads: moves the spot 1500 m down, the way the installed mod Crowd Seat Overlap Fix closes seats, and sets `isEnabled` to false in the list. In memory only. The node deletion is gone from `FashionHouse.archive.xl`
 - **Log:** `Street spot:` should say `moved (2)` and `list N spots, 1 switched off`
+- **Log, 29 Dec 15:15:** `list 123104 spots, 1 switched off moved (2)`, so both changes were made. Whether people still stop there is not reported yet
 - **If people still come:** only the crowd lanes are left. That data cannot be reached from script; it would need a patched copy of `exterior_-10_-1_0_2`
 - Checked: scripts give the same known messages as before
 
@@ -296,7 +297,7 @@
 
 ## 0.9.16: floor step and the sunk person outside (28 Dec, built by Claude, not yet tested in game)
 - Built on Gemini's 0.9.14, so it has everything so far. Scripts unchanged
-- **Floor step (user's screenshot, 28 Dec):** the fitting room floor is 12 mm higher since 0.9.9. The showroom's last 3 m of floor (y 22.82 to 25.82) now rise by 12 mm (`TILT` in `layout.py`), so both sides meet
+- **Floor step (user's screenshot, 28 Dec):** the fitting room floor is 12 mm higher since 0.9.9. The showroom's last 3 m of floor (y 22.82 to 25.82) now rise by 12 mm (`TILT` in `layout.py`), so both sides meet. **In game (user, 29 Dec 15:22): line gone**
 - **People sunk in the pavement outside:** a base-game `worldAISpotNode` (node 2 in `exterior_-37_0_0_0`, workspot `generic__stand_ground__wait__01`, facing the shop) sits at (-2345.506, 15.287, 12.621); the pavement there is at z 12.768. Raised with `nodeMutations` in `FashionHouse.archive.xl`. The position from the user's screenshot agrees to about 1 m
 - The crowd data (`worldTrafficCompiledNode` in `exterior_-10_-1_0_2`) keeps its own copy of the old position. If people still stand sunk, delete node 2 instead
 - The lips icon over some of them comes from the mod Night City Delights (`hotscenes`), which marks joytoys already standing there
@@ -309,9 +310,9 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.31: person outside, floor line, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.31: person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
-- Mannequin feet for heels and flat shoes
+- Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager
 - Choose who gets dressed: blank model, named characters or both
 - Decide the store's boundaries and what to remove
