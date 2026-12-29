@@ -57,19 +57,21 @@ public class FHApplyMannequinCallback extends DelayCallback {
   public let m_index: Int32;
   public let m_token: Int32;
   public let m_stage: Int32;
+  public let m_attempt: Int32;
 
-  public static func Create(sys: ref<FashionHouseSystem>, index: Int32, token: Int32, stage: Int32) -> ref<FHApplyMannequinCallback> {
+  public static func Create(sys: ref<FashionHouseSystem>, index: Int32, token: Int32, stage: Int32, opt attempt: Int32) -> ref<FHApplyMannequinCallback> {
     let cb = new FHApplyMannequinCallback();
     cb.m_sys = sys;
     cb.m_index = index;
     cb.m_token = token;
     cb.m_stage = stage;
+    cb.m_attempt = attempt;
     return cb;
   }
 
   public func Call() -> Void {
     if IsDefined(this.m_sys) {
-      this.m_sys.RunApplyStage(this.m_index, this.m_token, this.m_stage);
+      this.m_sys.RunApplyStage(this.m_index, this.m_token, this.m_stage, this.m_attempt);
     };
   }
 }
@@ -409,7 +411,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     );
   }
 
-  public func RunApplyStage(index: Int32, token: Int32, stage: Int32) -> Void {
+  public func RunApplyStage(index: Int32, token: Int32, stage: Int32, opt attempt: Int32) -> Void {
     let m = this.GetMannequin(index);
     if !IsDefined(m) || !m.spawned || m.applyToken != token {
       return;
@@ -464,27 +466,20 @@ public class FashionHouseSystem extends ScriptableSystem {
     };
 
     if stage == 3 {
-      // Settle pass for any slot that did not attach on first pass
-      let retried = false;
+      // Leave the model unfrozen and wait (up to 10 s) until every garment has arrived.
+      // Do not remove and re-add here: that may cancel a garment that is still loading
+      let waiting = false;
       for e in m.entries {
-        if !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
-          let tid = TDBID.Create(e.itemStr);
-          if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
-            let itemID = ItemID.FromTDBID(tid);
-            if ItemID.IsValid(itemID) {
-              ts.RemoveItemFromSlot(npc, e.slotID);
-              ts.GiveItem(npc, itemID, 1);
-              ts.AddItemToSlot(npc, e.slotID, itemID);
-              retried = true;
-            };
-          };
+        if IsDefined(TweakDBInterface.GetClothingRecord(TDBID.Create(e.itemStr)))
+        && !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
+          waiting = true;
         };
       };
-      if retried {
-        // Give retried garments time to stream/attach before freezing
-        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 4), 0.35);
+      if waiting && attempt < 40 {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 3, attempt + 1), 0.25);
       } else {
-        npc.SetIndividualTimeDilation(n"FashionHouseMannequin", 0.0001);
+        // Short pause so the last garment is drawn before freezing
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 4), 0.35);
       };
       return;
     };

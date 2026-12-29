@@ -1,11 +1,39 @@
 # Fashion House shop mannequins (female and male)
 # Finishes (appearance names): white, black, chrome, gold
+#
+# genders: where Character records hold their gender (same pattern as its own
+# Character.q110_tpp_female_v / _male_v), not yet proven in game.
+# A plain "gender:" field does not exist on Character records.
+# isCrowd / priority: same pattern as the game's Character.HobotownHomelessWoman.
+
+FashionHouse.Mannequin_Gender_Female:
+  $type: gamedataGenderEntity_Record
+  initial: true
+  gender: Gender.Female
+  entity: fashion_house\mannequins\fh_mannequin_female.ent
+
+FashionHouse.Mannequin_Gender_Male:
+  $type: gamedataGenderEntity_Record
+  initial: true
+  gender: Gender.Male
+  entity: fashion_house\mannequins\fh_mannequin_male.ent
+
 Character.FashionHouse_Mannequin_Female:
   $base: Character.NightlifeWoman
   entityTemplatePath: fashion_house\mannequins\fh_mannequin_female.ent
   appearanceName: white
+  genders:
+    - FashionHouse.Mannequin_Gender_Female
+  isCrowd: false
+  priority: SpawnableObjectPriority.Regular
+  items: []
 
 Character.FashionHouse_Mannequin_Male:
   $base: Character.NightlifeMale
   entityTemplatePath: fashion_house\mannequins\fh_mannequin_male.ent
   appearanceName: white
+  genders:
+    - FashionHouse.Mannequin_Gender_Male
+  isCrowd: false
+  priority: SpawnableObjectPriority.Regular
+  items: []

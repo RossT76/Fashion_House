@@ -355,7 +355,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
   }
 
-  // Reuses the staged dressing timing from RunApplyStage, with a separate Stage 4 freeze so retries have time to attach
+  // Reuses the staged dressing timing from RunApplyStage, with a separate Stage 4 freeze once the garments have arrived
   public func RunDummyApplyStage(sessionToken: Int32, dummyToken: Int32, stage: Int32, attempt: Int32) -> Void {
     if !this.m_active || this.m_sessionToken != sessionToken || !this.m_dummySpawned || this.m_dummyToken != dummyToken {
       return;
@@ -398,17 +398,22 @@ public class FHPreviewSystem extends ScriptableSystem {
 
     if stage == 2 {
       let recSlots = TweakDBInterface.GetForeignKeyArray(npc.GetRecordID() + t".attachmentSlots");
+      let v = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
+      let vGender = IsDefined(v) ? NameToString(v.GetResolvedGenderName()) : "-";
       for e in this.m_draftEntries {
         let tid = TDBID.Create(e.itemStr);
         if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
           let itemID = ItemID.FromTDBID(tid);
           if ItemID.IsValid(itemID) {
             let curObj = ts.GetItemInSlot(npc, e.slotID);
-            if !IsDefined(curObj) || NotEquals(ItemID.GetTDBID(curObj.GetItemID()), tid) {
+            let wearing = IsDefined(curObj) && Equals(ItemID.GetTDBID(curObj.GetItemID()), tid);
+            // Leave a garment that is still loading alone: removing it may cancel it
+            if !wearing && !ts.IsSlotSpawningItem(npc, e.slotID, itemID) {
               ts.RemoveItemFromSlot(npc, e.slotID);
               let gave = ts.GiveItem(npc, itemID, 1);
+              let can = ts.CanPlaceItemInSlot(npc, e.slotID, itemID);
               let ok = ts.AddItemToSlot(npc, e.slotID, itemID);
-              FTLog(s"[FashionHouse] Stage2 gender=\(NameToString(npc.GetResolvedGenderName())) slots=\(ArraySize(recSlots)) item=\(e.itemStr) slot=\(e.slotStr) gave=\(gave) add=\(ok)");
+              FTLog(s"[FashionHouse] Stage2 gender=\(NameToString(npc.GetResolvedGenderName())) vGender=\(vGender) crowd=\(npc.IsCrowd()) slots=\(ArraySize(recSlots)) item=\(e.itemStr) slot=\(e.slotStr) gave=\(gave) can=\(can) add=\(ok) loading=\(ts.IsSlotSpawningItem(npc, e.slotID, itemID))");
             };
           };
         };
@@ -417,33 +422,33 @@ public class FHPreviewSystem extends ScriptableSystem {
       return;
     };
 
+    // Stage 3: leave the model unfrozen and wait (up to 10 s) until every garment has arrived
     if stage == 3 {
-      let retried = false;
+      let waiting = false;
       for e in this.m_draftEntries {
-        let itemObj = ts.GetItemInSlot(npc, e.slotID);
-        let attached = IsDefined(itemObj);
-        // The garment appearance name shows whether the game picked a male/female version
-        let itemApp = attached ? NameToString(itemObj.GetCurrentAppearanceName()) : "-";
-        FTLog(s"[FashionHouse] Stage3 slot=\(e.slotStr) attached=\(attached) garment=\(itemApp)");
-        if !attached {
-          let tid = TDBID.Create(e.itemStr);
-          if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
-            let itemID = ItemID.FromTDBID(tid);
-            if ItemID.IsValid(itemID) {
-              ts.RemoveItemFromSlot(npc, e.slotID);
-              ts.GiveItem(npc, itemID, 1);
-              let ok2 = ts.AddItemToSlot(npc, e.slotID, itemID);
-              FTLog(s"[FashionHouse] Stage3 retry item=\(e.itemStr) slot=\(e.slotStr) add=\(ok2)");
-              retried = true;
-            };
-          };
+        if IsDefined(TweakDBInterface.GetClothingRecord(TDBID.Create(e.itemStr)))
+        && !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
+          waiting = true;
         };
       };
-      if retried {
-        // Give retried garments time to stream/attach before freezing
-        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 4, 1), 0.35);
+      // Log the first look, two in between, and always the last one
+      let report = !waiting || attempt == 1 || attempt == 4 || attempt == 12 || attempt >= 40;
+      for e in this.m_draftEntries {
+        let tid = TDBID.Create(e.itemStr);
+        if report && IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
+          let itemObj = ts.GetItemInSlot(npc, e.slotID);
+          let attached = IsDefined(itemObj);
+          // The garment appearance name shows whether the game picked a male/female version
+          let itemApp = attached ? NameToString(itemObj.GetCurrentAppearanceName()) : "-";
+          let loading = ts.IsSlotSpawningItem(npc, e.slotID, ItemID.FromTDBID(tid));
+          FTLog(s"[FashionHouse] Stage3 try=\(attempt) slot=\(e.slotStr) attached=\(attached) loading=\(loading) garment=\(itemApp)");
+        };
+      };
+      if waiting && attempt < 40 {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 3, attempt + 1), 0.25);
       } else {
-        npc.SetIndividualTimeDilation(n"FashionHousePreviewDummy", 0.0001);
+        // Short pause so the last garment is drawn before freezing
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 4, 1), 0.35);
       };
       return;
     };
