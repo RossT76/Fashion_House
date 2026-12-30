@@ -68,5 +68,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.53 | Claude | released, not yet tested in game | 0.9.52 plus: 20 more poses |
 | 0.9.54 | Claude | released, not yet tested in game | 0.9.53 plus: progress panel while the window model is dressed |
 | 0.9.55 | Claude | released, not yet tested in game | 0.9.54 plus: tags shown in the clothes list |
+| 0.9.56 | Gemini | in progress | Boutique interior polish: rugs, sofa pillows, glowing stage branches, indoor plants & bonsai, VIP champagne & fashion magazines, reception desk lamp/organizer, Kimono console table with crane sculpture & lamp, changing mirror & ottoman, bathroom spa towels/soap/candle |
 
-**Next free number: 0.9.56**
+**Next free number: 0.9.57**
