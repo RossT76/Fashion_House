@@ -478,10 +478,11 @@ public class FashionHousePopup extends InGamePopup {
   private let m_brandIndex: Int32;
   private let m_tagIndex: Int32;
   private let m_tagPage: Int32;
+  private let m_brandPage: Int32;
   private let m_favoritesOnly: Bool;
   private let m_searchQuery: String;
   private let m_page: Int32;
-  private let m_viewMode: Int32; // 0 = Catalog, 1 = Lookbooks, 2 = Slot Override, 3 = Tag picker, 4 = Pose picker
+  private let m_viewMode: Int32; // 0 = Catalog, 1 = Lookbooks, 2 = Slot Override, 3 = Tag picker, 4 = Pose picker, 5 = Brand picker
   private let m_slotsExpanded: Bool;
   private let m_overrideAllSlots: Bool;
   private let m_overrideItemStr: String;
@@ -1021,6 +1022,13 @@ public class FashionHousePopup extends InGamePopup {
       return;
     };
 
+    // Mode 5: All brands at once
+    if this.m_viewMode == 5 {
+      this.BuildBrandView();
+      this.BuildFooterBar();
+      return;
+    };
+
     // Row 2: Search Input + Brand Filter + Tag Filter (widths and gaps add up to 1868 px)
     let r2 = this.MakeRow(10.0);
     let searchBox = HubTextInput.Create();
@@ -1039,7 +1047,7 @@ public class FashionHousePopup extends InGamePopup {
       curBrand = StrLeft(curBrand, 17) + ".";
     };
     this.AddBtn(r2, "<", 64.0, 74.0, 36, "brand_prev", 0, "", false);
-    this.AddBtn(r2, curBrand, 380.0, 74.0, 28, "brand_next", 0, "", this.m_brandIndex > 0);
+    this.AddBtn(r2, curBrand, 380.0, 74.0, 28, "brand_pick", 0, "", this.m_brandIndex > 0);
     this.AddBtn(r2, ">", 64.0, 74.0, 36, "brand_next", 0, "", false);
 
     let tagNames = this.m_catalog.GetTags();
@@ -1230,6 +1238,38 @@ public class FashionHousePopup extends InGamePopup {
     lbl.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
     lbl.SetText(text);
     lbl.Reparent(parent);
+  }
+
+  // Click on the brand name in the catalog: every brand as a button, 36 to a page
+  private func BuildBrandView() -> Void {
+    let brands = this.m_catalog.GetBrands();
+    let pageSize = 36;
+    let pages = (ArraySize(brands) + pageSize - 1) / pageSize;
+    if this.m_brandPage >= pages { this.m_brandPage = pages - 1; };
+    if this.m_brandPage < 0 { this.m_brandPage = 0; };
+
+    let topRow = this.MakeRow(18.0);
+    this.AddBtn(topRow, "< BACK TO CATALOG", 420.0, 70.0, 30, "mode_cat", 0, "", false);
+    this.AddBtn(topRow, "< PREV", 220.0, 70.0, 30, "brandpage", -1, "", false);
+    this.AddBtn(topRow, "NEXT >", 220.0, 70.0, 30, "brandpage", 1, "", false);
+    this.AddLabel(topRow, s"CHOOSE A BRAND   (\(ArraySize(brands) - 1) BRANDS, PAGE \(this.m_brandPage + 1) / \(pages))");
+
+    let row = this.MakeRow(12.0);
+    let col = 0;
+    let i = this.m_brandPage * pageSize;
+    while i < ArraySize(brands) && i < (this.m_brandPage + 1) * pageSize {
+      if col == 3 {
+        row = this.MakeRow(12.0);
+        col = 0;
+      };
+      let name = UTF8StrUpper(brands[i]);
+      if StrLen(name) > 36 {
+        name = StrLeft(name, 35) + ".";
+      };
+      this.AddBtn(row, name, 614.0, 64.0, 26, "brand_set", i, "", i == this.m_brandIndex);
+      col += 1;
+      i += 1;
+    };
   }
 
   // Click on the tag name in the catalog: every tag as a button, 60 to a page
@@ -1425,6 +1465,25 @@ public class FashionHousePopup extends InGamePopup {
         this.m_brandIndex = this.m_brandIndex - 1;
         if this.m_brandIndex < 0 { this.m_brandIndex = ArraySize(brands) - 1; };
       };
+      this.m_page = 0;
+      this.RefreshFiltered();
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "brand_pick") {
+      this.m_brandPage = this.m_brandIndex / 36;
+      this.m_viewMode = 5;
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "brandpage") {
+      this.m_brandPage += clicked.actionArg;
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "brand_set") {
+      this.m_brandIndex = clicked.actionArg;
+      this.m_viewMode = 0;
       this.m_page = 0;
       this.RefreshFiltered();
       this.RebuildUI();

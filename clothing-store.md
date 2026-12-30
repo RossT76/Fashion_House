@@ -313,6 +313,13 @@
 - **Log:** `Apply: window model ready= after N checks` (one check is 0.1 s)
 - Checked: scripts give the same known messages as before; only `_UI`, `_Preview` and `_Mannequins` changed
 
+## 0.9.44: page with all brands (30 Dec, built by Claude on 0.9.43, not yet tested in game)
+- **User, 30 Dec 12:22:** clicking the brand should open all brands, as the tag does
+- **Changed:** clicking the brand name opens a page with every brand (36 to a page, A to Z). The arrows beside it still step through one at a time. "Uncategorized / Modded" is now "No brand" and comes last: it also held the game's own clothes
+- **Where the lists come from:** built from whatever is loaded, on first use in each game session; nothing is fixed in our files. Clothes: every `Items.` clothing record. Brands: the names of the installed Virtual Atelier shops; an item sold in several shops counts for the first one. Without Virtual Atelier everything is "No brand". Tags: the clothes' own tags, minus a fixed list of game-internal ones, with at least 3 items
+- **User's game, 30 Dec:** 30,025 clothes, 90 brands counting "No brand", 88 tags
+- Checked: scripts give the same known messages as before; only `_UI` and `_Catalog` changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -405,7 +412,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.43: Apply shows the model already posed, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.44: brand page, Apply shows the model already posed, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

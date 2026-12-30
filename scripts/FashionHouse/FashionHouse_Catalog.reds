@@ -54,6 +54,12 @@ public class FHCatalog {
     return ArraySize(this.m_items);
   }
 
+  // For clothes that no Virtual Atelier shop sells: the game's own, and mods without a shop
+  public static func NoBrand() -> String {
+    return "No brand";
+  }
+
+  // "ALL BRANDS" first, then A to Z, "No brand" last
   public func GetBrands() -> array<String> {
     return this.m_brands;
   }
@@ -133,7 +139,7 @@ public class FHCatalog {
           item.defaultSlot = slotID;
           item.category = FHSlotHelper.GetCategoryForSlot(slotID);
 
-          let brand = "Uncategorized / Modded";
+          let brand = FHCatalog.NoBrand();
           let box = brandByHash.Get(TDBID.ToNumber(rid)) as FHBrandBox;
           if IsDefined(box) && NotEquals(box.brand, "") {
             brand = box.brand;
@@ -157,6 +163,7 @@ public class FHCatalog {
       i += 1;
     };
 
+    this.SortBrands();
     this.BuildTagList();
     FTLog(s"[FashionHouse] Catalog indexed \(ArraySize(this.m_items)) clothing items across \(ArraySize(this.m_brands) - 1) brands and \(ArraySize(this.m_tags) - 1) tags (\(ArraySize(this.m_tagBoxes)) different ones seen).");
     let sample = "";
@@ -203,6 +210,33 @@ public class FHCatalog {
       return "";
     };
     return tag;
+  }
+
+  private func SortBrands() -> Void {
+    let sorted: array<String>;
+    let hasNone = false;
+    for name in this.m_brands {
+      if Equals(name, FHCatalog.NoBrand()) {
+        hasNone = true;
+      } else if NotEquals(name, "ALL BRANDS") {
+        ArrayPush(sorted, name);
+        let at = ArraySize(sorted) - 1;
+        while at > 0 && UnicodeStringLessThan(UTF8StrLower(sorted[at]), UTF8StrLower(sorted[at - 1])) {
+          let earlier = sorted[at - 1];
+          sorted[at - 1] = sorted[at];
+          sorted[at] = earlier;
+          at -= 1;
+        };
+      };
+    };
+    ArrayClear(this.m_brands);
+    ArrayPush(this.m_brands, "ALL BRANDS");
+    for name in sorted {
+      ArrayPush(this.m_brands, name);
+    };
+    if hasNone {
+      ArrayPush(this.m_brands, FHCatalog.NoBrand());
+    };
   }
 
   // The selector lists tags with at least 3 items. Rarer ones can still be found by typing them
