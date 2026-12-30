@@ -373,6 +373,7 @@
 ## 0.9.51: height of the shoes (30 Dec, built by Claude on 0.9.50, not yet tested in game)
 User: "Heels vs flats still needs work", with a picture of window 2 (Items.CasualShoes_01_old_01, pose ARMS CROSSED 2): flat sneakers that look raised.
 - Measured from the model and pose files: these sneakers are within 2 to 3 mm of the floor in that pose. The head heights in the game's log match the calculation exactly, so the body is not lifted. All of the game's own player shoes, heels too, end within about 1 cm of the floor in the female poses. **The cause of the raised look is not found**; a missing contact shadow is only a guess.
+- **Possible link, not proven:** feet were right in game on 29 Dec (user), before 0.9.39 switched off the game's own foot planting (`footSnapIkEnabled`) to cure the twisted ankles.
 - Worst cases by calculation: male CATWALK (toe 17 to 18 mm in the floor), female pose 8 (6 to 9 mm in the floor), male pose 4 (right heel 7 to 11 mm in the floor). Not corrected.
 - Modded shoes were not measured. Heels made for a mod that lifts V (such as BodyLab with DigitalVixenCore) may sink on our models. None of the shoe mods in the user's `r6/tweaks` carries a heel height tag, so the height cannot be read from them.
 - New on the POSE page: FEET ON THE FLOOR with DOWN 1 CM, DOWN 2 MM, UP 2 MM, UP 1 CM and RESET. Moves the drawn body only (`root` component, local Z), from -6 to +20 cm. Kept at once in `r6/storages/FashionHouse/shoe_heights.txt` as shoe=mm, for that shoe in every window; CANCEL DRAFT does not undo it. Colours share the height for the game's own shoes and ArchiveXL's shoe!colour names; other mods' colours are set one by one.
@@ -473,7 +474,7 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 ## Open
 - Test 0.9.51, in this order: height of the shoes on the POSE page; put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
-- Mannequin feet: heels look right in game (user, 29 Dec 15:22)
+- Mannequin feet: heels look right in game (user, 29 Dec 15:22); "still needs work" on 30 Dec 15:28, see 0.9.51
 - Test dressing an NPC with NPC Outfit Manager
 - Choose who gets dressed: blank model, named characters or both
 - Decide the store's boundaries and what to remove
