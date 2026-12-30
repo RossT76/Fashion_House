@@ -326,6 +326,13 @@
 - **Changed:** moon scaled 0.9 like the gold painting (0.84 m high with frame); moon and the three narrow ones have their middle at z 15.15. The bird on the side wall is unchanged
 - Checked: only these four paintings and their frames changed
 
+## 0.9.46: no empty brands or tags (30 Dec, built by Claude on 0.9.45, not yet tested in game)
+- **0.9.44 in game (user, 30 Dec 13:30):** the brand page works, but some brands show no clothes
+- **Cause (from the code):** the brand is combined with the slot, tag, search and FAV that are on. Every brand has at least one item, but not in every slot
+- **Changed, for brands and tags alike:** the page lists only those with clothes under the other filters, each with its number of items, names those filters, and has a SHOW ALL button that switches them off. The arrows skip empty ones. An empty catalog says so and offers CLEAR ALL FILTERS
+- One piece of code now does both pages (`BuildChoiceView`, `GetChoices`, `StepChoice` in `_UI`; `CountBrands`, `CountTags` in `_Catalog`)
+- Checked: scripts give the same known messages as before; only `_UI` and `_Catalog` changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -418,7 +425,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.45: painting heights, brand page, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.46: brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

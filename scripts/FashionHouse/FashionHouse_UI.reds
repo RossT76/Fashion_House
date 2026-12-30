@@ -477,8 +477,7 @@ public class FashionHousePopup extends InGamePopup {
   private let m_category: Int32;
   private let m_brandIndex: Int32;
   private let m_tagIndex: Int32;
-  private let m_tagPage: Int32;
-  private let m_brandPage: Int32;
+  private let m_choicePage: Int32; // page of the brand or tag picker
   private let m_favoritesOnly: Bool;
   private let m_searchQuery: String;
   private let m_page: Int32;
@@ -1010,7 +1009,7 @@ public class FashionHousePopup extends InGamePopup {
 
     // Mode 3: All tags at once
     if this.m_viewMode == 3 {
-      this.BuildTagView();
+      this.BuildChoiceView(false);
       this.BuildFooterBar();
       return;
     };
@@ -1024,7 +1023,7 @@ public class FashionHousePopup extends InGamePopup {
 
     // Mode 5: All brands at once
     if this.m_viewMode == 5 {
-      this.BuildBrandView();
+      this.BuildChoiceView(true);
       this.BuildFooterBar();
       return;
     };
@@ -1121,6 +1120,11 @@ public class FashionHousePopup extends InGamePopup {
       this.AddBtn(row, "SLOT", 190.0, 114.0, 30, "slot_pick", idx, item.idStr, false);
       this.AddBtn(row, isFav ? "FAV" : "+", 140.0, 114.0, 32, "fav_toggle", idx, item.idStr, isFav);
       idx += 1;
+    };
+
+    if total == 0 {
+      this.AddLabel(this.MakeRow(18.0), "NOTHING MATCHES ALL OF THESE FILTERS TOGETHER");
+      this.AddBtn(this.MakeRow(18.0), "CLEAR ALL FILTERS", 480.0, 74.0, 32, "filters_clr", 0, "", true);
     };
 
     this.m_fitToken += 1;
@@ -1240,70 +1244,131 @@ public class FashionHousePopup extends InGamePopup {
     lbl.Reparent(parent);
   }
 
-  // Click on the brand name in the catalog: every brand as a button, 36 to a page
-  private func BuildBrandView() -> Void {
-    let brands = this.m_catalog.GetBrands();
-    let pageSize = 36;
-    let pages = (ArraySize(brands) + pageSize - 1) / pageSize;
-    if this.m_brandPage >= pages { this.m_brandPage = pages - 1; };
-    if this.m_brandPage < 0 { this.m_brandPage = 0; };
-
-    let topRow = this.MakeRow(18.0);
-    this.AddBtn(topRow, "< BACK TO CATALOG", 420.0, 70.0, 30, "mode_cat", 0, "", false);
-    this.AddBtn(topRow, "< PREV", 220.0, 70.0, 30, "brandpage", -1, "", false);
-    this.AddBtn(topRow, "NEXT >", 220.0, 70.0, 30, "brandpage", 1, "", false);
-    this.AddLabel(topRow, s"CHOOSE A BRAND   (\(ArraySize(brands) - 1) BRANDS, PAGE \(this.m_brandPage + 1) / \(pages))");
-
-    let row = this.MakeRow(12.0);
-    let col = 0;
-    let i = this.m_brandPage * pageSize;
-    while i < ArraySize(brands) && i < (this.m_brandPage + 1) * pageSize {
-      if col == 3 {
-        row = this.MakeRow(12.0);
-        col = 0;
+  // The brands (or tags) that have clothes together with the other filters that are on, as places in the full list
+  private func GetChoices(brands: Bool, out counts: array<Int32>) -> array<Int32> {
+    let names = this.m_catalog.GetBrands();
+    let brand = "ALL BRANDS";
+    let tagNames = this.m_catalog.GetTags();
+    let tagFilter = "ALL TAGS";
+    if !brands && this.m_brandIndex > 0 && this.m_brandIndex < ArraySize(names) {
+      brand = names[this.m_brandIndex];
+    };
+    if brands && this.m_tagIndex > 0 && this.m_tagIndex < ArraySize(tagNames) {
+      tagFilter = tagNames[this.m_tagIndex];
+    };
+    let items = this.m_catalog.Filter(this.m_category, brand, tagFilter, this.m_searchQuery, this.m_favoritesOnly);
+    counts = brands ? this.m_catalog.CountBrands(items) : this.m_catalog.CountTags(items);
+    let choices: array<Int32>;
+    let i = 0;
+    while i < ArraySize(counts) {
+      if i == 0 || counts[i] > 0 {
+        ArrayPush(choices, i);
       };
-      let name = UTF8StrUpper(brands[i]);
-      if StrLen(name) > 36 {
-        name = StrLeft(name, 35) + ".";
-      };
-      this.AddBtn(row, name, 614.0, 64.0, 26, "brand_set", i, "", i == this.m_brandIndex);
-      col += 1;
       i += 1;
+    };
+    return choices;
+  }
+
+  // Which other filters are on, in words. "" = none
+  private func DescribeFilters(brands: Bool) -> String {
+    let text = "";
+    if this.m_category > 0 {
+      text += "   " + FHSlotHelper.GetCategoryName(this.m_category);
+    };
+    if this.m_favoritesOnly {
+      text += "   FAV";
+    };
+    let names = brands ? this.m_catalog.GetTags() : this.m_catalog.GetBrands();
+    let at = brands ? this.m_tagIndex : this.m_brandIndex;
+    if at > 0 && at < ArraySize(names) {
+      text += "   " + UTF8StrUpper(names[at]);
+    };
+    if NotEquals(this.m_searchQuery, "") {
+      text += "   \"" + this.m_searchQuery + "\"";
+    };
+    if StrLen(text) > 50 {
+      text = StrLeft(text, 49) + ".";
+    };
+    return text;
+  }
+
+  // The arrows next to the brand and the tag: the next one that has clothes
+  private func StepChoice(brands: Bool, step: Int32) -> Void {
+    let counts: array<Int32>;
+    let choices = this.GetChoices(brands, counts);
+    let size = ArraySize(choices);
+    let current = brands ? this.m_brandIndex : this.m_tagIndex;
+    let next = 0;
+    let i = 0;
+    if step > 0 {
+      while i < size {
+        if choices[i] > current {
+          next = choices[i];
+          break;
+        };
+        i += 1;
+      };
+    } else {
+      next = choices[size - 1];
+      i = size - 1;
+      while i >= 0 {
+        if choices[i] < current {
+          next = choices[i];
+          break;
+        };
+        i -= 1;
+      };
+    };
+    if brands {
+      this.m_brandIndex = next;
+    } else {
+      this.m_tagIndex = next;
     };
   }
 
-  // Click on the tag name in the catalog: every tag as a button, 60 to a page
-  private func BuildTagView() -> Void {
-    let tagNames = this.m_catalog.GetTags();
-    let pageSize = 60;
-    let pages = (ArraySize(tagNames) + pageSize - 1) / pageSize;
-    if this.m_tagPage >= pages { this.m_tagPage = pages - 1; };
-    if this.m_tagPage < 0 { this.m_tagPage = 0; };
+  // Click on the brand or tag name in the catalog: all of them as buttons, with how many clothes each one has.
+  // Those with nothing to show are left out
+  private func BuildChoiceView(brands: Bool) -> Void {
+    let names = brands ? this.m_catalog.GetBrands() : this.m_catalog.GetTags();
+    let counts: array<Int32>;
+    let choices = this.GetChoices(brands, counts);
+    let current = brands ? this.m_brandIndex : this.m_tagIndex;
+    let columns = brands ? 3 : 5;
+    let width = brands ? 614.0 : 364.0;
+    let maxLen = brands ? 28 : 14;
+    let pageSize = brands ? 36 : 60;
+    let pages = (ArraySize(choices) + pageSize - 1) / pageSize;
+    if this.m_choicePage >= pages { this.m_choicePage = pages - 1; };
+    if this.m_choicePage < 0 { this.m_choicePage = 0; };
 
     let topRow = this.MakeRow(18.0);
     this.AddBtn(topRow, "< BACK TO CATALOG", 420.0, 70.0, 30, "mode_cat", 0, "", false);
-    this.AddBtn(topRow, "< PREV", 220.0, 70.0, 30, "tagpage", -1, "", false);
-    this.AddBtn(topRow, "NEXT >", 220.0, 70.0, 30, "tagpage", 1, "", false);
-    let lbl = new inkText();
-    lbl.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
-    lbl.SetFontSize(30);
-    lbl.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
-    lbl.SetText(s"CHOOSE A TAG   (\(ArraySize(tagNames) - 1) TAGS, PAGE \(this.m_tagPage + 1) / \(pages))");
-    lbl.Reparent(topRow);
+    this.AddBtn(topRow, "< PREV", 220.0, 70.0, 30, "choicepage", -1, "", false);
+    this.AddBtn(topRow, "NEXT >", 220.0, 70.0, 30, "choicepage", 1, "", false);
+    let what = brands ? "CHOOSE A BRAND" : "CHOOSE A TAG";
+    this.AddLabel(topRow, s"\(what)   (\(ArraySize(choices) - 1) OF \(ArraySize(names) - 1), PAGE \(this.m_choicePage + 1) / \(pages))");
+
+    let filters = this.DescribeFilters(brands);
+    if NotEquals(filters, "") {
+      let fRow = this.MakeRow(18.0);
+      this.AddBtn(fRow, brands ? "SHOW ALL BRANDS" : "SHOW ALL TAGS", 420.0, 64.0, 28, "choice_all", 0, "", false);
+      this.AddLabel(fRow, "ONLY THOSE WITH CLOTHES IN:" + filters);
+    };
 
     let row = this.MakeRow(12.0);
     let col = 0;
-    let i = this.m_tagPage * pageSize;
-    while i < ArraySize(tagNames) && i < (this.m_tagPage + 1) * pageSize {
-      if col == 5 {
+    let i = this.m_choicePage * pageSize;
+    while i < ArraySize(choices) && i < (this.m_choicePage + 1) * pageSize {
+      if col == columns {
         row = this.MakeRow(12.0);
         col = 0;
       };
-      let name = UTF8StrUpper(tagNames[i]);
-      if StrLen(name) > 20 {
-        name = StrLeft(name, 19) + ".";
+      let at = choices[i];
+      let name = UTF8StrUpper(names[at]);
+      if StrLen(name) > maxLen {
+        name = StrLeft(name, maxLen - 1) + ".";
       };
-      this.AddBtn(row, name, 364.0, 64.0, 26, "tag_set", i, "", i == this.m_tagIndex);
+      this.AddBtn(row, s"\(name) (\(counts[at]))", width, 64.0, 26, brands ? "brand_set" : "tag_set", at, "", at == current);
       col += 1;
       i += 1;
     };
@@ -1449,81 +1514,55 @@ public class FashionHousePopup extends InGamePopup {
       this.RebuildUI();
       return true;
     };
-    if Equals(tag, "brand_next") {
-      let brands = this.m_catalog.GetBrands();
-      if ArraySize(brands) > 0 {
-        this.m_brandIndex = (this.m_brandIndex + 1) % ArraySize(brands);
-      };
+    if Equals(tag, "brand_next") || Equals(tag, "brand_prev") {
+      this.StepChoice(true, Equals(tag, "brand_next") ? 1 : -1);
       this.m_page = 0;
       this.RefreshFiltered();
       this.RebuildUI();
       return true;
     };
-    if Equals(tag, "brand_prev") {
-      let brands = this.m_catalog.GetBrands();
-      if ArraySize(brands) > 0 {
-        this.m_brandIndex = this.m_brandIndex - 1;
-        if this.m_brandIndex < 0 { this.m_brandIndex = ArraySize(brands) - 1; };
-      };
+    if Equals(tag, "tag_next") || Equals(tag, "tag_prev") {
+      this.StepChoice(false, Equals(tag, "tag_next") ? 1 : -1);
       this.m_page = 0;
       this.RefreshFiltered();
       this.RebuildUI();
       return true;
     };
-    if Equals(tag, "brand_pick") {
-      this.m_brandPage = this.m_brandIndex / 36;
-      this.m_viewMode = 5;
+    if Equals(tag, "brand_pick") || Equals(tag, "tag_pick") {
+      let brands = Equals(tag, "brand_pick");
+      let counts: array<Int32>;
+      let choices = this.GetChoices(brands, counts);
+      let at = ArrayFindFirst(choices, brands ? this.m_brandIndex : this.m_tagIndex);
+      this.m_choicePage = (at > 0 ? at : 0) / (brands ? 36 : 60);
+      this.m_viewMode = brands ? 5 : 3;
       this.RebuildUI();
       return true;
     };
-    if Equals(tag, "brandpage") {
-      this.m_brandPage += clicked.actionArg;
+    if Equals(tag, "choicepage") {
+      this.m_choicePage += clicked.actionArg;
       this.RebuildUI();
       return true;
     };
-    if Equals(tag, "brand_set") {
-      this.m_brandIndex = clicked.actionArg;
+    if Equals(tag, "choice_all") || Equals(tag, "filters_clr") {
+      // Switches the other filters off. In a picker its own choice stays
+      if this.m_viewMode != 5 { this.m_brandIndex = 0; };
+      if this.m_viewMode != 3 { this.m_tagIndex = 0; };
+      this.m_category = 0;
+      this.m_favoritesOnly = false;
+      this.m_searchQuery = "";
+      this.m_choicePage = 0;
+      this.m_page = 0;
+      this.RefreshFiltered();
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "brand_set") || Equals(tag, "tag_set") {
+      if Equals(tag, "brand_set") {
+        this.m_brandIndex = clicked.actionArg;
+      } else {
+        this.m_tagIndex = clicked.actionArg;
+      };
       this.m_viewMode = 0;
-      this.m_page = 0;
-      this.RefreshFiltered();
-      this.RebuildUI();
-      return true;
-    };
-    if Equals(tag, "tag_pick") {
-      this.m_tagPage = this.m_tagIndex / 60;
-      this.m_viewMode = 3;
-      this.RebuildUI();
-      return true;
-    };
-    if Equals(tag, "tagpage") {
-      this.m_tagPage += clicked.actionArg;
-      this.RebuildUI();
-      return true;
-    };
-    if Equals(tag, "tag_set") {
-      this.m_tagIndex = clicked.actionArg;
-      this.m_viewMode = 0;
-      this.m_page = 0;
-      this.RefreshFiltered();
-      this.RebuildUI();
-      return true;
-    };
-    if Equals(tag, "tag_next") {
-      let tagNames = this.m_catalog.GetTags();
-      if ArraySize(tagNames) > 0 {
-        this.m_tagIndex = (this.m_tagIndex + 1) % ArraySize(tagNames);
-      };
-      this.m_page = 0;
-      this.RefreshFiltered();
-      this.RebuildUI();
-      return true;
-    };
-    if Equals(tag, "tag_prev") {
-      let tagNames = this.m_catalog.GetTags();
-      if ArraySize(tagNames) > 0 {
-        this.m_tagIndex = this.m_tagIndex - 1;
-        if this.m_tagIndex < 0 { this.m_tagIndex = ArraySize(tagNames) - 1; };
-      };
       this.m_page = 0;
       this.RefreshFiltered();
       this.RebuildUI();

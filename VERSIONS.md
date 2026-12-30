@@ -58,6 +58,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.43 | Claude | released, not yet tested in game | 0.9.42 plus: designer closes only when the window model is in its pose |
 | 0.9.44 | Claude | released, not yet tested in game | 0.9.43 plus: brand name opens a page with all brands |
 | 0.9.45 | Claude | released, not yet tested in game | 0.9.44 plus: back wall paintings lined up |
-| 0.9.46 | Claude | claimed | Brand and tag pages leave out empty ones |
+| 0.9.46 | Claude | released, not yet tested in game | 0.9.45 plus: brand and tag pages leave out empty ones |
 
 **Next free number: 0.9.47**

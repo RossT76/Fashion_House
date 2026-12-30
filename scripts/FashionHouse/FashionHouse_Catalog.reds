@@ -35,6 +35,8 @@ public class FHClothingItem {
   public let category: Int32;
   public let brand: String;
   public let tags: array<String>;
+  public let brandAt: Int32;          // place in GetBrands()
+  public let tagsAt: array<Int32>;    // places in GetTags()
 }
 
 public class FHCatalog {
@@ -165,6 +167,15 @@ public class FHCatalog {
 
     this.SortBrands();
     this.BuildTagList();
+    for entry in this.m_items {
+      entry.brandAt = ArrayFindFirst(this.m_brands, entry.brand);
+      for entryTag in entry.tags {
+        let at = ArrayFindFirst(this.m_tags, entryTag);
+        if at > 0 {
+          ArrayPush(entry.tagsAt, at);
+        };
+      };
+    };
     FTLog(s"[FashionHouse] Catalog indexed \(ArraySize(this.m_items)) clothing items across \(ArraySize(this.m_brands) - 1) brands and \(ArraySize(this.m_tags) - 1) tags (\(ArraySize(this.m_tagBoxes)) different ones seen).");
     let sample = "";
     for name in this.m_tags {
@@ -318,6 +329,32 @@ public class FHCatalog {
       };
     };
     return out;
+  }
+
+  // How many of these items each brand has, in the order of GetBrands(). The first number is all of them
+  public func CountBrands(items: array<ref<FHClothingItem>>) -> array<Int32> {
+    let counts: array<Int32>;
+    ArrayResize(counts, ArraySize(this.m_brands));
+    counts[0] = ArraySize(items);
+    for item in items {
+      if item.brandAt > 0 {
+        counts[item.brandAt] += 1;
+      };
+    };
+    return counts;
+  }
+
+  // The same for GetTags()
+  public func CountTags(items: array<ref<FHClothingItem>>) -> array<Int32> {
+    let counts: array<Int32>;
+    ArrayResize(counts, ArraySize(this.m_tags));
+    counts[0] = ArraySize(items);
+    for item in items {
+      for at in item.tagsAt {
+        counts[at] += 1;
+      };
+    };
+    return counts;
   }
 
   private func LoadFavorites() -> Void {
