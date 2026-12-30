@@ -55,6 +55,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.40 | Claude | released, not yet tested in game | 0.9.39 plus: paintings on the walls, shoes, clothes and accessories on the shelves |
 | 0.9.41 | Claude | released, not yet tested in game | 0.9.40 plus: middle mouse button moves the preview; instructions corrected |
 | 0.9.42 | Claude | released, not yet tested in game | 0.9.41 plus: paintings over the sofas raised |
-| 0.9.43 | Claude | claimed | Designer closes only when the window model is in its pose |
+| 0.9.43 | Claude | released, not yet tested in game | 0.9.42 plus: designer closes only when the window model is in its pose |
 
 **Next free number: 0.9.44**

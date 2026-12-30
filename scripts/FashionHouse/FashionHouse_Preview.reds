@@ -752,7 +752,11 @@ public class FHPreviewSystem extends ScriptableSystem {
         this.m_draftEntries
       );
     };
-    this.ClosePreview();
+    // The preview stays open: the menu closes it once the window model is ready
+  }
+
+  public func GetTargetWindow() -> Int32 {
+    return this.m_targetWindowIdx;
   }
 
   public func ClosePreview() -> Void {

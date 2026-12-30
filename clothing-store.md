@@ -306,6 +306,13 @@
 - Checked: only these four paintings and their frames moved
 - **In game (user, 30 Dec 12:14):** middle drag moves the model and the window stays open; turning a posed model all the way round keeps the ankles right, and R resets. Keep `footSnapIkEnabled` off in every pose
 
+## 0.9.43: designer closes when the window model is ready (30 Dec, built by Claude on 0.9.42, not yet tested in game)
+- **User, 30 Dec 12:19:** after Apply, the model was seen in its default stance and took its pose some seconds later
+- **Cause:** the designer closed at once, while the new window model still had to be dressed, posed and frozen (about 4 s, longer if garments load slowly)
+- **Changed:** after Apply the designer stays open, dimmed, with "DRESSING WINDOW N..." at the top, and closes when `IsWindowReady` is true (15 s at most). ESC still closes it sooner; the outfit is saved already
+- **Log:** `Apply: window model ready= after N checks` (one check is 0.1 s)
+- Checked: scripts give the same known messages as before; only `_UI`, `_Preview` and `_Mannequins` changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -398,7 +405,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.42: painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.43: Apply shows the model already posed, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

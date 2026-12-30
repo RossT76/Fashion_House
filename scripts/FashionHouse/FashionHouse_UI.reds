@@ -433,7 +433,25 @@ public class FHPreviewKeyTick extends DelayCallback {
   }
 }
 
+public class FHApplyWaitTick extends DelayCallback {
+  public let m_popup: wref<FashionHousePopup>;
+
+  public static func Create(popup: ref<FashionHousePopup>) -> ref<FHApplyWaitTick> {
+    let cb = new FHApplyWaitTick();
+    cb.m_popup = popup;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_popup) {
+      this.m_popup.WaitForWindow();
+    };
+  }
+}
+
 public class FashionHousePopup extends InGamePopup {
+  private let m_applying: Bool;       // Apply was clicked: waiting for the window model to stand in its pose
+  private let m_applyTicks: Int32;
   private let m_sys: ref<FashionHouseSystem>;
   private let m_prev: ref<FHPreviewSystem>;
   private let m_fitToken: Int32;
@@ -811,7 +829,26 @@ public class FashionHousePopup extends InGamePopup {
     };
   }
 
+  // Closes the menu as soon as the window model is dressed and in its pose, so its changes are never seen.
+  // The outfit is saved already, so ESC can still close it earlier. Gives up waiting after 15 s
+  public func WaitForWindow() -> Void {
+    if !this.m_applying {
+      return;
+    };
+    this.m_applyTicks += 1;
+    let ready = this.m_sys.IsWindowReady(this.m_prev.GetTargetWindow());
+    if ready || this.m_applyTicks > 150 {
+      FTLog(s"[FashionHouse] Apply: window model ready=\(ready) after \(this.m_applyTicks) checks");
+      this.m_applying = false;
+      this.m_prev.ClosePreview();
+      this.Close();
+      return;
+    };
+    GameInstance.GetDelaySystem(this.GetGame()).DelayCallback(FHApplyWaitTick.Create(this), 0.1, false);
+  }
+
   protected cb func OnHide() -> Void {
+    this.m_applying = false;
     this.StopPreviewInput();
     if IsDefined(this.m_prev) && this.m_prev.IsActive() {
       this.m_prev.ClosePreview();
@@ -892,6 +929,9 @@ public class FashionHousePopup extends InGamePopup {
       if NotEquals(errMsg, "") {
         h1.SetTintColor(HDRColor(0.95, 0.30, 0.25, 1.0));
         h1.SetText("PREVIEW FAILED TO LOAD");
+      } else if this.m_applying {
+        h1.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
+        h1.SetText(s"DRESSING WINDOW \(this.m_selectedMannequin + 1)...");
       } else {
         h1.SetTintColor(HDRColor(0.92, 0.78, 0.30, 1.0));
         h1.SetText(s"STUDIO PREVIEW  •  TARGET: WINDOW \(this.m_selectedMannequin + 1)");
@@ -905,6 +945,9 @@ public class FashionHousePopup extends InGamePopup {
       if NotEquals(errMsg, "") {
         h2.SetTintColor(HDRColor(0.98, 0.72, 0.68, 1.0));
         h2.SetText(s"\(errMsg)  —  Press CANCEL or ESC to close");
+      } else if this.m_applying {
+        h2.SetTintColor(HDRColor(0.84, 0.80, 0.72, 1.0));
+        h2.SetText("This closes by itself when the model is in its pose");
       } else {
         h2.SetTintColor(HDRColor(0.84, 0.80, 0.72, 1.0));
         h2.SetText(s"TARGET RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
@@ -1258,6 +1301,9 @@ public class FashionHousePopup extends InGamePopup {
     if !evt.IsAction(n"click") {
       return false;
     };
+    if this.m_applying {
+      return true;
+    };
     let targetWidget = evt.GetCurrentTarget();
     let clicked: ref<FHActionButton> = null;
     for b in this.m_buttons {
@@ -1274,7 +1320,15 @@ public class FashionHousePopup extends InGamePopup {
     let tag = clicked.actionTag;
     if Equals(tag, "apply_window") {
       if IsDefined(this.m_prev) {
-        this.m_prev.CommitDraftToWindow();
+        if this.m_prev.IsActive() {
+          this.m_prev.CommitDraftToWindow();
+          this.m_applying = true;
+          this.m_applyTicks = 0;
+          this.m_container.SetOpacity(0.35);
+          this.BuildStageOverlays();
+          this.WaitForWindow();
+          return true;
+        };
       };
       this.Close();
       return true;

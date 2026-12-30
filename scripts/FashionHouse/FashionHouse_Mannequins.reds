@@ -266,6 +266,12 @@ public class FashionHouseSystem extends ScriptableSystem {
     this.SpawnMannequin(index);
   }
 
+  // True once the window model is dressed, in its pose and frozen (or is not there at all)
+  public func IsWindowReady(index: Int32) -> Bool {
+    let m = this.GetMannequin(index);
+    return !IsDefined(m) || !m.spawned || m.settledToken == m.applyToken;
+  }
+
   public func SaveLookbookFromDraft(isMale: Bool, entries: array<ref<FHSlotEntry>>, lookName: String) -> Void {
     if ArraySize(entries) == 0 {
       return;
