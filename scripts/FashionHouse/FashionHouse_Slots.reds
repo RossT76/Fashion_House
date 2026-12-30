@@ -3,6 +3,7 @@
 
 module EquipmentEx
 import FashionHouse.Storage.*
+import RedFileSystem.*
 
 public class RegisterFHOutfitSlotsToNPCs extends ScriptableTweak {
   private func EnsureMannequinSlots(batch: ref<TweakDBBatch>, charID: TweakDBID) -> Void {
@@ -660,6 +661,136 @@ public class FHDresser extends ScriptableSystem {
       i += 1;
     };
     return true;
+  }
+}
+
+// How far a model is raised (+) or lowered (-) for its shoes. The game's own shoes, heels too, are made to stand on the floor
+// line. Modded heels often reach below it; mods that lift V for them do not lift our models. The player sets the height
+// once per kind of shoe in the designer (POSE page); it then counts for every model wearing it. Colours share the height
+// where the shoe's names show that they belong together (the game's own shoes and ArchiveXL's shoe!colour)
+public class FHShoeService extends ScriptableService {
+  private let m_loaded: Bool;
+  private let m_keys: array<String>;
+  private let m_mm: array<Int32>;
+
+  private func Load() -> Void {
+    if this.m_loaded {
+      return;
+    };
+    this.m_loaded = true;
+    let storage = FHStorage.Get();
+    if !IsDefined(storage) || NotEquals(storage.Exists("shoe_heights.txt"), FileSystemStatus.True) {
+      return;
+    };
+    let file = storage.GetFile("shoe_heights.txt");
+    if !IsDefined(file) {
+      return;
+    };
+    for line in file.ReadAsLines() {
+      if StrContains(line, "=") {
+        ArrayPush(this.m_keys, StrBeforeFirst(line, "="));
+        ArrayPush(this.m_mm, StringToInt(StrReplace(StrAfterFirst(line, "="), "\r", ""), 0));
+      };
+    };
+  }
+
+  public static func Key(itemStr: String) -> String {
+    let rec = TweakDBInterface.GetClothingRecord(TDBID.Create(itemStr));
+    if !IsDefined(rec) {
+      return "";
+    };
+    let app = NameToString(rec.AppearanceName());
+    if StrContains(app, "!") {
+      return StrBeforeFirst(app, "!"); // ArchiveXL: shoe!colour
+    };
+    if !FHDresser.IsModded(rec) {
+      let parts = StrSplit(app, "_"); // the game's own: s1_casual_01_old_01_
+      if ArraySize(parts) >= 3 {
+        return parts[0] + "_" + parts[1] + "_" + parts[2];
+      };
+    };
+    return itemStr;
+  }
+
+  public func Get(itemStr: String) -> Int32 {
+    this.Load();
+    let at = ArrayFindFirst(this.m_keys, FHShoeService.Key(itemStr));
+    return at >= 0 ? this.m_mm[at] : 0;
+  }
+
+  public func Set(itemStr: String, mm: Int32) -> Void {
+    this.Load();
+    let key = FHShoeService.Key(itemStr);
+    if Equals(key, "") {
+      return;
+    };
+    let value = Clamp(mm, -60, 200);
+    let at = ArrayFindFirst(this.m_keys, key);
+    if at >= 0 {
+      this.m_mm[at] = value;
+    } else {
+      ArrayPush(this.m_keys, key);
+      ArrayPush(this.m_mm, value);
+    };
+    let lines: array<String>;
+    let i = 0;
+    while i < ArraySize(this.m_keys) {
+      if this.m_mm[i] != 0 {
+        ArrayPush(lines, s"\(this.m_keys[i])=\(this.m_mm[i])");
+      };
+      i += 1;
+    };
+    let storage = FHStorage.Get();
+    if IsDefined(storage) {
+      let file = storage.GetFile("shoe_heights.txt");
+      if IsDefined(file) {
+        file.WriteLines(lines, FileSystemWriteMode.Truncate);
+      };
+    };
+    FTLog(s"[FashionHouse] Shoe height \(key): \(value) mm");
+  }
+}
+
+public abstract class FHShoes {
+  public static func Service() -> ref<FHShoeService> {
+    return GameInstance.GetScriptableServiceContainer().GetService(n"EquipmentEx.FHShoeService") as FHShoeService;
+  }
+
+  // The shoes among these clothes, "" = none
+  public static func Find(slots: array<TweakDBID>, items: array<String>) -> String {
+    let i = 0;
+    while i < ArraySize(items) {
+      if Equals(slots[i], t"OutfitSlots.Feet") {
+        return items[i];
+      };
+      i += 1;
+    };
+    return "";
+  }
+
+  // Moves only the drawn body, so it works on a frozen model
+  public static func Apply(npc: ref<NPCPuppet>, slots: array<TweakDBID>, items: array<String>) -> Void {
+    let root = npc.FindComponentByName(n"root") as IPlacedComponent;
+    if !IsDefined(root) {
+      return;
+    };
+    let shoes = FHShoes.Find(slots, items);
+    let mm = Equals(shoes, "") ? 0 : FHShoes.Service().Get(shoes);
+    root.SetLocalPosition(Vector4(0.0, 0.0, Cast<Float>(mm) * 0.001, 1.0));
+  }
+
+  // Log only: heel bones above the floor, to compare with the pose files
+  public static func LogFeet(npc: ref<NPCPuppet>, floorZ: Float, label: String, slots: array<TweakDBID>, items: array<String>) -> Void {
+    let left: WorldTransform;
+    let right: WorldTransform;
+    let slotPart = npc.GetSlotComponent();
+    if IsDefined(slotPart) && slotPart.GetSlotTransform(n"LeftFoot", left) && slotPart.GetSlotTransform(n"RightFoot", right) {
+      let shoes = FHShoes.Find(slots, items);
+      let mm = Equals(shoes, "") ? 0 : FHShoes.Service().Get(shoes);
+      FTLog(s"[FashionHouse] Feet \(label): left=\(WorldPosition.GetZ(WorldTransform.GetWorldPosition(left)) - floorZ) right=\(WorldPosition.GetZ(WorldTransform.GetWorldPosition(right)) - floorZ) shoes=\(shoes) set=\(mm) mm");
+    } else {
+      FTLog(s"[FashionHouse] Feet \(label): not found");
+    };
   }
 }
 

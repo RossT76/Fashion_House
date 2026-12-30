@@ -370,6 +370,15 @@
 - **0.9.49 in game (from the logs, 30 Dec 15:13 and 15:21):** two visits, all four windows dressed in full, modded garments one at a time, third-person item arrived on every model, nothing skipped, no ArchiveXL "will crash the game" warning. This was without the turtleneck (test a). Putting it back on (test b) and the restart after that (test c) are still open
 - Checked: only the counter's clothes were replaced; no book touches another or the counter
 
+## 0.9.51: height of the shoes (30 Dec, built by Claude on 0.9.50, not yet tested in game)
+User: "Heels vs flats still needs work", with a picture of window 2 (Items.CasualShoes_01_old_01, pose ARMS CROSSED 2): flat sneakers that look raised.
+- Measured from the model and pose files: these sneakers are within 2 to 3 mm of the floor in that pose. The head heights in the game's log match the calculation exactly, so the body is not lifted. All of the game's own player shoes, heels too, end within about 1 cm of the floor in the female poses. **The cause of the raised look is not found**; a missing contact shadow is only a guess.
+- Worst cases by calculation: male CATWALK (toe 17 to 18 mm in the floor), female pose 8 (6 to 9 mm in the floor), male pose 4 (right heel 7 to 11 mm in the floor). Not corrected.
+- Modded shoes were not measured. Heels made for a mod that lifts V (such as BodyLab with DigitalVixenCore) may sink on our models. None of the shoe mods in the user's `r6/tweaks` carries a heel height tag, so the height cannot be read from them.
+- New on the POSE page: FEET ON THE FLOOR with DOWN 1 CM, DOWN 2 MM, UP 2 MM, UP 1 CM and RESET. Moves the drawn body only (`root` component, local Z), from -6 to +20 cm. Kept at once in `r6/storages/FashionHouse/shoe_heights.txt` as shoe=mm, for that shoe in every window; CANCEL DRAFT does not undo it. Colours share the height for the game's own shoes and ArchiveXL's shoe!colour names; other mods' colours are set one by one.
+- The check for a dropped pose now ignores up and down movement under 27 cm, so a changed height does not trigger it.
+- The log has a line `Feet window N` with the heights of both heel bones, to compare with the files.
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -462,7 +471,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.50, in this order: put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.51, in this order: height of the shoes on the POSE page; put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

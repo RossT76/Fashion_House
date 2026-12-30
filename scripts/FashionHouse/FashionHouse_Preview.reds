@@ -494,6 +494,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     if stage == 6 {
       this.m_settledToken = dummyToken;
       this.TurnDummyInPlace();
+      this.SetDummyShoeHeight(npc);
       return;
     };
 
@@ -625,6 +626,34 @@ public class FHPreviewSystem extends ScriptableSystem {
       FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 2, 1),
       0.05
     );
+  }
+
+  // The shoes on the model, "" = none
+  public func GetDraftShoes() -> String {
+    let slots: array<TweakDBID>;
+    let items: array<String>;
+    FHSlotEntry.Split(this.m_draftEntries, slots, items);
+    return FHShoes.Find(slots, items);
+  }
+
+  private func SetDummyShoeHeight(npc: ref<NPCPuppet>) -> Void {
+    let slots: array<TweakDBID>;
+    let items: array<String>;
+    FHSlotEntry.Split(this.m_draftEntries, slots, items);
+    FHShoes.Apply(npc, slots, items);
+  }
+
+  // Raise or lower the model for its shoes, 0 = back to the start. Kept at once, for this shoe in every window
+  public func DraftMoveShoes(mm: Int32) -> Void {
+    let shoes = this.GetDraftShoes();
+    if !this.m_active || Equals(shoes, "") {
+      return;
+    };
+    FHShoes.Service().Set(shoes, mm == 0 ? 0 : FHShoes.Service().Get(shoes) + mm);
+    let npc = GameInstance.FindEntityByID(this.GetGameInstance(), this.m_dummyID) as NPCPuppet;
+    if IsDefined(npc) && npc.IsAttached() && this.m_settledToken == this.m_dummyToken {
+      this.SetDummyShoeHeight(npc);
+    };
   }
 
   public func DraftSetFacing(poseIndex: Int32) -> Void {

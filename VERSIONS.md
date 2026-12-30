@@ -63,6 +63,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.48 | Claude | released, replaced by 0.9.49: gaps found in the one-at-a-time dressing | 0.9.47 plus: crash after Apply: modded clothes go on one at a time |
 | 0.9.49 | Claude | released, shop visit without the turtleneck fine in game | 0.9.48 plus: dressing gate without gaps, crash-loop protection |
 | 0.9.50 | Claude | released, not yet tested in game | 0.9.49 plus: books under the coffee counter |
-| 0.9.51 | Claude | in progress | 0.9.50 plus: height of the shoes can be set in the designer |
+| 0.9.51 | Claude | released, not yet tested in game | 0.9.50 plus: height of the shoes can be set in the designer |
 
 **Next free number: 0.9.52**

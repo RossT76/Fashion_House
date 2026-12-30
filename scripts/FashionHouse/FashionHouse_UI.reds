@@ -1240,6 +1240,20 @@ public class FashionHousePopup extends InGamePopup {
       this.AddBtn(r2, FashionHouseSystem.GetPoseName(i), 364.0, 84.0, 30, "facing_set", i, "", i == facing);
       i += 1;
     };
+
+    let shoes = IsDefined(this.m_prev) ? this.m_prev.GetDraftShoes() : "";
+    if Equals(shoes, "") {
+      return;
+    };
+    let mm = FHShoes.Service().Get(shoes);
+    let height = mm == 0 ? "NOT CHANGED" : (mm > 0 ? s"RAISED \(mm) MM" : s"LOWERED \(-mm) MM");
+    this.AddLabel(this.MakeRow(18.0), s"FEET ON THE FLOOR: \(height)   (KEPT FOR THESE SHOES)");
+    let r3 = this.MakeRow(12.0);
+    this.AddBtn(r3, "DOWN 1 CM", 290.0, 84.0, 30, "shoe_move", -10, "", false);
+    this.AddBtn(r3, "DOWN 2 MM", 290.0, 84.0, 30, "shoe_move", -2, "", false);
+    this.AddBtn(r3, "UP 2 MM", 290.0, 84.0, 30, "shoe_move", 2, "", false);
+    this.AddBtn(r3, "UP 1 CM", 290.0, 84.0, 30, "shoe_move", 10, "", false);
+    this.AddBtn(r3, "RESET", 290.0, 84.0, 30, "shoe_move", 0, "", mm == 0);
   }
 
   private func AddLabel(parent: ref<inkCompoundWidget>, text: String) -> Void {
@@ -1479,6 +1493,11 @@ public class FashionHousePopup extends InGamePopup {
     };
     if Equals(tag, "stance_set") {
       if IsDefined(this.m_prev) { this.m_prev.DraftSetStance(clicked.actionArg); };
+      this.RebuildUI();
+      return true;
+    };
+    if Equals(tag, "shoe_move") {
+      if IsDefined(this.m_prev) { this.m_prev.DraftMoveShoes(clicked.actionArg); };
       this.RebuildUI();
       return true;
     };

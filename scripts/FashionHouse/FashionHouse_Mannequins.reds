@@ -11,6 +11,16 @@ public class FHSlotEntry {
   public let slotID: TweakDBID;
   public let slotStr: String;
   public let itemStr: String;
+
+  // The clothes as two lists, for FHShoes
+  public static func Split(entries: array<ref<FHSlotEntry>>, out slots: array<TweakDBID>, out items: array<String>) -> Void {
+    ArrayClear(slots);
+    ArrayClear(items);
+    for e in entries {
+      ArrayPush(slots, e.slotID);
+      ArrayPush(items, e.itemStr);
+    };
+  }
 }
 
 public class FHMannequinState {
@@ -359,6 +369,8 @@ public class FashionHouseSystem extends ScriptableSystem {
   // so its invisible box probably still pushes them up. Frozen models are therefore put back on the floor directly.
   private func KeepMannequinsOnFloor() -> Void {
     let gi = this.GetGameInstance();
+    let slots: array<TweakDBID>;
+    let items: array<String>;
     let i = 0;
     while i < ArraySize(this.m_mannequins) {
       let m = this.m_mannequins[i];
@@ -366,6 +378,8 @@ public class FashionHouseSystem extends ScriptableSystem {
         let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
         if IsDefined(npc) && npc.IsAttached() {
           FHSlotHelper.PinToFloor(npc, this.GetMannequinPosition(i), this.GetMannequinOrientation(i), s"window \(i + 1)");
+          FHSlotEntry.Split(m.entries, slots, items);
+          FHShoes.Apply(npc, slots, items); // the height of its shoes may have been changed for another window
           if IsDefined(m.poser) && m.poseRepairs < 3 && m.poser.HasDropped(npc) {
             m.poseRepairs += 1;
             m.poser.LogPose(npc, s"window \(i + 1) DROPPED, putting it back (\(m.poseRepairs))");
@@ -652,6 +666,12 @@ public class FashionHouseSystem extends ScriptableSystem {
     if stage == 6 {
       // Now that nothing can move it any more, set it exactly on the floor. TickProximity keeps checking
       m.settledToken = token;
+      let slots: array<TweakDBID>;
+      let items: array<String>;
+      FHSlotEntry.Split(m.entries, slots, items);
+      let floor = this.GetMannequinPosition(index);
+      FHShoes.LogFeet(npc, floor.Z, s"window \(index + 1)", slots, items);
+      FHShoes.Apply(npc, slots, items);
       if NotEquals(stance, n"None") && IsDefined(m.poser) {
         m.poser.Remember(npc);
       };
