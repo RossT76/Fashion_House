@@ -54,5 +54,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.39 | Claude | released, not yet tested in game | 0.9.38 plus: ankles should no longer twist when a posed model is turned; preview buttons gone, R resets the view |
 | 0.9.40 | Claude | released, not yet tested in game | 0.9.39 plus: paintings on the walls, shoes, clothes and accessories on the shelves |
 | 0.9.41 | Claude | released, not yet tested in game | 0.9.40 plus: middle mouse button moves the preview; instructions corrected |
+| 0.9.42 | Claude | claimed | Paintings over the sofas raised |
 
-**Next free number: 0.9.42**
+**Next free number: 0.9.43**
