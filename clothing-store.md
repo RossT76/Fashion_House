@@ -333,6 +333,16 @@
 - One piece of code now does both pages (`BuildChoiceView`, `GetChoices`, `StepChoice` in `_UI`; `CountBrands`, `CountTags` in `_Catalog`)
 - Checked: scripts give the same known messages as before; only `_UI` and `_Catalog` changed
 
+## 0.9.47: turtlenecks and balaclavas (30 Dec, built by Claude on 0.9.46, not yet tested in game)
+- **User, 30 Dec 13:33:** turtlenecks and balaclavas do not look right (Zenitex by scorpiontank): turtlenecks have no neck, balaclavas are not seen properly
+- **Turtlenecks, cause:** the mod has a first-person model (neck cut away) and a third-person one, chosen by the parts `&camera=fpp` and `&camera=tpp`. Our models got the first-person one. Rendered outside the game, it matches the screenshot; the third-person one fits our model well
+- **Fix (likely, not proven):** the game looks at the `AttachmentSlots.TppHead` slot; V has her head there, a mannequin nothing. New invisible `Items.FashionHouse_ThirdPerson` goes in that slot before any clothes (`WearThirdPerson`). It should cure every garment with camera versions. `FHHeadFitter` and `ShowHeadgear` stay in
+- **Balaclavas, cause:** our head was thicker than V's and stuck out at temples, jaw and crown (up to about 1 cm, worst on the male)
+- **Fix:** both heads made slimmer, on average 4 mm, checked against five balaclavas and turtlenecks for each sex (`fit.py`, `fit_heads.py` in `mannequins/source`). The ring that joins the body is unchanged
+- **New mannequin archive, md5 `a2a1c1f6674a3ed7a507badd2b8154c1`.** Every build must use it. It replaces `e3e6d981...`
+- **Log:** `Third person item:` should say `add=true`. `Parts with` now gives each part's model file as a number: for the female sleeveless turtleneck 5688206823146879888 is right, 4876152728606319570 is the first-person one
+- Checked: only the two head models changed in the mannequin archive, and only their shape; scripts give the same known messages as before
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -425,7 +435,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.46: brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.47: turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

@@ -505,6 +505,7 @@ public class FashionHouseSystem extends ScriptableSystem {
         npc.PrefetchAppearanceChange(finishApp);
         npc.ScheduleAppearanceChange(finishApp);
       };
+      FHSlotHelper.WearThirdPerson(npc);
       let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
       for s in allSlots {
         ts.RemoveItemFromSlot(npc, s);
@@ -514,6 +515,14 @@ public class FashionHouseSystem extends ScriptableSystem {
     };
 
     if stage == 2 {
+      // The third-person item first: clothes choose their version at the moment they are put on
+      if !FHSlotHelper.WearThirdPerson(npc) && attempt < 30 {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 2, attempt + 1), 0.10);
+        return;
+      };
+      if attempt >= 30 {
+        FTLog("[FashionHouse] Third person item: did not arrive");
+      };
       for e in m.entries {
         let tid = TDBID.Create(e.itemStr);
         if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {

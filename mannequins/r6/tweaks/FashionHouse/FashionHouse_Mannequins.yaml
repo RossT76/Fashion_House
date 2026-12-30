@@ -18,6 +18,14 @@ FashionHouse.Mannequin_Gender_Male:
   gender: Gender.Male
   entity: fashion_house\mannequins\fh_mannequin_male.ent
 
+# Invisible item for the mannequins' TppHead slot. The game gives a person third-person clothes if something other than
+# the first-person head is in that slot (V has her head there, other people nothing).
+Items.FashionHouse_ThirdPerson:
+  $base: Items.PlayerWaTppHead
+  entityName: player_head_item
+  appearanceName: empty_appearance_default
+  tags: [ TppHead, HideInUI ]
+
 Character.FashionHouse_Mannequin_Female:
   $base: Character.NightlifeWoman
   entityTemplatePath: fashion_house\mannequins\fh_mannequin_female.ent

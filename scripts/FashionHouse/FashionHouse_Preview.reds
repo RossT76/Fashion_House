@@ -367,6 +367,7 @@ public class FHPreviewSystem extends ScriptableSystem {
         npc.PrefetchAppearanceChange(finishApp);
         npc.ScheduleAppearanceChange(finishApp);
       };
+      FHSlotHelper.WearThirdPerson(npc);
       let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
       for s in allSlots {
         ts.RemoveItemFromSlot(npc, s);
@@ -376,6 +377,14 @@ public class FHPreviewSystem extends ScriptableSystem {
     };
 
     if stage == 2 {
+      // The third-person item first: clothes choose their version at the moment they are put on
+      if !FHSlotHelper.WearThirdPerson(npc) && attempt < 30 {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 2, attempt + 1), 0.10);
+        return;
+      };
+      if attempt >= 30 {
+        FTLog("[FashionHouse] Third person item: did not arrive");
+      };
       let recSlots = TweakDBInterface.GetForeignKeyArray(npc.GetRecordID() + t".attachmentSlots");
       let v = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
       let vGender = IsDefined(v) ? NameToString(v.GetResolvedGenderName()) : "-";

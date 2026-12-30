@@ -16,6 +16,7 @@ public class RegisterFHOutfitSlotsToNPCs extends ScriptableTweak {
     ArrayPush(baseSlots, t"AttachmentSlots.Legs");
     ArrayPush(baseSlots, t"AttachmentSlots.Feet");
     ArrayPush(baseSlots, t"AttachmentSlots.Outfit");
+    ArrayPush(baseSlots, t"AttachmentSlots.TppHead");
     for bs in baseSlots {
       if !ArrayContains(characterSlots, bs) {
         ArrayPush(characterSlots, bs);
@@ -86,6 +87,25 @@ public abstract class FHSlotHelper {
     GameInstance.GetTeleportationFacility(npc.GetGame()).Teleport(npc, pos, angles);
   }
 
+  // Clothes come in a first-person version (neck, hood or whole hat cut away) and a third-person one. The game looks in
+  // the TppHead slot to choose, and a mannequin has nothing there. So it wears an invisible item in that slot.
+  // Call before any clothes go on. Returns true once the item is there
+  public static func WearThirdPerson(npc: ref<NPCPuppet>) -> Bool {
+    let ts = GameInstance.GetTransactionSystem(npc.GetGame());
+    let slot = t"AttachmentSlots.TppHead";
+    if IsDefined(ts.GetItemInSlot(npc, slot)) {
+      return true;
+    };
+    let itemID = ItemID.FromTDBID(t"Items.FashionHouse_ThirdPerson");
+    if !ts.IsSlotSpawningItem(npc, slot, itemID) {
+      let gave = ts.GiveItem(npc, itemID, 1);
+      let can = ts.CanPlaceItemInSlot(npc, slot, itemID);
+      let ok = ts.AddItemToSlot(npc, slot, itemID);
+      FTLog(s"[FashionHouse] Third person item: gave=\(gave) can=\(can) add=\(ok)");
+    };
+    return false;
+  }
+
   // Sets the position directly (no teleport, no physics). Only for frozen models
   public static func PinToFloor(npc: ref<NPCPuppet>, pos: Vector4, rot: Quaternion, label: String) -> Void {
     let now = npc.GetWorldPosition();
@@ -104,10 +124,10 @@ public abstract class FHSlotHelper {
     FTLog(s"[FashionHouse] Floor \(label) after: z=\(now.Z) wanted=\(pos.Z) off=\(Vector4.Distance(now, pos))");
   }
 
-  // Log only: the drawn parts of a modded head item, to see whether they exist and are switched on
+  // Log only: the drawn parts with a modded item, whether they are switched on, and which model file each one uses (as a number)
   public static func LogParts(npc: ref<NPCPuppet>, itemStr: String) -> Void {
     let rec = TweakDBInterface.GetClothingRecord(TDBID.Create(itemStr));
-    if !IsDefined(rec) || !rec.UseHeadgearGarmentAggregator() || !StrContains(NameToString(rec.AppearanceName()), "!") {
+    if !IsDefined(rec) || !StrContains(NameToString(rec.AppearanceName()), "!") {
       return;
     };
     let list = "";
@@ -115,6 +135,10 @@ public abstract class FHSlotHelper {
     for c in npc.GetComponents() {
       if IsDefined(c) && (c.IsA(n"entSkinnedMeshComponent") || c.IsA(n"entGarmentSkinnedMeshComponent")) {
         list += " " + NameToString(c.GetName()) + (c.IsEnabled() ? "" : "(off)");
+        let skinned = c as entSkinnedMeshComponent;
+        if IsDefined(skinned) {
+          list += s"=\(ResourceAsyncRef.GetHash(skinned.mesh))";
+        };
         count += 1;
       };
     };
