@@ -200,6 +200,69 @@ X=[dict(name='Coffee_Machine',data='dlc\\dlc6_apart\\loc_dlc6_apart_cct_dtn\\que
 # tray: drain along the open edge; glass: high end against the wall
 P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,IN,F+.02,180,(1,(IN-30.45)/2,.7))
 P(g,'Towel_Rack','rack',BX,29.79,F+1.35,-90); P(g,'Towel','towel',BX+.10,29.79,F+1.52,-90)   # wall between the door and the shower
+# Boutique interior polish (0.9.56): rugs, pillows, glowing stage branches, indoor plants & bonsai, VIP table, desk & console accents, bathroom spa touches
+M.update({
+    'rug_a':D+'textiles\\carpet\\neokitsch_carpet\\neokitsch_carpet_a.mesh',
+    'rug_b':D+'textiles\\carpet\\neokitsch_carpet\\neokitsch_carpet_b.mesh',
+    'pillow_a':D+'textiles\\bedding\\sofa_pillow\\sofa_pillow_a.mesh',
+    'pillow_b':D+'textiles\\bedding\\sofa_pillow\\sofa_pillow_b.mesh',
+    'pillow_c':D+'textiles\\bedding\\sofa_pillow\\sofa_pillow_c.mesh',
+    'pillow_d':D+'textiles\\bedding\\sofa_pillow\\sofa_pillow_d.mesh',
+    'branch_a':D+'containers\\vases\\arasaka_vase_glow_01\\arasaka_branch_glow_01_a.mesh',
+    'branch_b':D+'containers\\vases\\arasaka_vase_glow_01\\arasaka_branch_glow_01_b.mesh',
+    'pot_a':D+'containers\\planter\\kitsch_flower_pot\\kitsch_flower_pot_a.mesh',
+    'pot_b':D+'containers\\planter\\kitsch_flower_pot\\kitsch_flower_pot_b.mesh',
+    'ficus':'base\\environment\\vegetation\\trees\\ficus\\ficus_low.mesh',
+    'bamboo':'base\\environment\\vegetation\\shrubs\\bamboo\\bamboo_konpeki_single_a.mesh',
+    'bonsai':'base\\environment\\vegetation\\trees\\niwaki\\niwaki_bonsai_a.mesh',
+    'ottoman':D+'furniture\\lobby\\rich_asian_low_seat\\rich_asian_low_seat_a.mesh',
+    'sidetable':LR+'rich_asian_side_table\\rich_asian_side_table_a.mesh',
+    'vanity_mirror':D+'furniture\\bedroom\\mirror\\mirror_a_frame.mesh',
+    'mag_c':D+'misc\\paper\\magazine\\magazine_c.mesh',
+    'mag_i':D+'misc\\paper\\magazine\\magazine_i.mesh',
+    'champagne':D+'food\\drinks\\drink_bottle\\drink_bottle_d_champagne.mesh',
+    'flute':D+'dining_accessories\\tableware\\tableware_neokitsch\\tableware_neokitsch_a_glass_champagne_a.mesh',
+    'candle':D+'lighting\\candles\\nkts_candle\\nkts_candle_a.mesh',
+    'desk_lamp':D+'lighting\\residential\\corpo_lamp_desk\\corpo_lamp_desk_a.mesh',
+    'desk_org':D+'misc\\office\\desk_organizer\\desk_organizer_a.mesh',
+    'crane':D+'misc\\sculptures\\crane_sculpture_01\\crane_sculpture_01_a.mesh',
+    'nkt_lamp':D+'lighting\\residential\\neokitsch_lamp\\neokitsch_lamp_a.mesh',
+    'towel_rolls':D+'textiles\\bathwear\\towel\\towel_d_roll_pile.mesh',
+    'soap':'ep1\\environment\\decoration\\medical\\accessories\\soap_stack_01.mesh',
+})
+# Showroom additions
+P('20_Showroom','Rug_Showroom_Sofas','rug_b',-2324.20,20.20,12.845,90)
+P('20_Showroom','Pillow_Show_1','pillow_c',-2322.40,18.10,13.252,80)
+P('20_Showroom','Pillow_Show_2','pillow_d',-2322.40,22.25,13.266,100)
+P('20_Showroom','Pot_Showroom_N1','pot_a',-2333.20,25.25,12.850,0,(2.2,2.2,2.2))
+P('20_Showroom','Plant_Showroom_N1','ficus',-2333.20,25.25,13.250,20,(.22,.22,.22))
+P('20_Showroom','Pot_Entrance','pot_b',-2335.60,12.00,12.840,0,(1.8,1.8,1.8))
+P('20_Showroom','Bamboo_Entrance','bamboo',-2335.60,12.00,13.073,15,(.35,.35,.35))
+P('20_Showroom','Desk_Bonsai','bonsai',-2326.55,13.65,13.648,35,(.28,.28,.28))
+P('20_Showroom','Desk_Lamp','desk_lamp',-2327.35,13.75,13.640,-40)
+P('20_Showroom','Desk_Organizer','desk_org',-2327.40,15.10,13.640,15)
+# Console table centred beneath Art_Kimono on the notch wall (y 16.82), clear of Back_Sofa_1
+P('20_Showroom','Kimono_Console','sidetable',-2323.40,17.16,12.835,0)
+P('20_Showroom','Crane_Sculpture','crane',-2322.90,17.16,13.641,0,(.55,.55,.55))
+P('20_Showroom','Console_Lamp','nkt_lamp',-2323.90,17.16,13.640,0)
+# Fitting room additions
+P('30_Fitting_Room','Rug_FittingRoom','rug_a',-2330.92,29.10,12.855,0,(1.35,1.35,1.0))
+P('30_Fitting_Room','Stage_Branch_L','branch_a',-2333.37,32.30,13.224,25)
+P('30_Fitting_Room','Stage_Branch_R','branch_b',-2328.67,32.30,13.207,-35)
+P('30_Fitting_Room','Pillow_Fit_1','pillow_a',-2331.55,28.17,13.267,15)
+P('30_Fitting_Room','Pillow_Fit_2','pillow_b',-2330.30,28.17,13.257,-20)
+P('30_Fitting_Room','Fitting_Ottoman','ottoman',-2333.50,30.20,12.852,30)
+P('30_Fitting_Room','Changing_Mirror','vanity_mirror',-2335.60,31.30,13.715,135,(1,1,1),'default',90,0)
+P('30_Fitting_Room','Mag_Future','mag_c',-2331.22,29.55,13.302,18)
+P('30_Fitting_Room','Mag_Fashion','mag_i',-2331.12,29.62,13.317,-12)
+P('30_Fitting_Room','Champagne_Bottle','champagne',-2330.65,29.72,13.302,0)
+P('30_Fitting_Room','Champagne_Glass_1','flute',-2330.52,29.58,13.302,0)
+P('30_Fitting_Room','Champagne_Glass_2','flute',-2330.62,29.50,13.302,45)
+P('30_Fitting_Room','Table_Candle','candle',-2330.90,29.76,13.460,0)
+# Bathroom spa additions
+P('35_Bathroom','Bath_Towels','towel_rolls',-2322.12,29.42,13.717,90)
+P('35_Bathroom','Bath_Soap','soap',-2322.12,30.22,13.723,20,(.1,.1,.1))
+P('35_Bathroom','Bath_Candle','candle',-2322.15,30.35,13.878,0)
 g='40_Lights'
 P(g,'Dome_Bath','dome',(BX+IE)/2,(BY+IN)/2,BC-.001,0,(1,1,1),'on')   # our own small dome, in the middle of the bathroom ceiling; FH_Light_Bath in build_archive.py goes with it
 for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')
