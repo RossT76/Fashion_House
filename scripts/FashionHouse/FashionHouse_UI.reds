@@ -8,6 +8,7 @@ import EquipmentEx.*
 import FashionHouse.Catalog.*
 import FashionHouse.Mannequins.*
 import FashionHouse.Preview.*
+import FashionHouse.Storage.*
 
 public class FashionHouseMenuSystem extends ScriptableSystem {
   private let m_gameController: wref<inkGameController>;
@@ -830,14 +831,14 @@ public class FashionHousePopup extends InGamePopup {
   }
 
   // Closes the menu as soon as the window model is dressed and in its pose, so its changes are never seen.
-  // The outfit is saved already, so ESC can still close it earlier. Gives up waiting after 30 s
+  // The outfit is saved already, so ESC can still close it earlier. Gives up waiting after 45 s
   public func WaitForWindow() -> Void {
     if !this.m_applying {
       return;
     };
     this.m_applyTicks += 1;
     let ready = this.m_sys.IsWindowReady(this.m_prev.GetTargetWindow());
-    if ready || this.m_applyTicks > 300 {
+    if ready || this.m_applyTicks > 450 {
       FTLog(s"[FashionHouse] Apply: window model ready=\(ready) after \(this.m_applyTicks) checks");
       this.m_applying = false;
       this.m_prev.ClosePreview();
@@ -951,6 +952,12 @@ public class FashionHousePopup extends InGamePopup {
       } else {
         h2.SetTintColor(HDRColor(0.84, 0.80, 0.72, 1.0));
         h2.SetText(s"TARGET RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
+        for ent in draftEntries {
+          if FHGuard.Get().IsSkipped(ent.itemStr) {
+            h2.SetTintColor(HDRColor(0.98, 0.72, 0.40, 1.0));
+            h2.SetText(s"LEFT OFF AFTER A CRASH: \(FHGuard.Get().GetName(ent.itemStr))   |   PICK IT AGAIN TO RETRY");
+          };
+        };
       };
       h2.Reparent(this.m_stageHeader);
     };

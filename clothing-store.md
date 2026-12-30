@@ -353,6 +353,17 @@
 - Checked: the order logic run against a stand-in for the game (never two modded items loading, a failing item does not block the rest); scripts give the same known messages as before; only `_Slots`, `_Mannequins`, `_Preview` and `_UI` changed since 0.9.47
 - **Confirmed by the same log:** the turtleneck's third-person part was off and its first-person part on (`&camera=tpp(off)`)
 
+## 0.9.49: one gate for modded clothes, crash-loop protection (30 Dec, built by Claude on 0.9.48, not yet tested in game)
+- **0.9.48 was checked and had gaps** (user's request, 30 Dec 13:53): a second modded garment could start while one was still loading after its model was deleted (FEM/MASC, ESC, Apply again) or after 5 s; a Lookbook stripped the model mid-load; switching modded headgear bypassed the dresser; clothes went on after 3 s even without the third-person item. 0.9.47 and 0.9.48 were not tested in game
+- **One gate (`FHDresser`)** for the preview and all windows: third-person item, each modded garment, each modded headgear switch. It opens 0.3 s after the last one arrived, 1 s after a headgear switch, 2 s after a model vanished mid-load. A model with something loading is deleted only afterwards (`Retire`). Not arrived in 10 s: taken off; still loading at 20 s: no more modded clothes that session
+- **Modded** now means anything that does not use the game's own `player_..._item` files, not only ArchiveXL's dynamic items
+- **Third-person item** must be in its slot, no longer loading, plus 0.3 s, before the first garment. If it fails twice it is taken off and the model is dressed without it
+- **Crash-loop protection (`FHGuard`, `FashionHouse_Storage.reds`):** before each modded garment its name is written to `loading.txt` in `r6\storages\FashionHouse`, and removed once it has settled or the game is left normally. A name still there at the next start goes into `skipped.txt`: that garment is left off everywhere, the rest of the outfit stays, the saved outfit is not changed. The player gets a 10 s message with its name; the designer's header shows it too. Picking it again in the designer gives it another try. The third-person item is guarded the same way
+- **Limits:** the game's own clothes are not guarded. Any crash or forced quit during that second blames the garment. A crash later, for example while posing, is not caught
+- **Saved outfit:** the turtleneck was taken out of window 1 in `mannequins.txt` on 30 Dec 13:53 (user's request, game closed). Original: `backups\mannequins_2026-12-30_before-removing-turtleneck.txt`
+- **Proven (log, files):** the unfilled name in ArchiveXL's warning; the turtleneck's third-person part was off and its first-person part on; the mod's files are there. **Only likely:** that dressing ten items at once caused it; that the TppHead item makes the game choose third person; the waiting times
+- Checked: `tests/dressing_sim.py`, a copy of the logic run against a stand-in for the game: 1,500 sessions mixing Apply, four windows, Lookbooks, FEM/MASC, ESC, never two modded garments loading, never a garment before the third-person item. It cannot show how the real game behaves. Scripts give the same known messages as before; only script files changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -445,7 +456,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.48: Apply with many modded items does not crash, turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.49, in this order: visit the shop without the turtleneck; put it back on in the designer and Apply; restart and visit again. Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

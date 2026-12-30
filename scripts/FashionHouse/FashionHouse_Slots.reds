@@ -2,6 +2,7 @@
 // Uses module EquipmentEx so ExtraSlotConfig is directly accessible (same pattern as EquipmentEx_NPCs.reds).
 
 module EquipmentEx
+import FashionHouse.Storage.*
 
 public class RegisterFHOutfitSlotsToNPCs extends ScriptableTweak {
   private func EnsureMannequinSlots(batch: ref<TweakDBBatch>, charID: TweakDBID) -> Void {
@@ -87,25 +88,6 @@ public abstract class FHSlotHelper {
     GameInstance.GetTeleportationFacility(npc.GetGame()).Teleport(npc, pos, angles);
   }
 
-  // Clothes come in a first-person version (neck, hood or whole hat cut away) and a third-person one. The game looks in
-  // the TppHead slot to choose, and a mannequin has nothing there. So it wears an invisible item in that slot.
-  // Call before any clothes go on. Returns true once the item is there
-  public static func WearThirdPerson(npc: ref<NPCPuppet>) -> Bool {
-    let ts = GameInstance.GetTransactionSystem(npc.GetGame());
-    let slot = t"AttachmentSlots.TppHead";
-    if IsDefined(ts.GetItemInSlot(npc, slot)) {
-      return true;
-    };
-    let itemID = ItemID.FromTDBID(t"Items.FashionHouse_ThirdPerson");
-    if !ts.IsSlotSpawningItem(npc, slot, itemID) {
-      let gave = ts.GiveItem(npc, itemID, 1);
-      let can = ts.CanPlaceItemInSlot(npc, slot, itemID);
-      let ok = ts.AddItemToSlot(npc, slot, itemID);
-      FTLog(s"[FashionHouse] Third person item: gave=\(gave) can=\(can) add=\(ok)");
-    };
-    return false;
-  }
-
   // Sets the position directly (no teleport, no physics). Only for frozen models
   public static func PinToFloor(npc: ref<NPCPuppet>, pos: Vector4, rot: Quaternion, label: String) -> Void {
     let now = npc.GetWorldPosition();
@@ -164,7 +146,7 @@ public abstract class FHSlotHelper {
       return false;
     };
     if StrContains(NameToString(rec.AppearanceName()), "!") {
-      return FHHeadFitter.GetInstance(npc.GetGame()).Apply(npc, itemStr); // ArchiveXL dynamic item
+      return false; // ArchiveXL dynamic item: FHDresser.Fit does those, one at a time
     };
     if !rec.UseHeadgearGarmentAggregator() {
       return false;
@@ -314,36 +296,203 @@ public abstract class FHSlotHelper {
   }
 }
 
-// Puts clothes on the mannequins. The game's own clothes go on together, modded (ArchiveXL dynamic) ones strictly one at a
-// time, over all mannequins. Crash of 30 Dec 13:35: ten items at once, and ArchiveXL passed on a model name it had not filled
-// in yet ("...turtleneck_{gender}_{body}.mesh failed to load ... will crash the game when used")
+// Puts clothes on the mannequins. Everything that makes the game load a modded garment goes through one gate, shared by the
+// preview and all four window models: the invisible third-person item, each modded garment, and switching modded headgear.
+// The gate opens again only when the last one has arrived and settled. The game's own clothes go on together.
+// Crash of 30 Dec 13:35: ten items at once, and ArchiveXL passed on a model name it had not filled in yet
+// ("...turtleneck_{gender}_{body}.mesh failed to load ... will crash the game when used")
+public class FHDresserTick extends DelayCallback {
+  public let m_dresser: wref<FHDresser>;
+
+  public static func Create(dresser: ref<FHDresser>) -> ref<FHDresserTick> {
+    let cb = new FHDresserTick();
+    cb.m_dresser = dresser;
+    return cb;
+  }
+
+  public func Call() -> Void {
+    if IsDefined(this.m_dresser) {
+      this.m_dresser.Tick();
+    };
+  }
+}
+
 public class FHDresser extends ScriptableSystem {
+  private let m_busy: Bool;           // the gate is closed
+  private let m_busyID: EntityID;
   private let m_busyNPC: wref<NPCPuppet>;
   private let m_busySlot: TweakDBID;
-  private let m_busySince: Float;
   private let m_busyItem: String;
-  private let m_quietSince: Float; // when the item was seen to have arrived; 0 = not yet
-  private let m_gaveUp: array<String>;
+  private let m_age: Float;           // seconds since the gate closed. Counted in ticks, so a paused game does not count
+  private let m_done: Bool;           // arrived (or given up): only settling now
+  private let m_settle: Float;        // seconds left to settle
+  private let m_cancelled: Bool;
+  private let m_stuck: Bool;          // something never stopped loading: no more modded clothes this session
+  private let m_tries: array<String>;
+  private let m_fresh: array<String>; // models whose unwanted clothes still have to come off
+  private let m_ready: array<String>; // models that have the third-person item (or will never get it)
+  private let m_fitted: array<String>;
+  private let m_retired: array<EntityID>; // models to delete as soon as nothing is loading on them
 
   public static func GetInstance(gi: GameInstance) -> ref<FHDresser> {
     return GameInstance.GetScriptableSystemsContainer(gi).Get(n"EquipmentEx.FHDresser") as FHDresser;
   }
 
-  private func Now() -> Float {
-    return EngineTime.ToFloat(GameInstance.GetEngineTime(this.GetGameInstance()));
+  public static func ThirdPersonItem() -> String {
+    return "Items.FashionHouse_ThirdPerson";
   }
 
-  private func Wears(npc: ref<NPCPuppet>, slotID: TweakDBID, tid: TweakDBID) -> Bool {
-    let obj = GameInstance.GetTransactionSystem(npc.GetGame()).GetItemInSlot(npc, slotID);
-    return IsDefined(obj) && Equals(ItemID.GetTDBID(obj.GetItemID()), tid);
+  // Anything that does not use the game's own clothing files counts as modded
+  public static func IsModded(rec: ref<Clothing_Record>) -> Bool {
+    let entity = NameToString(rec.EntityName());
+    return StrContains(NameToString(rec.AppearanceName()), "!") || !StrBeginsWith(entity, "player_") || !StrContains(entity, "_item");
+  }
+
+  // Modded headgear made without ArchiveXL's dynamic names
+  public static func IsOldStyleHat(itemStr: String) -> Bool {
+    let rec = TweakDBInterface.GetClothingRecord(TDBID.Create(itemStr));
+    return IsDefined(rec) && FHDresser.IsModded(rec) && rec.UseHeadgearGarmentAggregator() && !StrContains(NameToString(rec.AppearanceName()), "!");
   }
 
   private func Key(npc: ref<NPCPuppet>, itemStr: String) -> String {
     return s"\(EntityID.GetHash(npc.GetEntityID()))/" + itemStr;
   }
 
-  private func PutOn(npc: ref<NPCPuppet>, slotID: TweakDBID, itemID: ItemID, itemStr: String) -> Void {
+  private func Count(list: array<String>, key: String) -> Int32 {
+    let n = 0;
+    for k in list {
+      if Equals(k, key) {
+        n += 1;
+      };
+    };
+    return n;
+  }
+
+  private func Without(list: array<String>, prefix: String) -> array<String> {
+    let kept: array<String>;
+    for k in list {
+      if !StrBeginsWith(k, prefix) {
+        ArrayPush(kept, k);
+      };
+    };
+    return kept;
+  }
+
+  private func Wears(npc: ref<NPCPuppet>, slotID: TweakDBID, itemStr: String) -> Bool {
+    let obj = GameInstance.GetTransactionSystem(npc.GetGame()).GetItemInSlot(npc, slotID);
+    return IsDefined(obj) && Equals(ItemID.GetTDBID(obj.GetItemID()), TDBID.Create(itemStr));
+  }
+
+  private func IsMine(npc: ref<NPCPuppet>) -> Bool {
+    return this.m_busy && Equals(this.m_busyID, npc.GetEntityID());
+  }
+
+  // ---- The gate ----
+
+  // Closes the gate and writes down what is about to load, before it does. If the game crashes, the note is still there
+  private func Close(npc: ref<NPCPuppet>, slotID: TweakDBID, itemStr: String, settleOnly: Float) -> Void {
+    FHGuard.Get().Begin(itemStr);
+    this.m_busy = true;
+    this.m_busyNPC = npc;
+    this.m_busyID = npc.GetEntityID();
+    this.m_busySlot = slotID;
+    this.m_busyItem = itemStr;
+    this.m_age = 0.0;
+    this.m_done = settleOnly > 0.0;
+    this.m_settle = settleOnly;
+    this.m_cancelled = false;
+    this.Schedule();
+  }
+
+  private func Schedule() -> Void {
+    GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(FHDresserTick.Create(this), 0.10, false);
+  }
+
+  private func Finish(settle: Float) -> Void {
+    this.m_done = true;
+    this.m_settle = settle;
+  }
+
+  public func Tick() -> Void {
+    if !this.m_busy {
+      return;
+    };
+    this.m_age += 0.10;
+    if !this.m_done {
+      let npc = this.m_busyNPC;
+      if !IsDefined(npc) || !npc.IsAttached() {
+        // The model is gone, but its garment may still be on the way
+        FTLog(s"[FashionHouse] Dress item=\(this.m_busyItem): the model went away while it was loading");
+        this.Finish(2.0);
+      } else {
+        let ts = GameInstance.GetTransactionSystem(npc.GetGame());
+        let itemID = ItemID.FromTDBID(TDBID.Create(this.m_busyItem));
+        let loading = ts.IsSlotSpawningItem(npc, this.m_busySlot, itemID);
+        if this.Wears(npc, this.m_busySlot, this.m_busyItem) && !loading {
+          this.Finish(0.30);
+        } else if !loading && this.m_age > 1.0 {
+          FTLog(s"[FashionHouse] Dress item=\(this.m_busyItem) did not arrive");
+          ArrayPush(this.m_tries, this.Key(npc, this.m_busyItem));
+          this.Finish(this.m_cancelled ? 2.0 : 0.30);
+        } else if this.m_age > 10.0 && !this.m_cancelled {
+          FTLog(s"[FashionHouse] Dress item=\(this.m_busyItem) still loading after 10 s: taken off again");
+          this.m_cancelled = true;
+          ts.RemoveItemFromSlot(npc, this.m_busySlot);
+        } else if this.m_age > 20.0 && !this.m_stuck {
+          // The gate stays closed: better no more modded clothes than two loading at once
+          FTLog(s"[FashionHouse] Dress item=\(this.m_busyItem) never stopped loading: no more modded clothes this session");
+          this.m_stuck = true;
+          FHGuard.Get().Keep();
+        };
+      };
+    } else {
+      this.m_settle -= 0.10;
+      if this.m_settle <= 0.0 {
+        this.m_busy = false;
+        this.m_busyNPC = null;
+        FHGuard.Get().End();
+        this.DeleteRetired();
+        return;
+      };
+    };
+    if this.m_stuck {
+      this.DeleteRetired();
+      return;
+    };
+    this.Schedule();
+  }
+
+  // Deletes a model, but not while something is loading on it
+  public func Retire(id: EntityID) -> Void {
+    if this.m_busy && !this.m_stuck && Equals(this.m_busyID, id) {
+      ArrayPush(this.m_retired, id);
+      return;
+    };
+    this.Delete(id);
+  }
+
+  private func DeleteRetired() -> Void {
+    let list = this.m_retired;
+    ArrayClear(this.m_retired);
+    for id in list {
+      this.Delete(id);
+    };
+  }
+
+  private func Delete(id: EntityID) -> Void {
+    let dyn = GameInstance.GetDynamicEntitySystem();
+    if IsDefined(dyn) && dyn.IsReady() && EntityID.IsDefined(id) {
+      dyn.DeleteEntity(id);
+    };
+  }
+
+  private func PutOn(npc: ref<NPCPuppet>, slotID: TweakDBID, itemStr: String) -> Void {
     let ts = GameInstance.GetTransactionSystem(npc.GetGame());
+    let itemID = ItemID.FromTDBID(TDBID.Create(itemStr));
+    ArrayRemove(this.m_fitted, this.Key(npc, itemStr));
+    if ts.IsSlotSpawningItem(npc, slotID, itemID) {
+      return; // on its way already: removing it may cancel it
+    };
     ts.RemoveItemFromSlot(npc, slotID);
     let gave = ts.GiveItem(npc, itemID, 1);
     let can = ts.CanPlaceItemInSlot(npc, slotID, itemID);
@@ -351,56 +500,121 @@ public class FHDresser extends ScriptableSystem {
     FTLog(s"[FashionHouse] Dress item=\(itemStr) slot=\(TDBID.ToStringDEBUG(slotID)) gave=\(gave) can=\(can) add=\(ok)");
   }
 
+  // ---- Step 1: the invisible third-person item, alone and settled, before any clothes ----
+
+  // Clothes come in a first-person version (neck, hood or whole hat cut away) and a third-person one. The game looks in the
+  // TppHead slot to choose, and a mannequin has nothing there. Call every 0.1 s until it returns true
+  public func WearThirdPerson(npc: ref<NPCPuppet>) -> Bool {
+    let item = FHDresser.ThirdPersonItem();
+    let slot = t"AttachmentSlots.TppHead";
+    let me = this.Key(npc, "");
+    if ArrayContains(this.m_ready, me) {
+      return true;
+    };
+    if this.IsMine(npc) && !this.m_stuck {
+      return false;
+    };
+    if this.Wears(npc, slot, item) {
+      FTLog("[FashionHouse] Third person item: arrived");
+      ArrayPush(this.m_ready, me);
+      return true;
+    };
+    if this.m_stuck || FHGuard.Get().IsSkipped(item) || this.Count(this.m_tries, me + item) >= 2 {
+      // It must not turn up later, halfway through dressing
+      GameInstance.GetTransactionSystem(npc.GetGame()).RemoveItemFromSlot(npc, slot);
+      FTLog("[FashionHouse] Third person item: going on without it");
+      ArrayPush(this.m_ready, me);
+      return true;
+    };
+    if this.m_busy {
+      return false;
+    };
+    this.Close(npc, slot, item, 0.0);
+    this.PutOn(npc, slot, item);
+    return false;
+  }
+
+  // ---- Step 2: the clothes ----
+
+  // Before each round of dressing
+  public func Begin(npc: ref<NPCPuppet>) -> Void {
+    let me = this.Key(npc, "");
+    this.m_tries = this.Without(this.m_tries, me);
+    if !ArrayContains(this.m_fresh, me) {
+      ArrayPush(this.m_fresh, me);
+    };
+  }
+
+  // Will this garment come at all? Not if it was left out after a crash or did not arrive twice
+  public func IsExpected(npc: ref<NPCPuppet>, itemStr: String) -> Bool {
+    let rec = TweakDBInterface.GetClothingRecord(TDBID.Create(itemStr));
+    if !IsDefined(rec) || FHGuard.Get().IsSkipped(itemStr) {
+      return false;
+    };
+    return !FHDresser.IsModded(rec) || (!this.m_stuck && this.Count(this.m_tries, this.Key(npc, itemStr)) < 2);
+  }
+
   // Call every 0.1 s. Returns true once everything is on (or will not come)
   public func Step(npc: ref<NPCPuppet>, slots: array<TweakDBID>, items: array<String>) -> Bool {
+    // Nothing else happens to a model while something modded is loading on it
+    if this.IsMine(npc) && !this.m_stuck {
+      return false;
+    };
     let ts = GameInstance.GetTransactionSystem(npc.GetGame());
-    let now = this.Now();
-    let waiting = false;
-    let next = -1;
+    let me = this.Key(npc, "");
+    let wanted: array<TweakDBID>;
     let i = 0;
     while i < ArraySize(items) {
-      let tid = TDBID.Create(items[i]);
-      let rec = TweakDBInterface.GetClothingRecord(tid);
-      if IsDefined(rec) && !this.Wears(npc, slots[i], tid) {
-        let asked = ArrayContains(this.m_gaveUp, this.Key(npc, items[i]));
-        if StrContains(NameToString(rec.AppearanceName()), "!") {
-          if next < 0 && !asked {
-            next = i;
-          };
-        } else {
-          // Leave a garment that is still loading alone: removing it may cancel it
-          if ts.IsSlotSpawningItem(npc, slots[i], ItemID.FromTDBID(tid)) {
-            waiting = true;
-          } else {
-            if !asked {
-              this.PutOn(npc, slots[i], ItemID.FromTDBID(tid), items[i]);
-              ArrayPush(this.m_gaveUp, this.Key(npc, items[i])); // asked for once only
-              waiting = true;
-            };
-          };
-        };
+      if this.IsExpected(npc, items[i]) {
+        ArrayPush(wanted, slots[i]);
+      } else {
+        FHGuard.Get().Tell(this.GetGameInstance(), items[i]);
       };
       i += 1;
     };
 
-    // Is a modded garment on its way, on this mannequin or another?
-    if IsDefined(this.m_busyNPC) {
-      if this.m_quietSince == 0.0 && this.Wears(this.m_busyNPC, this.m_busySlot, TDBID.Create(this.m_busyItem)) {
-        this.m_quietSince = now;
-      };
-      if this.m_quietSince > 0.0 {
-        if now - this.m_quietSince < 0.20 {
-          return false;
+    // What the model should not wear comes off first
+    let fresh = ArrayContains(this.m_fresh, me);
+    let removed = false;
+    for s in FHSlotHelper.GetAllOutfitSlotIDs() {
+      if !ArrayContains(wanted, s) {
+        let worn = IsDefined(ts.GetItemInSlot(npc, s));
+        if fresh || worn {
+          ts.RemoveItemFromSlot(npc, s);
         };
-      } else if now - this.m_busySince < 1.0 || (now - this.m_busySince < 5.0
-        && GameInstance.GetTransactionSystem(this.m_busyNPC.GetGame()).IsSlotSpawningItem(this.m_busyNPC, this.m_busySlot, ItemID.FromTDBID(TDBID.Create(this.m_busyItem)))) {
-        return false;
-      } else {
-        FTLog(s"[FashionHouse] Dress item=\(this.m_busyItem) did not arrive");
-        ArrayPush(this.m_gaveUp, this.Key(this.m_busyNPC, this.m_busyItem));
+        if worn {
+          removed = true;
+        };
       };
-      this.m_busyNPC = null;
+    };
+    if fresh {
+      ArrayRemove(this.m_fresh, me);
+    };
+    if removed {
       return false;
+    };
+
+    let waiting = false;
+    let next = -1;
+    i = 0;
+    while i < ArraySize(items) {
+      if this.IsExpected(npc, items[i]) && !this.Wears(npc, slots[i], items[i]) {
+        if FHDresser.IsModded(TweakDBInterface.GetClothingRecord(TDBID.Create(items[i]))) {
+          if next < 0 {
+            next = i;
+          };
+        } else {
+          let key = this.Key(npc, items[i]);
+          if ts.IsSlotSpawningItem(npc, slots[i], ItemID.FromTDBID(TDBID.Create(items[i]))) {
+            waiting = true;
+          } else if !ArrayContains(this.m_tries, key) {
+            this.PutOn(npc, slots[i], items[i]);
+            ArrayPush(this.m_tries, key); // asked for once only
+            waiting = true;
+          };
+        };
+      };
+      i += 1;
     };
     if waiting {
       return false;
@@ -408,27 +622,44 @@ public class FHDresser extends ScriptableSystem {
     if next < 0 {
       return true;
     };
-    this.m_busyNPC = npc;
-    this.m_busySlot = slots[next];
-    this.m_busyItem = items[next];
-    this.m_busySince = now;
-    this.m_quietSince = 0.0;
-    if !ts.IsSlotSpawningItem(npc, slots[next], ItemID.FromTDBID(TDBID.Create(items[next]))) {
-      this.PutOn(npc, slots[next], ItemID.FromTDBID(TDBID.Create(items[next])), items[next]);
+    if this.m_busy {
+      return false; // another model is having something modded put on
     };
+    this.Close(npc, slots[next], items[next], 0.0);
+    this.PutOn(npc, slots[next], items[next]);
     return false;
   }
 
-  // Before dressing starts: earlier failures no longer count
-  public func Begin(npc: ref<NPCPuppet>) -> Void {
-    let prefix = this.Key(npc, "");
-    let kept: array<String>;
-    for k in this.m_gaveUp {
-      if !StrBeginsWith(k, prefix) {
-        ArrayPush(kept, k);
-      };
+  // ---- Step 3: modded headgear that exists only in a third-person version ----
+
+  public func Fit(npc: ref<NPCPuppet>, slots: array<TweakDBID>, items: array<String>) -> Bool {
+    if this.m_stuck {
+      return true;
     };
-    this.m_gaveUp = kept;
+    if this.IsMine(npc) {
+      return false;
+    };
+    let fitter = FHHeadFitter.GetInstance(this.GetGameInstance());
+    let i = 0;
+    while i < ArraySize(items) {
+      let key = this.Key(npc, items[i]);
+      if (fitter.CanFit(npc, items[i]) || FHDresser.IsOldStyleHat(items[i])) && this.Wears(npc, slots[i], items[i]) && !ArrayContains(this.m_fitted, key) {
+        if this.m_busy {
+          return false;
+        };
+        ArrayPush(this.m_fitted, key);
+        // The game does not tell when a switch is finished, so allow it a fixed time
+        this.Close(npc, slots[i], items[i], 1.0);
+        if fitter.CanFit(npc, items[i]) {
+          fitter.Apply(npc, items[i]);
+        } else {
+          FHSlotHelper.ShowHeadgear(npc, items[i], true);
+        };
+        return false;
+      };
+      i += 1;
+    };
+    return true;
   }
 }
 
@@ -599,6 +830,11 @@ public class FHHeadFitter extends ScriptableSystem {
     return thirdPerson ? score : 0;
   }
 
+  public func CanFit(npc: ref<NPCPuppet>, itemStr: String) -> Bool {
+    return ArrayContains(this.m_ready, this.Key(npc, itemStr));
+  }
+
+  // Only FHDresser.Fit calls this
   public func Apply(npc: ref<NPCPuppet>, itemStr: String) -> Bool {
     if !ArrayContains(this.m_ready, this.Key(npc, itemStr)) {
       return false;

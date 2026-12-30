@@ -3,6 +3,7 @@
 
 module FashionHouse.Preview
 import EquipmentEx.*
+import FashionHouse.Storage.*
 import FashionHouse.Mannequins.*
 
 public class FHPreviewCameraCallback extends DelayCallback {
@@ -262,7 +263,12 @@ public class FHPreviewSystem extends ScriptableSystem {
     if this.m_dummySpawned {
       let dyn = GameInstance.GetDynamicEntitySystem();
       if IsDefined(dyn) && dyn.IsReady() && EntityID.IsDefined(this.m_dummyID) {
-        dyn.DeleteEntity(this.m_dummyID);
+        let dresser = FHDresser.GetInstance(this.GetGameInstance());
+        if IsDefined(dresser) {
+          dresser.Retire(this.m_dummyID);
+        } else {
+          dyn.DeleteEntity(this.m_dummyID);
+        };
       };
       this.m_dummySpawned = false;
     };
@@ -367,40 +373,53 @@ public class FHPreviewSystem extends ScriptableSystem {
         npc.PrefetchAppearanceChange(finishApp);
         npc.ScheduleAppearanceChange(finishApp);
       };
-      FHSlotHelper.WearThirdPerson(npc);
-      let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
-      for s in allSlots {
-        ts.RemoveItemFromSlot(npc, s);
-      };
       ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 2, 1), 0.35);
       return;
     };
 
+    let slots: array<TweakDBID>;
+    let items: array<String>;
+    for e in this.m_draftEntries {
+      ArrayPush(slots, e.slotID);
+      ArrayPush(items, e.itemStr);
+    };
+    let dresser = FHDresser.GetInstance(gi);
+
+    // Stage 2: the third-person item, before any clothes. No time limit here: the dresser itself decides when to go on without
     if stage == 2 {
-      // The third-person item first: clothes choose their version at the moment they are put on
-      if attempt < 30 && !FHSlotHelper.WearThirdPerson(npc) {
+      if !dresser.WearThirdPerson(npc) {
         ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 2, attempt + 1), 0.10);
         return;
       };
-      let dresser = FHDresser.GetInstance(gi);
-      if attempt < 100 {
-        if attempt >= 30 {
-          FTLog("[FashionHouse] Third person item: did not arrive");
-        };
-        dresser.Begin(npc);
-      };
-      let slots: array<TweakDBID>;
-      let items: array<String>;
-      for e in this.m_draftEntries {
-        ArrayPush(slots, e.slotID);
-        ArrayPush(items, e.itemStr);
-      };
-      // From attempt 100 on: dressing. Every step is 0.1 s, at most 40 s
-      if !dresser.Step(npc, slots, items) && attempt < 500 {
-        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 2, (attempt < 100 ? 100 : attempt) + 1), 0.10);
+      dresser.Begin(npc);
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 10, 1), 0.10);
+      return;
+    };
+
+    // Stage 10: the clothes, one step every 0.1 s
+    if stage == 10 {
+      if !dresser.Step(npc, slots, items) && attempt < 900 {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 10, attempt + 1), 0.10);
         return;
       };
-      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 3, 1), 0.20);
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 3, 1), 0.10);
+      return;
+    };
+
+    // Stage 9: modded headgear, one at a time
+    if stage == 9 {
+      if !dresser.Fit(npc, slots, items) && attempt < 300 {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 9, attempt + 1), 0.10);
+        return;
+      };
+      let changed = false;
+      for e in this.m_draftEntries {
+        if !FHDresser.IsOldStyleHat(e.itemStr) && FHSlotHelper.ShowHeadgear(npc, e.itemStr, true) {
+          changed = true;
+        };
+      };
+      // Short pause so the last garment is drawn before freezing; longer if a hat has to load its other version
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 4, 1), changed ? 1.00 : 0.35);
       return;
     };
 
@@ -408,8 +427,7 @@ public class FHPreviewSystem extends ScriptableSystem {
     if stage == 3 {
       let waiting = false;
       for e in this.m_draftEntries {
-        if IsDefined(TweakDBInterface.GetClothingRecord(TDBID.Create(e.itemStr)))
-        && !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
+        if dresser.IsExpected(npc, e.itemStr) && !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
           waiting = true;
         };
       };
@@ -437,14 +455,7 @@ public class FHPreviewSystem extends ScriptableSystem {
       if waiting && attempt < 40 {
         ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 3, attempt + 1), 0.25);
       } else {
-        let changed = false;
-        for e in this.m_draftEntries {
-          if FHSlotHelper.ShowHeadgear(npc, e.itemStr, true) {
-            changed = true;
-          };
-        };
-        // Short pause so the last garment is drawn before freezing; longer if a hat has to load its other version
-        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 4, 1), changed ? 1.00 : 0.35);
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 9, 1), 0.05);
       };
       return;
     };
@@ -511,6 +522,8 @@ public class FHPreviewSystem extends ScriptableSystem {
     if !this.m_active {
       return;
     };
+    // Picked by hand: a garment that was left off after a crash gets another try
+    FHGuard.Get().Forgive(itemStr);
     let slotStr = TDBID.ToStringDEBUG(slotID);
     let updated = false;
     for e in this.m_draftEntries {
@@ -558,11 +571,11 @@ public class FHPreviewSystem extends ScriptableSystem {
     let npc = GameInstance.FindEntityByID(gi, this.m_dummyID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
       npc.UnsetIndividualTimeDilation(n"None");
-      GameInstance.GetTransactionSystem(gi).RemoveItemFromSlot(npc, slotID);
       this.m_dummyToken += 1;
+      // Stage 2 takes off what is no longer in the outfit, but not while something is loading
       GameInstance.GetDelaySystem(gi).DelayCallback(
-        FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 4, 1),
-        0.30
+        FHPreviewDummyCallback.Create(this, this.m_sessionToken, this.m_dummyToken, 2, 1),
+        0.05
       );
     };
   }

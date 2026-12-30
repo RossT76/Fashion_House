@@ -122,6 +122,10 @@ public class FashionHouseSystem extends ScriptableSystem {
   private func OnDetach() -> Void {
     this.m_tickRunning = false;
     this.DespawnAllMannequins();
+    // Leaving the game or loading a save in the normal way is not a crash
+    if IsDefined(FHGuard.Get()) {
+      FHGuard.Get().End();
+    };
   }
 
   public func EnsureInitialized() -> Void {
@@ -405,7 +409,12 @@ public class FashionHouseSystem extends ScriptableSystem {
       if m.spawned {
         m.applyToken += 1;
         if IsDefined(dyn) && dyn.IsReady() && EntityID.IsDefined(m.entityID) {
-          dyn.DeleteEntity(m.entityID);
+          let dresser = FHDresser.GetInstance(this.GetGameInstance());
+          if IsDefined(dresser) {
+            dresser.Retire(m.entityID);
+          } else {
+            dyn.DeleteEntity(m.entityID);
+          };
         };
         if IsDefined(m.poser) {
           m.poser.Clear();
@@ -427,7 +436,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     };
 
     if m.spawned && EntityID.IsDefined(m.entityID) {
-      dyn.DeleteEntity(m.entityID);
+      FHDresser.GetInstance(this.GetGameInstance()).Retire(m.entityID);
       m.spawned = false;
     };
     if IsDefined(m.poser) {
@@ -505,40 +514,53 @@ public class FashionHouseSystem extends ScriptableSystem {
         npc.PrefetchAppearanceChange(finishApp);
         npc.ScheduleAppearanceChange(finishApp);
       };
-      FHSlotHelper.WearThirdPerson(npc);
-      let allSlots = FHSlotHelper.GetAllOutfitSlotIDs();
-      for s in allSlots {
-        ts.RemoveItemFromSlot(npc, s);
-      };
       ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 2), 0.35);
       return;
     };
 
+    let slots: array<TweakDBID>;
+    let items: array<String>;
+    for e in m.entries {
+      ArrayPush(slots, e.slotID);
+      ArrayPush(items, e.itemStr);
+    };
+    let dresser = FHDresser.GetInstance(gi);
+
+    // Stage 2: the third-person item, before any clothes. No time limit here: the dresser itself decides when to go on without
     if stage == 2 {
-      // The third-person item first: clothes choose their version at the moment they are put on
-      if attempt < 30 && !FHSlotHelper.WearThirdPerson(npc) {
+      if !dresser.WearThirdPerson(npc) {
         ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 2, attempt + 1), 0.10);
         return;
       };
-      let dresser = FHDresser.GetInstance(gi);
-      if attempt < 100 {
-        if attempt >= 30 {
-          FTLog("[FashionHouse] Third person item: did not arrive");
-        };
-        dresser.Begin(npc);
-      };
-      let slots: array<TweakDBID>;
-      let items: array<String>;
-      for e in m.entries {
-        ArrayPush(slots, e.slotID);
-        ArrayPush(items, e.itemStr);
-      };
-      // From attempt 100 on: dressing. Every step is 0.1 s, at most 40 s
-      if !dresser.Step(npc, slots, items) && attempt < 500 {
-        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 2, (attempt < 100 ? 100 : attempt) + 1), 0.10);
+      dresser.Begin(npc);
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 10, 1), 0.10);
+      return;
+    };
+
+    // Stage 10: the clothes, one step every 0.1 s
+    if stage == 10 {
+      if !dresser.Step(npc, slots, items) && attempt < 900 {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 10, attempt + 1), 0.10);
         return;
       };
-      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 3, 1), 0.20);
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 3, 1), 0.10);
+      return;
+    };
+
+    // Stage 9: modded headgear, one at a time
+    if stage == 9 {
+      if !dresser.Fit(npc, slots, items) && attempt < 300 {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 9, attempt + 1), 0.10);
+        return;
+      };
+      let changed = false;
+      for e in m.entries {
+        if !FHDresser.IsOldStyleHat(e.itemStr) && FHSlotHelper.ShowHeadgear(npc, e.itemStr, true) {
+          changed = true;
+        };
+      };
+      // Short pause so the last garment is drawn before freezing; longer if a hat has to load its other version
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 4, 1), changed ? 1.00 : 0.35);
       return;
     };
 
@@ -547,8 +569,7 @@ public class FashionHouseSystem extends ScriptableSystem {
       // Do not remove and re-add here: that may cancel a garment that is still loading
       let waiting = false;
       for e in m.entries {
-        if IsDefined(TweakDBInterface.GetClothingRecord(TDBID.Create(e.itemStr)))
-        && !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
+        if dresser.IsExpected(npc, e.itemStr) && !IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
           waiting = true;
         };
       };
@@ -563,14 +584,7 @@ public class FashionHouseSystem extends ScriptableSystem {
       if waiting && attempt < 40 {
         ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 3, attempt + 1), 0.25);
       } else {
-        let changed = false;
-        for e in m.entries {
-          if FHSlotHelper.ShowHeadgear(npc, e.itemStr, true) {
-            changed = true;
-          };
-        };
-        // Short pause so the last garment is drawn before freezing; longer if a hat has to load its other version
-        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 4), changed ? 1.00 : 0.35);
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 9, 1), 0.05);
       };
       return;
     };
@@ -678,20 +692,8 @@ public class FashionHouseSystem extends ScriptableSystem {
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
       npc.UnsetIndividualTimeDilation(n"None");
-      let ts = GameInstance.GetTransactionSystem(gi);
-      let tid = TDBID.Create(itemStr);
-      let itemID = ItemID.FromTDBID(tid);
-      if ItemID.IsValid(itemID) {
-        ts.RemoveItemFromSlot(npc, slotID);
-        ts.GiveItem(npc, itemID, 1);
-        ts.AddItemToSlot(npc, slotID, itemID);
-        // Settle pass and re-freeze after garment attaches
-        m.applyToken += 1;
-        GameInstance.GetDelaySystem(gi).DelayCallback(
-          FHApplyMannequinCallback.Create(this, index, m.applyToken, 3),
-          0.45
-        );
-      };
+      m.applyToken += 1;
+      GameInstance.GetDelaySystem(gi).DelayCallback(FHApplyMannequinCallback.Create(this, index, m.applyToken, 2), 0.05);
     } else if !m.spawned {
       this.m_windowActive = true;
       this.SpawnAllMannequins();
@@ -719,12 +721,8 @@ public class FashionHouseSystem extends ScriptableSystem {
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
     if IsDefined(npc) && npc.IsAttached() {
       npc.UnsetIndividualTimeDilation(n"None");
-      GameInstance.GetTransactionSystem(gi).RemoveItemFromSlot(npc, slotID);
       m.applyToken += 1;
-      GameInstance.GetDelaySystem(gi).DelayCallback(
-        FHApplyMannequinCallback.Create(this, index, m.applyToken, 3),
-        0.35
-      );
+      GameInstance.GetDelaySystem(gi).DelayCallback(FHApplyMannequinCallback.Create(this, index, m.applyToken, 2), 0.05);
     };
   }
 
