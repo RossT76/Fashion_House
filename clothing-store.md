@@ -364,6 +364,12 @@
 - **Proven (log, files):** the unfilled name in ArchiveXL's warning; the turtleneck's third-person part was off and its first-person part on; the mod's files are there. **Only likely:** that dressing ten items at once caused it; that the TppHead item makes the game choose third person; the waiting times
 - Checked: `tests/dressing_sim.py`, a copy of the logic run against a stand-in for the game: 1,500 sessions mixing Apply, four windows, Lookbooks, FEM/MASC, ESC, never two modded garments loading, never a garment before the third-person item. It cannot show how the real game behaves. Scripts give the same known messages as before; only script files changed
 
+## 0.9.50: books under the coffee counter (30 Dec, built by Claude on 0.9.49, not yet tested in game)
+- **User, 30 Dec 15:23:** books instead of the folded clothes there. Now two compartments of upright books (`generic_book_e_set_b`, `generic_book_f_set_c`), one stack of cover books (`book_k`, `book_l`, `book_g`) and one plain stack (`generic_book_d_set_a`). Spines and covers face the room. Decoration only. `book()` in `layout.py`
+- The game also has fashion magazines (`magazine_c` "Future", `magazine_i` "Passion & Fashion"), not used yet
+- **0.9.49 in game (from the logs, 30 Dec 15:13 and 15:21):** two visits, all four windows dressed in full, modded garments one at a time, third-person item arrived on every model, nothing skipped, no ArchiveXL "will crash the game" warning. This was without the turtleneck (test a). Putting it back on (test b) and the restart after that (test c) are still open
+- Checked: only the counter's clothes were replaced; no book touches another or the counter
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -456,7 +462,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.49, in this order: visit the shop without the turtleneck; put it back on in the designer and Apply; restart and visit again. Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.50, in this order: put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

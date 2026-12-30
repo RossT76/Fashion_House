@@ -61,7 +61,7 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.46 | Claude | released, not yet tested in game | 0.9.45 plus: brand and tag pages leave out empty ones |
 | 0.9.47 | Claude | released, never given to the user: replaced by 0.9.48 | 0.9.46 plus: turtlenecks and balaclavas |
 | 0.9.48 | Claude | released, replaced by 0.9.49: gaps found in the one-at-a-time dressing | 0.9.47 plus: crash after Apply: modded clothes go on one at a time |
-| 0.9.49 | Claude | released, not yet tested in game | 0.9.48 plus: dressing gate without gaps, crash-loop protection |
-| 0.9.50 | Claude | claimed | Books under the coffee counter |
+| 0.9.49 | Claude | released, shop visit without the turtleneck fine in game | 0.9.48 plus: dressing gate without gaps, crash-loop protection |
+| 0.9.50 | Claude | released, not yet tested in game | 0.9.49 plus: books under the coffee counter |
 
 **Next free number: 0.9.51**

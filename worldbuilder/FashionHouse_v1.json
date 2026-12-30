@@ -12954,9 +12954,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.222,
-            "y": 24.265,
-            "z": 13.16572,
+            "x": -2322.252,
+            "y": 24.28,
+            "z": 13.13772,
             "w": 0
           },
           "hiddenByParent": false,
@@ -12985,12 +12985,12 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_polo.mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\paper\\book\\generic_book_e_set_b.mesh",
             "app": "default",
             "position": {
-              "x": -2322.222,
-              "y": 24.265,
-              "z": 13.16572,
+              "x": -2322.252,
+              "y": 24.28,
+              "z": 13.13772,
               "w": 0
             },
             "rotation": {
@@ -12999,9 +12999,9 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.8,
-              "y": 0.8,
-              "z": 0.8
+              "x": 1,
+              "y": 1,
+              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -13027,9 +13027,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.222,
+            "x": -2322.252,
             "y": 24.585,
-            "z": 13.13672,
+            "z": 13.13772,
             "w": 0
           },
           "hiddenByParent": false,
@@ -13038,7 +13038,7 @@
             "transform": true,
             "worldNode": false
           },
-          "name": "FH_Goods_Kb",
+          "name": "FH_Goods_Kb1",
           "expandable": false,
           "transformExpanded": false,
           "childs": [],
@@ -13058,12 +13058,12 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_tshirt.mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\paper\\book\\book_k.mesh",
             "app": "default",
             "position": {
-              "x": -2322.222,
+              "x": -2322.252,
               "y": 24.585,
-              "z": 13.13672,
+              "z": 13.13772,
               "w": 0
             },
             "rotation": {
@@ -13072,9 +13072,9 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.8,
-              "y": 0.8,
-              "z": 0.8
+              "x": 1,
+              "y": 1,
+              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -13100,9 +13100,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.222,
-            "y": 24.915,
-            "z": 13.16572,
+            "x": -2322.252,
+            "y": 24.585,
+            "z": 13.17072,
             "w": 0
           },
           "hiddenByParent": false,
@@ -13111,7 +13111,7 @@
             "transform": true,
             "worldNode": false
           },
-          "name": "FH_Goods_Kc",
+          "name": "FH_Goods_Kb2",
           "expandable": false,
           "transformExpanded": false,
           "childs": [],
@@ -13131,23 +13131,23 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_polo.mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\paper\\book\\book_l.mesh",
             "app": "default",
             "position": {
-              "x": -2322.222,
-              "y": 24.915,
-              "z": 13.16572,
+              "x": -2322.252,
+              "y": 24.585,
+              "z": 13.17072,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 90,
+              "yaw": 93,
               "roll": 0
             },
             "scale": {
-              "x": 0.8,
-              "y": 0.8,
-              "z": 0.8
+              "x": 1,
+              "y": 1,
+              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -13173,9 +13173,228 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.222,
-            "y": 25.235,
-            "z": 13.13672,
+            "x": -2322.252,
+            "y": 24.585,
+            "z": 13.20372,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_Kb3",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\paper\\book\\book_g.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.252,
+              "y": 24.585,
+              "z": 13.20372,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 83,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.252,
+            "y": 24.8215,
+            "z": 13.13772,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_Kc1",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\paper\\book\\generic_book_f_set_c.mesh",
+            "app": "c",
+            "position": {
+              "x": -2322.252,
+              "y": 24.8215,
+              "z": 13.13772,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.252,
+            "y": 24.9505,
+            "z": 13.13772,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_Kc2",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\paper\\book\\generic_book_f_set_c.mesh",
+            "app": "d",
+            "position": {
+              "x": -2322.252,
+              "y": 24.9505,
+              "z": 13.13772,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.252,
+            "y": 25.227,
+            "z": 13.13772,
             "w": 0
           },
           "hiddenByParent": false,
@@ -13204,12 +13423,12 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_tshirt.mesh",
-            "app": "default",
+            "spawnData": "base\\environment\\decoration\\misc\\paper\\book\\generic_book_d_set_a.mesh",
+            "app": "b",
             "position": {
-              "x": -2322.222,
-              "y": 25.235,
-              "z": 13.13672,
+              "x": -2322.252,
+              "y": 25.227,
+              "z": 13.13772,
               "w": 0
             },
             "rotation": {
@@ -13218,9 +13437,9 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.8,
-              "y": 0.8,
-              "z": 0.8
+              "x": 1,
+              "y": 1,
+              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,

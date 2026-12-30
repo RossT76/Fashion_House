@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.42. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.50. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -92,7 +92,7 @@ for i,p in enumerate(('ak','al','am')): art(g,f'Thread_{i+1}',p,'b',AX,21.75+.66
 art(g,'Gold','aj','a',AX,24.62,15.15,90,.9)                                                       # over the coffee machine
 art(g,'Kimono','aq','d',-2323.4,16.82+.012,14.75,0)                                              # tall one on the side wall next to the right sofa
 # Goods on the shelves (user, 30 Dec). A cabinet's open side is local +Y; its shelves are at 0.21, 1.0 and 1.68 m (the big one: 0.21, 1.03 and 2.08)
-REST={'Goods_1a_L':-0.005,'Goods_1a_R':-0.005,'Goods_1c_L':-0.005,'Goods_1c_R':-0.005,'Goods_1d_L':-0.046,'Goods_1d_R':-0.023,'Goods_1e_L':-0.01,'Goods_1e_R':-0.008,'Goods_1f_L':-0.011,'Goods_1f_R':-0.014,'Goods_1g_L':-0.016,'Goods_1g_R':-0.04,'Goods_1h_L':-0.004,'Goods_1h_R':-0.004,'Goods_1i_L':0.002,'Goods_1i_R':0.002,'Goods_1j_L':-0.005,'Goods_1j_R':-0.005,'Goods_2a':-0.002,'Goods_2c':-0.019,'Goods_2d':-0.003,'Goods_2e':-0.012,'Goods_2f1':-0.006,'Goods_2f2':-0.005,'Goods_2f3':-0.006,'Goods_2h':-0.023,'Goods_2i':-0.002,'Goods_2j':-0.003,'Goods_3a_L':0.003,'Goods_3a_R':0.003,'Goods_3b_L':0.004,'Goods_3b_R':0.004,'Goods_3c_L':-0.004,'Goods_3c_R':-0.004,'Goods_3d_L':-0.04,'Goods_3d_R':-0.021,'Goods_3e_L':-0.006,'Goods_3e_R':-0.006,'Goods_3f_L':-0.021,'Goods_3f_R':-0.04,'Goods_3h_L':-0.005,'Goods_3h_R':-0.005,'Goods_E1':-0.021,'Goods_E2':-0.002,'Goods_E3_L':-0.039,'Goods_E3_R':-0.014,'Goods_E4_L':-0.008,'Goods_E4_R':-0.01,'Goods_E5':-0.018,'Goods_E6':-0.002,'Goods_Ka':-0.016,'Goods_Kb':-0.005,'Goods_Kc':-0.016,'Goods_Kd':-0.005,'Goods_W1':-0.002,'Goods_W2':-0.021,'Goods_W3':-0.004,'Goods_W4':-0.002,'Goods_W7':-0.002,'Goods_W8':-0.002,'Goods_W9':0.002}   # metres each item is moved to stand exactly on its shelf (measured from the models; the middle shelves are curved)
+REST={'Goods_1a_L':-0.005,'Goods_1a_R':-0.005,'Goods_1c_L':-0.005,'Goods_1c_R':-0.005,'Goods_1d_L':-0.046,'Goods_1d_R':-0.023,'Goods_1e_L':-0.01,'Goods_1e_R':-0.008,'Goods_1f_L':-0.011,'Goods_1f_R':-0.014,'Goods_1g_L':-0.016,'Goods_1g_R':-0.04,'Goods_1h_L':-0.004,'Goods_1h_R':-0.004,'Goods_1i_L':0.002,'Goods_1i_R':0.002,'Goods_1j_L':-0.005,'Goods_1j_R':-0.005,'Goods_2a':-0.002,'Goods_2c':-0.019,'Goods_2d':-0.003,'Goods_2e':-0.012,'Goods_2f1':-0.006,'Goods_2f2':-0.005,'Goods_2f3':-0.006,'Goods_2h':-0.023,'Goods_2i':-0.002,'Goods_2j':-0.003,'Goods_3a_L':0.003,'Goods_3a_R':0.003,'Goods_3b_L':0.004,'Goods_3b_R':0.004,'Goods_3c_L':-0.004,'Goods_3c_R':-0.004,'Goods_3d_L':-0.04,'Goods_3d_R':-0.021,'Goods_3e_L':-0.006,'Goods_3e_R':-0.006,'Goods_3f_L':-0.021,'Goods_3f_R':-0.04,'Goods_3h_L':-0.005,'Goods_3h_R':-0.005,'Goods_E1':-0.021,'Goods_E2':-0.002,'Goods_E3_L':-0.039,'Goods_E3_R':-0.014,'Goods_E4_L':-0.008,'Goods_E4_R':-0.01,'Goods_E5':-0.018,'Goods_E6':-0.002,'Goods_W1':-0.002,'Goods_W2':-0.021,'Goods_W3':-0.004,'Goods_W4':-0.002,'Goods_W7':-0.002,'Goods_W8':-0.002,'Goods_W9':0.002}   # metres each item is moved to stand exactly on its shelf (measured from the models; the middle shelves are curved)
 def put(g,name,mesh,cab,lx,ly,z,a=0,app='default',s=1):
     cx,cy,cz,cyaw=cab; z+=REST.get(name,0); r=math.radians(cyaw); M.setdefault(mesh,AP+mesh+'.mesh' if not mesh.startswith('base') else mesh)
     P(g,name,mesh,cx+lx*math.cos(r)-ly*math.sin(r),cy+lx*math.sin(r)+ly*math.cos(r),cz+z,cyaw+a,(s,s,s),app)
@@ -124,9 +124,15 @@ fold(g,'Goods_2g','tshirt',C2,-.32,Z3); fold(g,'Goods_2h','polo',C2,-.32,Z3+.05,
 shoes(g,'Goods_3a','sneak',C3,-.34,Z1,'tyger_claw'); shoes(g,'Goods_3b','sport',C3,0,Z1,'black_gold'); shoes(g,'Goods_3c','race',C3,.34,Z1,'red')
 shoes(g,'Goods_3d','oxford',C3,-.34,Z2,'black_gold'); shoes(g,'Goods_3e','mex',C3,0,Z2,'croc'); shoes(g,'Goods_3f','oxford',C3,.34,Z2,'croc_brown')
 shoes(g,'Goods_3g','conv',C3,-.34,Z3,'red_stripes'); shoes(g,'Goods_3h','ankle',C3,0,Z3,'gold'); shoes(g,'Goods_3i','conv',C3,.34,Z3,'white')
-# Shelves under the coffee counter (0.26 m up after stretching, seen from the room side)
+# Books on the shelves under the coffee counter (0.26 m up after stretching, seen from the room side)
 KC=(E-.302,KY,KF,90)
-for n,k,x in(('a','polo',-.485),('b','tshirt',-.165),('c','polo',.165),('d','tshirt',.485)): put(g,'Goods_K'+n,CF+k+'.mesh',KC,x,0,.29+FOLD[k]+.004,0,'default',.8)
+# Books (user, 30 Dec, instead of folded clothes). Spines and the readable side of the covers face the room; each shelf space is 0.29 m wide
+BK='base\\environment\\decoration\\misc\\paper\\book\\'
+def book(n,k,x,z=0,a=0,app='default',y=.03): put(g,'Goods_K'+n,BK+k+'.mesh',KC,x,y,.290+z,a,app)
+book('a','generic_book_e_set_b',-.470)                                                                    # upright row, one leaning
+for n,k,z,a in(('b1','book_k',0,0),('b2','book_l',.033,3),('b3','book_g',.066,-7)): book(n,k,-.165,z,a)     # covers: big ones at the bottom
+book('c1','generic_book_f_set_c',.0715,app='c'); book('c2','generic_book_f_set_c',.2005,app='d')             # two upright rows
+book('d','generic_book_d_set_a',.477,app='b')                                                             # a stack
 # Fitting room
 W1=(W+.58,28.93,F,-90); E1=(E-.42,27.385,F,90); G2='30_Fitting_Room'; Y2=1.03
 for i,(k,x,z) in enumerate((('a',-1.1,Z1),('c',-.45,Z1),('e',.35,Z1),('b',1.05,Z1),('f',-.72,Y2),('jacket_a',-.32,Y2),('d',.36,Y2),('jacket_b',.74,Y2))): fold(G2,f'Goods_W{i+1}',k,W1,x,z,.12,(0,5,-6,4)[i%4])
