@@ -148,12 +148,7 @@ public class FHPosePlayer extends IScriptable {
     if !this.m_hasHands || !this.GetHandOffset(npc, n"WeaponRight", right) || !this.GetHandOffset(npc, n"WeaponLeft", left) {
       return false;
     };
-    return FHPosePlayer.HasMoved(right, this.m_right) || FHPosePlayer.HasMoved(left, this.m_left);
-  }
-
-  // Up and down counts only from 27 cm: changing the height of the shoes (FHShoes, -6 to +20 cm) must not look like a lost pose
-  private static func HasMoved(now: Vector4, before: Vector4) -> Bool {
-    return Vector4.Distance2D(now, before) > 0.06 || AbsF(now.Z - before.Z) > 0.27;
+    return Vector4.Distance(right, this.m_right) > 0.06 || Vector4.Distance(left, this.m_left) > 0.06;
   }
 
   private func GetHandOffset(npc: ref<NPCPuppet>, slot: CName, out offset: Vector4) -> Bool {

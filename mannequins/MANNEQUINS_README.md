@@ -32,6 +32,6 @@ Finishes (`appearanceName`): `white`, `black`, `chrome`, `gold`. Colours are in 
 5. Optional: save a finish per mannequin and offer it in the menu beside FEM / MASC
 
 ## Known limits
-- v1 has one foot shape each: the female heel is raised about 5 cm, the male foot is flat
+- v1 has one foot shape each: the female heel is raised about 5 cm, the male foot is flat. Since 0.9.52 the bodies have one version for every distance (`source/one_lod.py`), so that `hide_Feet` and the like work from afar
 - ArchiveXL gives V extra lower legs for shoes tagged `HighHeels` or `FlatShoes` (`l0_000_pwa_base__high_heels`, `l0_000_pwa_base__flat_shoes`) and hides sections 5, 6 and 7 of the body. Plan for v2: add matching lower legs with those names and switch them from the shoe's tag. Male versions of these models still need checking
 - Clothes made for a custom V body can still clip

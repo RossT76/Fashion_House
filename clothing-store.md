@@ -380,6 +380,15 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 - The check for a dropped pose now ignores up and down movement under 27 cm, so a changed height does not trigger it.
 - The log has a line `Feet window N` with the heights of both heel bones, to compare with the files.
 
+## 0.9.52: bare heels at a distance (30 Dec, built by Claude on 0.9.50, not yet tested in game)
+- **User, 30 Dec 17:17 and 17:23:** the 0.9.51 height buttons do not help. The real fault: from further away the mannequin's white heels stick out of flat boots (`Items.scorpion_combat_boots_kangtao_Rare`, window 1); near by they do not
+- **Cause (from the files):** the boots carry the tag `hide_Feet`, with which ArchiveXL hides piece 7 of the body. V's body has 8 pieces, one version for every distance. The mannequin's body, made from an NPC's, had 11 pieces for near by and 33 more for three further distances, so only the near foot was hidden. The female foot has its heel raised about 5 cm, so it shows at the back of a flat boot
+- **Fix:** both bodies now have only the near version, used at every distance (`mannequins/source/one_lod.py`). The same fault must have affected every other `hide_...` tag (torso, legs, calves, ankles)
+- **New mannequin archive, md5 `f450114aed680a95611947c1636bfb12`.** Every build must use it. It replaces `a2a1c1f6...`
+- **0.9.51's height buttons, `shoe_heights.txt` and log line are gone;** the scripts are those of 0.9.50. The sneakers in the first picture (window 2, 15:28) are the game's own and hide nothing by tag; whether they still look wrong is open
+- Checked: packed and read back; the near pieces are unchanged, nothing but the two body models differs from 0.9.50
+- **Books under the coffee counter (0.9.50) look good in game (user, 30 Dec 17:09)**
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -472,7 +481,7 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.51, in this order: height of the shoes on the POSE page; put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.52, in this order: boots in window 1 seen from a distance; put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22); "still needs work" on 30 Dec 15:28, see 0.9.51
 - Test dressing an NPC with NPC Outfit Manager
