@@ -404,6 +404,11 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 - The waiting time itself is unchanged. The percentage follows the steps (`GetApplyProgress` in `_Mannequins`), not the clock
 - Checked: scripts give the same known messages as before; only `_UI`, `_Mannequins` and `_Slots` changed
 
+## 0.9.55: tags in the clothes list (30 Dec, built by Claude on 0.9.54, not yet tested in game)
+- **User, 30 Dec 21:40:** show the tags in the list of clothes
+- **Changed:** the second line of each row now reads slot, brand, tags, for example `Head • No brand • Tags: Corpo, Rich`. As many tags as fit; `+2` means two more. Game-internal tags are left out, as on the tag page. Items without a useful tag show none. Tags with fewer than 3 items show here too, though the tag page does not list them; the search box finds them
+- Checked: scripts give the same known messages as before; only `_UI` changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -496,7 +501,7 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.54, in this order: progress panel after Apply; boots in window 1 seen from a distance; the new poses; put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.55, in this order: progress panel after Apply; tags in the clothes list; boots in window 1 seen from a distance; the new poses; put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22); "still needs work" on 30 Dec 15:28, see 0.9.51
 - Test dressing an NPC with NPC Outfit Manager

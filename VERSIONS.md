@@ -67,5 +67,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.52 | Claude | released, not yet tested in game | 0.9.50 plus: mannequin feet stay hidden inside shoes at every distance. The height buttons of 0.9.51 are gone |
 | 0.9.53 | Claude | released, not yet tested in game | 0.9.52 plus: 20 more poses |
 | 0.9.54 | Claude | released, not yet tested in game | 0.9.53 plus: progress panel while the window model is dressed |
+| 0.9.55 | Claude | released, not yet tested in game | 0.9.54 plus: tags shown in the clothes list |
 
-**Next free number: 0.9.55**
+**Next free number: 0.9.56**

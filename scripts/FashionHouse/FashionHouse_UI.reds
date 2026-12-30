@@ -1206,6 +1206,7 @@ public class FashionHousePopup extends InGamePopup {
       if StrLen(subText) > 64 {
         subText = StrLeft(subText, 63) + ".";
       };
+      subText += this.ListTags(item.tags, 100 - StrLen(subText));
 
       let iconRec = FHIconHelper.ResolveClothingIcon(item.recordID, isMale);
       let itemBtn = FHActionButton.MakeItemRow(
@@ -1332,6 +1333,21 @@ public class FashionHousePopup extends InGamePopup {
       this.AddBtn(r2, FashionHouseSystem.GetPoseName(i), 364.0, 84.0, 30, "facing_set", i, "", i == facing);
       i += 1;
     };
+  }
+
+  // The tags for a row in the clothes list, as many as fit; "+2" = two more
+  private func ListTags(tags: array<String>, room: Int32) -> String {
+    let text = "";
+    let i = 0;
+    while i < ArraySize(tags) {
+      let next = Equals(text, "") ? "  •  Tags: " + tags[i] : ", " + tags[i];
+      if StrLen(text) + StrLen(next) + 4 > room {
+        return Equals(text, "") ? text : text + s" +\(ArraySize(tags) - i)";
+      };
+      text += next;
+      i += 1;
+    };
+    return text;
   }
 
   private func AddLabel(parent: ref<inkCompoundWidget>, text: String) -> Void {
