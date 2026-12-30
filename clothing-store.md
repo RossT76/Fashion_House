@@ -299,6 +299,12 @@
 - **Changed:** only the middle button moves the model. The instructions bar says MIDDLE DRAG: MOVE and RIGHT CLICK: CLOSE. Do not put anything on the right button
 - Checked: scripts give the same known messages as before; only `FashionHouse_UI.reds` changed
 
+## 0.9.42: paintings over the sofas raised (30 Dec, built by Claude on 0.9.41, not yet tested in game)
+- **0.9.40 room in game (user's screenshots, 30 Dec 11:29):** paintings, shoes, clothes and purses all show and stand properly on their shelves
+- **Moved as the user drew it:** moon up 0.385 m, its top level with the gold painting's (z 15.57); the three narrow ones up 0.52 m (middle z 15.24)
+- **Purses:** all dark blue in game. The model lists five colours, but they share one material. Other colours would need our own copy of it
+- Checked: only these four paintings and their frames moved
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -391,7 +397,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.41: middle drag, ankles when turning a posed model, paintings and shelves, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.42: painting heights, middle drag, ankles when turning a posed model, paintings and shelves, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager
