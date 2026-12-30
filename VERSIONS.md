@@ -65,5 +65,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.50 | Claude | released, not yet tested in game | 0.9.49 plus: books under the coffee counter |
 | 0.9.51 | Claude | released, height buttons not wanted (user), replaced by 0.9.52 | 0.9.50 plus: height of the shoes can be set in the designer |
 | 0.9.52 | Claude | released, not yet tested in game | 0.9.50 plus: mannequin feet stay hidden inside shoes at every distance. The height buttons of 0.9.51 are gone |
+| 0.9.53 | Claude | in progress | 0.9.52 plus: 20 more poses |
 
-**Next free number: 0.9.53**
+**Next free number: 0.9.54**
