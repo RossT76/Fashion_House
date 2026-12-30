@@ -445,7 +445,7 @@ public class FashionHousePopup extends InGamePopup {
   // Mouse and arrow keys on the preview
   private let m_overStage: Bool;      // the pointer is over the model's half of the screen
   private let m_dragging: Bool;       // left button: turn
-  private let m_moving: Bool;         // right or middle button: move
+  private let m_moving: Bool;         // middle button: move
   private let m_dragLogged: Bool;
   private let m_wheelAxis: Bool;      // the wheel reports as movement, so ignore it as a key
   private let m_keyTurn: Float;       // -1, 0 or 1 while an arrow key is held
@@ -579,7 +579,7 @@ public class FashionHousePopup extends InGamePopup {
     hint.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
     hint.SetAnchor(inkEAnchor.Centered);
     hint.SetAnchorPoint(Vector2(0.5, 0.5));
-    hint.SetText("LEFT DRAG: TURN     RIGHT DRAG: MOVE     WHEEL: ZOOM     ARROW KEYS: TURN, UP / DOWN     R: RESET");
+    hint.SetText("LEFT DRAG: TURN    MIDDLE DRAG: MOVE    WHEEL: ZOOM    ARROW KEYS: TURN, UP / DOWN    R: RESET    RIGHT CLICK: CLOSE");
     hint.Reparent(hintBar);
 
     // ---- RIGHT HALF: Full-Height Neo-Kitsch Catalog Panel (1940 x 1984) ----
@@ -721,7 +721,8 @@ public class FashionHousePopup extends InGamePopup {
       this.m_dragging = down && this.m_overStage;
       return;
     };
-    if Equals(key, EInputKey.IK_RightMouse) || Equals(key, EInputKey.IK_MiddleMouse) {
+    // Not the right button: the game uses it as "back", which closes this window
+    if Equals(key, EInputKey.IK_MiddleMouse) {
       this.m_moving = down && this.m_overStage;
       return;
     };

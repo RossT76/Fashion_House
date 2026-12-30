@@ -53,5 +53,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.38 | Claude | released, seen in game: mouse, zoom and moving work, ankles twist on posed models | 0.9.37 plus: every stance, NATURAL too, stays in the pose holder with motionless animations; legs should no longer cross when turning |
 | 0.9.39 | Claude | released, not yet tested in game | 0.9.38 plus: ankles should no longer twist when a posed model is turned; preview buttons gone, R resets the view |
 | 0.9.40 | Claude | released, not yet tested in game | 0.9.39 plus: paintings on the walls, shoes, clothes and accessories on the shelves |
+| 0.9.41 | Claude | claimed | Middle mouse button moves the preview; instructions corrected |
 
-**Next free number: 0.9.41**
+**Next free number: 0.9.42**
