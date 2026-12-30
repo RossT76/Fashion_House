@@ -4,9 +4,11 @@ The list of names in scripts/FashionHouse/FashionHouse_Poses.reds must match POS
 import copy,json,os,shutil,subprocess,sys
 WS,ENT,WK,T=sys.argv[1:5]; H=os.path.dirname(os.path.abspath(__file__))
 # all poses are our own copies, motionless and without foot-to-ground correction (build_pose_anims.py)
-def sets(g): return ['fashion_house\\props\\fh_%s_%s.anims'%(g,p) for p in('natural','hand_on_hip','hands_on_hips','photo')]
+def sets(g): return ['fashion_house\\props\\fh_%s_%s.anims'%(g,p) for p in('natural','hand_on_hip','hands_on_hips','photo','more','walk')]
 RIGS={'base\\characters\\base_entities\\woman_base\\woman_base.rig':sets('woman'),'base\\characters\\base_entities\\man_base\\man_base.rig':sets('man')}
-POSES=['fh_natural','fh_hand_on_hip','fh_hands_on_hips','fh_stand_01','fh_stand_03','fh_stand_04','fh_stand_05','fh_stand_06','fh_stand_08','fh_stand_09','fh_posing_01','fh_posing_02']
+POSES=['fh_natural','fh_hand_on_hip','fh_hands_on_hips','fh_stand_01','fh_stand_03','fh_stand_04','fh_stand_05','fh_stand_06','fh_stand_08','fh_stand_09','fh_posing_01','fh_posing_02',
+ 'fh_thinking','fh_hand_at_waist','fh_poised','fh_hand_on_heart','fh_wide_stance','fh_legs_crossed','fh_walking','fh_side_stride','fh_looking_out','fh_vogue','fh_hand_to_head','fh_hand_to_temple','fh_arm_up','fh_arms_overhead',
+ 'fh_twirl','fh_dancing','fh_pointing','fh_hand_up','fh_salute','fh_kneeling']   # 0.9.53
 cn=lambda s:{'$type':'CName','$storage':'string','$value':s}
 ref=lambda p,f:{'DepotPath':{'$type':'ResourcePath','$storage':'string','$value':p},'Flags':f}
 def fnv(a):   # any unique number, 0 may be read as 'no animations'

@@ -1,5 +1,5 @@
 // Fashion House: real poses for the mannequins (0.9.32)
-// The poses are the game's own (photo mode, and two standing animations). Our small "fh_poses" file lists them.
+// The poses are the game's own (photo mode, and three standing animations). Our small "fh_poses" file lists them.
 // It is spawned invisibly on the model's spot, the model is told to use it, and is frozen a moment later.
 
 module FashionHouse.Mannequins
@@ -29,7 +29,7 @@ public class FHPosePlayer extends IScriptable {
 
   // Pose 0 is the model's normal stance. It uses the holder too: without it the game keeps the feet planted when the
   // body is turned, which crossed the legs (0.9.37)
-  public static func GetCount() -> Int32 { return 11; }
+  public static func GetCount() -> Int32 { return 31; }
 
   public static func GetName(pose: Int32) -> String {
     switch pose {
@@ -43,6 +43,26 @@ public class FHPosePlayer extends IScriptable {
       case 8: return "CATWALK";
       case 9: return "OPEN ARMS";
       case 10: return "CASUAL";
+      case 11: return "THINKING";
+      case 12: return "HAND AT WAIST";
+      case 13: return "POISED";
+      case 14: return "HAND ON HEART";
+      case 15: return "WIDE STANCE";
+      case 16: return "LEGS CROSSED";
+      case 17: return "WALKING";
+      case 18: return "SIDE STRIDE";
+      case 19: return "LOOKING OUT";
+      case 20: return "VOGUE";
+      case 21: return "HAND TO HEAD";
+      case 22: return "HAND TO TEMPLE";
+      case 23: return "ARM UP";
+      case 24: return "ARMS OVERHEAD";
+      case 25: return "TWIRL";
+      case 26: return "DANCING";
+      case 27: return "POINTING";
+      case 28: return "HAND UP";
+      case 29: return "SALUTE";
+      case 30: return "KNEELING";
     };
     return "NATURAL";
   }
@@ -60,6 +80,26 @@ public class FHPosePlayer extends IScriptable {
       case 8: return n"fh_posing_01";
       case 9: return n"fh_posing_02";
       case 10: return isMale ? n"fh_stand_06" : n"fh_stand_04";
+      case 11: return n"fh_thinking";
+      case 12: return n"fh_hand_at_waist";
+      case 13: return n"fh_poised";
+      case 14: return n"fh_hand_on_heart";
+      case 15: return n"fh_wide_stance";
+      case 16: return n"fh_legs_crossed";
+      case 17: return n"fh_walking";
+      case 18: return n"fh_side_stride";
+      case 19: return n"fh_looking_out";
+      case 20: return n"fh_vogue";
+      case 21: return n"fh_hand_to_head";
+      case 22: return n"fh_hand_to_temple";
+      case 23: return n"fh_arm_up";
+      case 24: return n"fh_arms_overhead";
+      case 25: return n"fh_twirl";
+      case 26: return n"fh_dancing";
+      case 27: return n"fh_pointing";
+      case 28: return n"fh_hand_up";
+      case 29: return n"fh_salute";
+      case 30: return n"fh_kneeling";
     };
     return n"fh_natural";
   }
