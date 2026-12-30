@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.33. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.40. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -81,6 +81,57 @@ for i,y in enumerate((20.4,23.1)): P(g,f'Vase_{i+1}','vase',E-.33,y,F+FU*max(0,(
 # (0.511 m and 0.192 m ahead, 1.0 m up; the same in two working mods), see interactions/FashionHouse.json
 KY=24.75; KF=F+FU*(KY-22.82)/3; KX=E-.17; P(g,'Coffee_Counter','counter',E-.302,KY,KF,90,(.75,.9,1.25))
 for i,(dx,dy,a) in enumerate(((.10,.42,20),(.21,.50,75),(.09,.56,140))): P(g,f'Coffee_Cup_{i+1}','mug',E-dx-.06,KY+dy,KF+1.0,a)
+# Paintings (user, 30 Dec): the game's own, with its gold frames. The picture side is local +Y. frame: a wide, b narrow, c portrait, d tall, e square
+PT=D+'misc\\painting\\rich_painting\\rich_painting_'; AP=D+'apparel\\'
+def art(g,name,p,fr,x,y,z,yaw,s=1):
+    M.setdefault('art_'+p,PT+p+'.mesh'); M.setdefault('art_frame_'+fr,PT+'frame_'+fr+'.mesh')
+    a=math.radians(yaw); P(g,f'Art_{name}','art_'+p,x-.015*math.sin(a),y+.015*math.cos(a),z,yaw,(s,1,s)); P(g,f'Art_{name}_Frame','art_frame_'+fr,x,y,z,yaw,(s,1,s),'gold')
+AX=E-.012
+art(g,'Moon','ah','a',AX,18.6,14.72,90)                                                          # over the right sofa
+for i,p in enumerate(('ak','al','am')): art(g,f'Thread_{i+1}',p,'b',AX,21.75+.66*(1-i),14.72,90,.95)   # three narrow ones over the left sofa: gold threads, like the lines on the pillars
+art(g,'Gold','aj','a',AX,24.62,15.15,90,.9)                                                       # over the coffee machine
+art(g,'Kimono','aq','d',-2323.4,16.82+.012,14.75,0)                                              # tall one on the side wall next to the right sofa
+# Goods on the shelves (user, 30 Dec). A cabinet's open side is local +Y; its shelves are at 0.21, 1.0 and 1.68 m (the big one: 0.21, 1.03 and 2.08)
+REST={'Goods_1a_L':-0.005,'Goods_1a_R':-0.005,'Goods_1c_L':-0.005,'Goods_1c_R':-0.005,'Goods_1d_L':-0.046,'Goods_1d_R':-0.023,'Goods_1e_L':-0.01,'Goods_1e_R':-0.008,'Goods_1f_L':-0.011,'Goods_1f_R':-0.014,'Goods_1g_L':-0.016,'Goods_1g_R':-0.04,'Goods_1h_L':-0.004,'Goods_1h_R':-0.004,'Goods_1i_L':0.002,'Goods_1i_R':0.002,'Goods_1j_L':-0.005,'Goods_1j_R':-0.005,'Goods_2a':-0.002,'Goods_2c':-0.019,'Goods_2d':-0.003,'Goods_2e':-0.012,'Goods_2f1':-0.006,'Goods_2f2':-0.005,'Goods_2f3':-0.006,'Goods_2h':-0.023,'Goods_2i':-0.002,'Goods_2j':-0.003,'Goods_3a_L':0.003,'Goods_3a_R':0.003,'Goods_3b_L':0.004,'Goods_3b_R':0.004,'Goods_3c_L':-0.004,'Goods_3c_R':-0.004,'Goods_3d_L':-0.04,'Goods_3d_R':-0.021,'Goods_3e_L':-0.006,'Goods_3e_R':-0.006,'Goods_3f_L':-0.021,'Goods_3f_R':-0.04,'Goods_3h_L':-0.005,'Goods_3h_R':-0.005,'Goods_E1':-0.021,'Goods_E2':-0.002,'Goods_E3_L':-0.039,'Goods_E3_R':-0.014,'Goods_E4_L':-0.008,'Goods_E4_R':-0.01,'Goods_E5':-0.018,'Goods_E6':-0.002,'Goods_Ka':-0.016,'Goods_Kb':-0.005,'Goods_Kc':-0.016,'Goods_Kd':-0.005,'Goods_W1':-0.002,'Goods_W2':-0.021,'Goods_W3':-0.004,'Goods_W4':-0.002,'Goods_W7':-0.002,'Goods_W8':-0.002,'Goods_W9':0.002}   # metres each item is moved to stand exactly on its shelf (measured from the models; the middle shelves are curved)
+def put(g,name,mesh,cab,lx,ly,z,a=0,app='default',s=1):
+    cx,cy,cz,cyaw=cab; z+=REST.get(name,0); r=math.radians(cyaw); M.setdefault(mesh,AP+mesh+'.mesh' if not mesh.startswith('base') else mesh)
+    P(g,name,mesh,cx+lx*math.cos(r)-ly*math.sin(r),cy+lx*math.sin(r)+ly*math.cos(r),cz+z,cyaw+a,(s,s,s),app)
+SH={'conv':('s1_002_ma_shoe__converse_high_simple',.19),'sneak':('s1_004_ma_shoe__sneakers_high_simple',.18),'sport':('s1_005_ma_shoe__sport_high_simple',.185),'oxford':('s1_010_ma_shoe__elegant_simple',.19),'cowboy':('s1_024_wa_boot__cowboy_dakota_simple',.145),
+    'point':('s1_027_wa_shoe__heel_pointy_simple',.16),'heel':('s1_041_wa_shoe__high_heels_simple',.16),'boot':('s1_042_wa_boot__high_simple',.15),'glam':('s1_047_wa_sandal__glamour_simple',.16),'heel2':('s1_073_wa_shoe__high_heels_simple',.16),'plat':('s1_074_wa_shoe__platform_shoe_simple',.155),
+    'race':('s1_057_pma_shoe__racing_simple',.19),'mex':('s1_063_pma_shoe__mexican_simple',.185),'ankle':('s1_065_ma_shoe__ankle_simple',.19),'thick':('s1_038_waf_shoe__thick_sole_simple',.155),'hanako':('s1_079_wa_shoe__hanako_simple',.16)}
+def shoes(g,name,k,cab,lx,z,app='default',ly=.05,a=0):
+    """A pair, toes to the front. The two models stand 2 x off apart, as on a person: bring them together"""
+    f,off=SH[k]; gap={'cowboy':.082,'boot':.075,'plat':.075,'sport':.085,'race':.074,'conv':.073,'sneak':.073}.get(k,.065)
+    for side,sg in(('left',-1),('right',1)):
+        r=math.radians(a); dx=-sg*(off-gap); put(g,f'{name}_{side[0].upper()}','accessories\\shoes\\'+f+'_'+side,cab,lx+dx*math.cos(r),ly+dx*math.sin(r),z+.008,a,app)
+CF='base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_'
+FOLD={'a':.08,'b':.09,'c':.11,'d':.09,'e':.10,'f':.09,'jacket_a':0,'jacket_b':0,'pants':.03,'polo':.04,'poncho':0,'shorts':0,'skirt':0,'tshirt':0}   # height of each model's middle above its underside
+def fold(g,name,k,cab,lx,z,ly=.02,a=0): put(g,name,CF+k+'.mesh',cab,lx,ly,z+FOLD[k]+.004,a)
+PU='base\\environment\\decoration\\misc\\shops\\int_accessories_001_purse_deco\\int_accessories_001_purse_deco_a.mesh'
+def purse(g,name,cab,lx,z,app,ly=.05,a=0): put(g,name,PU,cab,lx,ly,z+.055,a,app)
+def scent(g,name,k,cab,lx,z,ly=.12,a=0): put(g,name,'cosmetics\\perfume_bottle\\perfume_bottle_'+k,cab,lx,ly,z+.004,a)
+C1,C2,C3=[(x,11.23,F,0) for x in(-2333.84,-2330.64,-2327.44)]; Z1,Z2,Z3=.21,1.01,1.68
+# Cabinet 1: women's shoes
+shoes(g,'Goods_1a','boot',C1,-.34,Z1,'gold'); shoes(g,'Goods_1b','cowboy',C1,0,Z1,'red_01'); shoes(g,'Goods_1c','boot',C1,.34,Z1,'black_gold')
+shoes(g,'Goods_1d','heel',C1,-.36,Z2,'gold'); shoes(g,'Goods_1e','glam',C1,-.12,Z2,'red'); shoes(g,'Goods_1f','heel2',C1,.12,Z2,'silver'); shoes(g,'Goods_1g','point',C1,.36,Z2,'violet')
+shoes(g,'Goods_1h','plat',C1,-.34,Z3,'pink'); shoes(g,'Goods_1i','hanako',C1,0,Z3,'white_gold'); shoes(g,'Goods_1j','thick',C1,.34,Z3,'black_gold')
+# Cabinet 2: folded clothes, purses, scents
+fold(g,'Goods_2a','b',C2,-.29,Z1); fold(g,'Goods_2b','d',C2,.25,Z1,.0,8)
+fold(g,'Goods_2c','jacket_a',C2,-.32,Z2); purse(g,'Goods_2d',C2,0,Z2,'rose_gold',.02); purse(g,'Goods_2e',C2,.33,Z2,'black',.02)
+for i,(k,x) in enumerate((('a',-.10),('d',.03),('c',.14))): scent(g,f'Goods_2f{i+1}',k,C2,x,Z2,.20,(10,-8,5)[i])
+fold(g,'Goods_2g','tshirt',C2,-.32,Z3); fold(g,'Goods_2h','polo',C2,-.32,Z3+.05,.02,4); fold(g,'Goods_2i','jacket_b',C2,.05,Z3); fold(g,'Goods_2j','skirt',C2,.38,Z3)
+# Cabinet 3: men's shoes
+shoes(g,'Goods_3a','sneak',C3,-.34,Z1,'tyger_claw'); shoes(g,'Goods_3b','sport',C3,0,Z1,'black_gold'); shoes(g,'Goods_3c','race',C3,.34,Z1,'red')
+shoes(g,'Goods_3d','oxford',C3,-.34,Z2,'black_gold'); shoes(g,'Goods_3e','mex',C3,0,Z2,'croc'); shoes(g,'Goods_3f','oxford',C3,.34,Z2,'croc_brown')
+shoes(g,'Goods_3g','conv',C3,-.34,Z3,'red_stripes'); shoes(g,'Goods_3h','ankle',C3,0,Z3,'gold'); shoes(g,'Goods_3i','conv',C3,.34,Z3,'white')
+# Shelves under the coffee counter (0.26 m up after stretching, seen from the room side)
+KC=(E-.302,KY,KF,90)
+for n,k,x in(('a','polo',-.485),('b','tshirt',-.165),('c','polo',.165),('d','tshirt',.485)): put(g,'Goods_K'+n,CF+k+'.mesh',KC,x,0,.29+FOLD[k]+.004,0,'default',.8)
+# Fitting room
+W1=(W+.58,28.93,F,-90); E1=(E-.42,27.385,F,90); G2='30_Fitting_Room'; Y2=1.03
+for i,(k,x,z) in enumerate((('a',-1.1,Z1),('c',-.45,Z1),('e',.35,Z1),('b',1.05,Z1),('f',-.72,Y2),('jacket_a',-.32,Y2),('d',.36,Y2),('jacket_b',.74,Y2))): fold(G2,f'Goods_W{i+1}',k,W1,x,z,.12,(0,5,-6,4)[i%4])
+purse(G2,'Goods_W9',W1,.0,Y2,'red',.15)
+fold(G2,'Goods_E1','c',E1,-.28,Z1); fold(G2,'Goods_E2','a',E1,.28,Z1); shoes(G2,'Goods_E3','boot',E1,-.30,Z2,'white_pristine'); shoes(G2,'Goods_E4','heel',E1,.08,Z2,'black'); purse(G2,'Goods_E5',E1,.38,Z2,'white',.02); fold(G2,'Goods_E6','jacket_b',E1,-.25,Z3); fold(G2,'Goods_E7','pants',E1,.25,Z3)
 t=math.radians(35); sc=1.7
 # tablet lies face up, picture-top away from the room: turn -90, then tip -35 (yaw, pitch)
 for i in range(4):

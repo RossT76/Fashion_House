@@ -8428,6 +8428,4824 @@
         {
           "visible": true,
           "pos": {
+            "x": -2321.947,
+            "y": 18.6,
+            "z": 14.72,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Moon",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_ah.mesh",
+            "app": "default",
+            "position": {
+              "x": -2321.947,
+              "y": 18.6,
+              "z": 14.72,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.932,
+            "y": 18.6,
+            "z": 14.72,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Moon_Frame",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_frame_a.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2321.932,
+              "y": 18.6,
+              "z": 14.72,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.947,
+            "y": 22.41,
+            "z": 14.72,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Thread_1",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_ak.mesh",
+            "app": "default",
+            "position": {
+              "x": -2321.947,
+              "y": 22.41,
+              "z": 14.72,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.95,
+              "y": 1,
+              "z": 0.95
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.932,
+            "y": 22.41,
+            "z": 14.72,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Thread_1_Frame",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_frame_b.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2321.932,
+              "y": 22.41,
+              "z": 14.72,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.95,
+              "y": 1,
+              "z": 0.95
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.947,
+            "y": 21.75,
+            "z": 14.72,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Thread_2",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_al.mesh",
+            "app": "default",
+            "position": {
+              "x": -2321.947,
+              "y": 21.75,
+              "z": 14.72,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.95,
+              "y": 1,
+              "z": 0.95
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.932,
+            "y": 21.75,
+            "z": 14.72,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Thread_2_Frame",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_frame_b.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2321.932,
+              "y": 21.75,
+              "z": 14.72,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.95,
+              "y": 1,
+              "z": 0.95
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.947,
+            "y": 21.09,
+            "z": 14.72,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Thread_3",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_am.mesh",
+            "app": "default",
+            "position": {
+              "x": -2321.947,
+              "y": 21.09,
+              "z": 14.72,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.95,
+              "y": 1,
+              "z": 0.95
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.932,
+            "y": 21.09,
+            "z": 14.72,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Thread_3_Frame",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_frame_b.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2321.932,
+              "y": 21.09,
+              "z": 14.72,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.95,
+              "y": 1,
+              "z": 0.95
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.947,
+            "y": 24.62,
+            "z": 15.15,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Gold",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_aj.mesh",
+            "app": "default",
+            "position": {
+              "x": -2321.947,
+              "y": 24.62,
+              "z": 15.15,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.9,
+              "y": 1,
+              "z": 0.9
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2321.932,
+            "y": 24.62,
+            "z": 15.15,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Gold_Frame",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_frame_a.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2321.932,
+              "y": 24.62,
+              "z": 15.15,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.9,
+              "y": 1,
+              "z": 0.9
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2323.4,
+            "y": 16.847,
+            "z": 14.75,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Kimono",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_aq.mesh",
+            "app": "default",
+            "position": {
+              "x": -2323.4,
+              "y": 16.847,
+              "z": 14.75,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2323.4,
+            "y": 16.832,
+            "z": 14.75,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Art_Kimono_Frame",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\painting\\rich_painting\\rich_painting_frame_d.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2323.4,
+              "y": 16.832,
+              "z": 14.75,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.105,
+            "y": 11.28,
+            "z": 13.053,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1a_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_042_wa_boot__high_simple_left.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2334.105,
+              "y": 11.28,
+              "z": 13.053,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.255,
+            "y": 11.28,
+            "z": 13.053,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1a_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_042_wa_boot__high_simple_right.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2334.255,
+              "y": 11.28,
+              "z": 13.053,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.777,
+            "y": 11.28,
+            "z": 13.058,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1b_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_024_wa_boot__cowboy_dakota_simple_left.mesh",
+            "app": "red_01",
+            "position": {
+              "x": -2333.777,
+              "y": 11.28,
+              "z": 13.058,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.903,
+            "y": 11.28,
+            "z": 13.058,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1b_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_024_wa_boot__cowboy_dakota_simple_right.mesh",
+            "app": "red_01",
+            "position": {
+              "x": -2333.903,
+              "y": 11.28,
+              "z": 13.058,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.425,
+            "y": 11.28,
+            "z": 13.053,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1c_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_042_wa_boot__high_simple_left.mesh",
+            "app": "black_gold",
+            "position": {
+              "x": -2333.425,
+              "y": 11.28,
+              "z": 13.053,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.575,
+            "y": 11.28,
+            "z": 13.053,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1c_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_042_wa_boot__high_simple_right.mesh",
+            "app": "black_gold",
+            "position": {
+              "x": -2333.575,
+              "y": 11.28,
+              "z": 13.053,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.105,
+            "y": 11.28,
+            "z": 13.812,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1d_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_041_wa_shoe__high_heels_simple_left.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2334.105,
+              "y": 11.28,
+              "z": 13.812,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.295,
+            "y": 11.28,
+            "z": 13.835,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1d_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_041_wa_shoe__high_heels_simple_right.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2334.295,
+              "y": 11.28,
+              "z": 13.835,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.865,
+            "y": 11.28,
+            "z": 13.848,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1e_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_047_wa_sandal__glamour_simple_left.mesh",
+            "app": "red",
+            "position": {
+              "x": -2333.865,
+              "y": 11.28,
+              "z": 13.848,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.055,
+            "y": 11.28,
+            "z": 13.85,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1e_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_047_wa_sandal__glamour_simple_right.mesh",
+            "app": "red",
+            "position": {
+              "x": -2334.055,
+              "y": 11.28,
+              "z": 13.85,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.625,
+            "y": 11.28,
+            "z": 13.847,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1f_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_073_wa_shoe__high_heels_simple_left.mesh",
+            "app": "silver",
+            "position": {
+              "x": -2333.625,
+              "y": 11.28,
+              "z": 13.847,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.815,
+            "y": 11.28,
+            "z": 13.844,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1f_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_073_wa_shoe__high_heels_simple_right.mesh",
+            "app": "silver",
+            "position": {
+              "x": -2333.815,
+              "y": 11.28,
+              "z": 13.844,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.385,
+            "y": 11.28,
+            "z": 13.842,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1g_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_027_wa_shoe__heel_pointy_simple_left.mesh",
+            "app": "violet",
+            "position": {
+              "x": -2333.385,
+              "y": 11.28,
+              "z": 13.842,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.575,
+            "y": 11.28,
+            "z": 13.818,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1g_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_027_wa_shoe__heel_pointy_simple_right.mesh",
+            "app": "violet",
+            "position": {
+              "x": -2333.575,
+              "y": 11.28,
+              "z": 13.818,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.1,
+            "y": 11.28,
+            "z": 14.524,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1h_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_074_wa_shoe__platform_shoe_simple_left.mesh",
+            "app": "pink",
+            "position": {
+              "x": -2334.1,
+              "y": 11.28,
+              "z": 14.524,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.26,
+            "y": 11.28,
+            "z": 14.524,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1h_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_074_wa_shoe__platform_shoe_simple_right.mesh",
+            "app": "pink",
+            "position": {
+              "x": -2334.26,
+              "y": 11.28,
+              "z": 14.524,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.745,
+            "y": 11.28,
+            "z": 14.53,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1i_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_079_wa_shoe__hanako_simple_left.mesh",
+            "app": "white_gold",
+            "position": {
+              "x": -2333.745,
+              "y": 11.28,
+              "z": 14.53,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.935,
+            "y": 11.28,
+            "z": 14.53,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1i_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_079_wa_shoe__hanako_simple_right.mesh",
+            "app": "white_gold",
+            "position": {
+              "x": -2333.935,
+              "y": 11.28,
+              "z": 14.53,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.41,
+            "y": 11.28,
+            "z": 14.523,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1j_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_038_waf_shoe__thick_sole_simple_left.mesh",
+            "app": "black_gold",
+            "position": {
+              "x": -2333.41,
+              "y": 11.28,
+              "z": 14.523,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.59,
+            "y": 11.28,
+            "z": 14.523,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_1j_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_038_waf_shoe__thick_sole_simple_right.mesh",
+            "app": "black_gold",
+            "position": {
+              "x": -2333.59,
+              "y": 11.28,
+              "z": 14.523,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.93,
+            "y": 11.25,
+            "z": 13.142,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2a",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.93,
+              "y": 11.25,
+              "z": 13.142,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.39,
+            "y": 11.23,
+            "z": 13.144,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2b",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_d.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.39,
+              "y": 11.23,
+              "z": 13.144,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 8,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.96,
+            "y": 11.25,
+            "z": 13.835,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2c",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_jacket_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.96,
+              "y": 11.25,
+              "z": 13.835,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.64,
+            "y": 11.25,
+            "z": 13.902,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2d",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\shops\\int_accessories_001_purse_deco\\int_accessories_001_purse_deco_a.mesh",
+            "app": "rose_gold",
+            "position": {
+              "x": -2330.64,
+              "y": 11.25,
+              "z": 13.902,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.31,
+            "y": 11.25,
+            "z": 13.893,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2e",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\shops\\int_accessories_001_purse_deco\\int_accessories_001_purse_deco_a.mesh",
+            "app": "black",
+            "position": {
+              "x": -2330.31,
+              "y": 11.25,
+              "z": 13.893,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.74,
+            "y": 11.43,
+            "z": 13.848,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2f1",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\cosmetics\\perfume_bottle\\perfume_bottle_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.74,
+              "y": 11.43,
+              "z": 13.848,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 10,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.61,
+            "y": 11.43,
+            "z": 13.849,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2f2",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\cosmetics\\perfume_bottle\\perfume_bottle_d.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.61,
+              "y": 11.43,
+              "z": 13.849,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -8,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.5,
+            "y": 11.43,
+            "z": 13.848,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2f3",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\cosmetics\\perfume_bottle\\perfume_bottle_c.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.5,
+              "y": 11.43,
+              "z": 13.848,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 5,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.96,
+            "y": 11.25,
+            "z": 14.524,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2g",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_tshirt.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.96,
+              "y": 11.25,
+              "z": 14.524,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.96,
+            "y": 11.25,
+            "z": 14.591,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2h",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_polo.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.96,
+              "y": 11.25,
+              "z": 14.591,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 4,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.59,
+            "y": 11.25,
+            "z": 14.522,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2i",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_jacket_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.59,
+              "y": 11.25,
+              "z": 14.522,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2330.26,
+            "y": 11.25,
+            "z": 14.521,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_2j",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_skirt.mesh",
+            "app": "default",
+            "position": {
+              "x": -2330.26,
+              "y": 11.25,
+              "z": 14.521,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.673,
+            "y": 11.28,
+            "z": 13.061,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3a_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_004_ma_shoe__sneakers_high_simple_left.mesh",
+            "app": "tyger_claw",
+            "position": {
+              "x": -2327.673,
+              "y": 11.28,
+              "z": 13.061,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.887,
+            "y": 11.28,
+            "z": 13.061,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3a_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_004_ma_shoe__sneakers_high_simple_right.mesh",
+            "app": "tyger_claw",
+            "position": {
+              "x": -2327.887,
+              "y": 11.28,
+              "z": 13.061,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.34,
+            "y": 11.28,
+            "z": 13.062,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3b_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_005_ma_shoe__sport_high_simple_left.mesh",
+            "app": "black_gold",
+            "position": {
+              "x": -2327.34,
+              "y": 11.28,
+              "z": 13.062,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.54,
+            "y": 11.28,
+            "z": 13.062,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3b_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_005_ma_shoe__sport_high_simple_right.mesh",
+            "app": "black_gold",
+            "position": {
+              "x": -2327.54,
+              "y": 11.28,
+              "z": 13.062,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2326.984,
+            "y": 11.28,
+            "z": 13.054,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3c_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_057_pma_shoe__racing_simple_left.mesh",
+            "app": "red",
+            "position": {
+              "x": -2326.984,
+              "y": 11.28,
+              "z": 13.054,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.216,
+            "y": 11.28,
+            "z": 13.054,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3c_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_057_pma_shoe__racing_simple_right.mesh",
+            "app": "red",
+            "position": {
+              "x": -2327.216,
+              "y": 11.28,
+              "z": 13.054,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.655,
+            "y": 11.28,
+            "z": 13.818,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3d_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_010_ma_shoe__elegant_simple_left.mesh",
+            "app": "black_gold",
+            "position": {
+              "x": -2327.655,
+              "y": 11.28,
+              "z": 13.818,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.905,
+            "y": 11.28,
+            "z": 13.837,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3d_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_010_ma_shoe__elegant_simple_right.mesh",
+            "app": "black_gold",
+            "position": {
+              "x": -2327.905,
+              "y": 11.28,
+              "z": 13.837,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.32,
+            "y": 11.28,
+            "z": 13.852,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3e_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_063_pma_shoe__mexican_simple_left.mesh",
+            "app": "croc",
+            "position": {
+              "x": -2327.32,
+              "y": 11.28,
+              "z": 13.852,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.56,
+            "y": 11.28,
+            "z": 13.852,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3e_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_063_pma_shoe__mexican_simple_right.mesh",
+            "app": "croc",
+            "position": {
+              "x": -2327.56,
+              "y": 11.28,
+              "z": 13.852,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2326.975,
+            "y": 11.28,
+            "z": 13.837,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3f_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_010_ma_shoe__elegant_simple_left.mesh",
+            "app": "croc_brown",
+            "position": {
+              "x": -2326.975,
+              "y": 11.28,
+              "z": 13.837,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.225,
+            "y": 11.28,
+            "z": 13.818,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3f_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_010_ma_shoe__elegant_simple_right.mesh",
+            "app": "croc_brown",
+            "position": {
+              "x": -2327.225,
+              "y": 11.28,
+              "z": 13.818,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.663,
+            "y": 11.28,
+            "z": 14.528,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3g_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_002_ma_shoe__converse_high_simple_left.mesh",
+            "app": "red_stripes",
+            "position": {
+              "x": -2327.663,
+              "y": 11.28,
+              "z": 14.528,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.897,
+            "y": 11.28,
+            "z": 14.528,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3g_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_002_ma_shoe__converse_high_simple_right.mesh",
+            "app": "red_stripes",
+            "position": {
+              "x": -2327.897,
+              "y": 11.28,
+              "z": 14.528,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.315,
+            "y": 11.28,
+            "z": 14.523,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3h_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_065_ma_shoe__ankle_simple_left.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2327.315,
+              "y": 11.28,
+              "z": 14.523,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.565,
+            "y": 11.28,
+            "z": 14.523,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3h_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_065_ma_shoe__ankle_simple_right.mesh",
+            "app": "gold",
+            "position": {
+              "x": -2327.565,
+              "y": 11.28,
+              "z": 14.523,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2326.983,
+            "y": 11.28,
+            "z": 14.528,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3i_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_002_ma_shoe__converse_high_simple_left.mesh",
+            "app": "white",
+            "position": {
+              "x": -2326.983,
+              "y": 11.28,
+              "z": 14.528,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2327.217,
+            "y": 11.28,
+            "z": 14.528,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_3i_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_002_ma_shoe__converse_high_simple_right.mesh",
+            "app": "white",
+            "position": {
+              "x": -2327.217,
+              "y": 11.28,
+              "z": 14.528,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.222,
+            "y": 24.265,
+            "z": 13.16572,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_Ka",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_polo.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.222,
+              "y": 24.265,
+              "z": 13.16572,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.8,
+              "y": 0.8,
+              "z": 0.8
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.222,
+            "y": 24.585,
+            "z": 13.13672,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_Kb",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_tshirt.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.222,
+              "y": 24.585,
+              "z": 13.13672,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.8,
+              "y": 0.8,
+              "z": 0.8
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.222,
+            "y": 24.915,
+            "z": 13.16572,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_Kc",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_polo.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.222,
+              "y": 24.915,
+              "z": 13.16572,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.8,
+              "y": 0.8,
+              "z": 0.8
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.222,
+            "y": 25.235,
+            "z": 13.13672,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_Kd",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_tshirt.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.222,
+              "y": 25.235,
+              "z": 13.13672,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.8,
+              "y": 0.8,
+              "z": 0.8
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
             "x": -2333.75,
             "y": 18.6,
             "z": 12.84,
@@ -10281,6 +15099,1320 @@
       "rotationRelative": false,
       "isUsingSpawnables": true,
       "childs": [
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.22,
+            "y": 30.03,
+            "z": 13.132,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W1",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.22,
+              "y": 30.03,
+              "z": 13.132,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.22,
+            "y": 29.38,
+            "z": 13.143,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W2",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_c.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.22,
+              "y": 29.38,
+              "z": 13.143,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -85,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.22,
+            "y": 28.58,
+            "z": 13.15,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W3",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_e.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.22,
+              "y": 28.58,
+              "z": 13.15,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -96,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.22,
+            "y": 27.88,
+            "z": 13.142,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W4",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.22,
+              "y": 27.88,
+              "z": 13.142,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -86,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.22,
+            "y": 29.65,
+            "z": 13.964,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W5",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_f.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.22,
+              "y": 29.65,
+              "z": 13.964,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.22,
+            "y": 29.25,
+            "z": 13.874,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W6",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_jacket_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.22,
+              "y": 29.25,
+              "z": 13.874,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -85,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.22,
+            "y": 28.57,
+            "z": 13.962,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W7",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_d.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.22,
+              "y": 28.57,
+              "z": 13.962,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -96,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.22,
+            "y": 28.19,
+            "z": 13.872,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W8",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_jacket_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2336.22,
+              "y": 28.19,
+              "z": 13.872,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -86,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.19,
+            "y": 28.93,
+            "z": 13.927,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_W9",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\shops\\int_accessories_001_purse_deco\\int_accessories_001_purse_deco_a.mesh",
+            "app": "red",
+            "position": {
+              "x": -2336.19,
+              "y": 28.93,
+              "z": 13.927,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.36,
+            "y": 27.105,
+            "z": 13.143,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E1",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_c.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.36,
+              "y": 27.105,
+              "z": 13.143,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.36,
+            "y": 27.665,
+            "z": 13.132,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E2",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.36,
+              "y": 27.665,
+              "z": 13.132,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.39,
+            "y": 27.16,
+            "z": 13.819,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E3_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_042_wa_boot__high_simple_left.mesh",
+            "app": "white_pristine",
+            "position": {
+              "x": -2322.39,
+              "y": 27.16,
+              "z": 13.819,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.39,
+            "y": 27.01,
+            "z": 13.844,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E3_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_042_wa_boot__high_simple_right.mesh",
+            "app": "white_pristine",
+            "position": {
+              "x": -2322.39,
+              "y": 27.01,
+              "z": 13.844,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.39,
+            "y": 27.56,
+            "z": 13.85,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E4_L",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_041_wa_shoe__high_heels_simple_left.mesh",
+            "app": "black",
+            "position": {
+              "x": -2322.39,
+              "y": 27.56,
+              "z": 13.85,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.39,
+            "y": 27.37,
+            "z": 13.848,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E4_R",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\apparel\\accessories\\shoes\\s1_041_wa_shoe__high_heels_simple_right.mesh",
+            "app": "black",
+            "position": {
+              "x": -2322.39,
+              "y": 27.37,
+              "z": 13.848,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.36,
+            "y": 27.765,
+            "z": 13.887,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E5",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\misc\\shops\\int_accessories_001_purse_deco\\int_accessories_001_purse_deco_a.mesh",
+            "app": "white",
+            "position": {
+              "x": -2322.36,
+              "y": 27.765,
+              "z": 13.887,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.36,
+            "y": 27.135,
+            "z": 14.522,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E6",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_jacket_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.36,
+              "y": 27.135,
+              "z": 14.522,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2322.36,
+            "y": 27.635,
+            "z": 14.554,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Goods_E7",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\textiles\\clothes\\clothes_folded\\clothes_folded_pants.mesh",
+            "app": "default",
+            "position": {
+              "x": -2322.36,
+              "y": 27.635,
+              "z": 14.554,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 90,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
         {
           "visible": true,
           "pos": {

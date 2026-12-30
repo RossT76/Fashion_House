@@ -286,6 +286,14 @@
 - **Preview buttons removed** (user, 30 Dec 10:10). The instructions stay, in a slim bar at the bottom. RESET VIEW is now the R key, ignored while typing in the search box
 - Checked: all 24 poses read back with the switch off, toes 0.5 to 2.7 cm above the floor line as in the originals; the archive differs only by pose files; scripts give the same known messages as before
 
+## 0.9.40: paintings on the walls, goods on the shelves (30 Dec, built by Claude on 0.9.39, not yet tested in game)
+- **0.9.39 was never given to the user on its own:** its changes (ankles, preview buttons gone, R resets) are tested with this build
+- **Paintings** (user, 30 Dec 10:12): the game's own `rich_painting_a?` in its gold frames. Moon over the right sofa (`ah`), three narrow ones with gold threads over the left sofa (`ak`, `al`, `am`), gold on purple over the coffee machine (`aj`), a tall one with a bird on the side wall next to the right sofa (`aq`). No real fashion posters found in the game that suit the room: its ads are films, fights and guns, or tiny pictures
+- **Goods** (user, 30 Dec 10:15): women's shoes in cabinet 1, folded clothes, purses and scents in cabinet 2, men's shoes in cabinet 3, folded clothes under the coffee counter, clothes, shoes and purses in both fitting room cabinets. Decoration only, nothing to pick up
+- **Placing:** the frames have a solid back at 4 to 9 mm, so the picture sits 15 mm out. The middle shelves are curved: every item was measured against its shelf and moved to stand on it (`REST` in `layout.py`)
+- Checked: 84 new pieces, nothing else changed; every colour name exists in its model; every item 0 to 2 mm above its shelf; no pair of shoes overlaps
+- The only changed file since 0.9.39 is `FashionHouse.archive`
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -378,7 +386,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.39: ankles when turning a posed model, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.40: ankles when turning a posed model, paintings and shelves, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager
