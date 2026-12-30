@@ -453,6 +453,12 @@ public class FHApplyWaitTick extends DelayCallback {
 public class FashionHousePopup extends InGamePopup {
   private let m_applying: Bool;       // Apply was clicked: waiting for the window model to stand in its pose
   private let m_applyTicks: Int32;
+  private let m_applyShown: Float;    // progress as drawn, follows the real one smoothly
+  private let m_busyBox: wref<inkCanvas>;
+  private let m_busyText: wref<inkText>;
+  private let m_busyPercent: wref<inkText>;
+  private let m_busyFill: wref<inkRectangle>;
+  private let m_busyGlint: wref<inkRectangle>;
   private let m_sys: ref<FashionHouseSystem>;
   private let m_prev: ref<FHPreviewSystem>;
   private let m_fitToken: Int32;
@@ -831,21 +837,107 @@ public class FashionHousePopup extends InGamePopup {
   }
 
   // Closes the menu as soon as the window model is dressed and in its pose, so its changes are never seen.
-  // The outfit is saved already, so ESC can still close it earlier. Gives up waiting after 45 s
+  // The outfit is saved already, so ESC can still close it earlier. Gives up waiting after 45 s (900 checks of 0.05 s)
   public func WaitForWindow() -> Void {
     if !this.m_applying {
       return;
     };
     this.m_applyTicks += 1;
     let ready = this.m_sys.IsWindowReady(this.m_prev.GetTargetWindow());
-    if ready || this.m_applyTicks > 450 {
+    if ready || this.m_applyTicks > 900 {
       FTLog(s"[FashionHouse] Apply: window model ready=\(ready) after \(this.m_applyTicks) checks");
       this.m_applying = false;
       this.m_prev.ClosePreview();
       this.Close();
       return;
     };
-    GameInstance.GetDelaySystem(this.GetGame()).DelayCallback(FHApplyWaitTick.Create(this), 0.1, false);
+    this.TickBusyPanel();
+    GameInstance.GetDelaySystem(this.GetGame()).DelayCallback(FHApplyWaitTick.Create(this), 0.05, false);
+  }
+
+  private func MakeBusyText(parent: ref<inkCompoundWidget>, text: String, size: Int32, top: Float, color: HDRColor) -> ref<inkText> {
+    let t = new inkText();
+    t.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
+    t.SetFontStyle(n"Bold");
+    t.SetFontSize(size);
+    t.SetTintColor(color);
+    t.SetAnchor(inkEAnchor.TopCenter);
+    t.SetAnchorPoint(Vector2(0.5, 0.0));
+    t.SetMargin(inkMargin(0.0, top, 0.0, 0.0));
+    t.SetText(text);
+    t.Reparent(parent);
+    return t;
+  }
+
+  // Big panel in the middle of the screen while the window model is dressed (up to about 11 s seen), so it never looks like a hang
+  private func ShowBusyPanel() -> Void {
+    let gold = HDRColor(0.92, 0.78, 0.30, 1.0);
+    let pale = HDRColor(0.95, 0.88, 0.70, 1.0);
+    let box = new inkCanvas();
+    box.SetName(n"fh_busy");
+    box.SetAnchor(inkEAnchor.Centered);
+    box.SetAnchorPoint(Vector2(0.5, 0.5));
+    box.SetSize(Vector2(1500.0, 440.0));
+    box.Reparent(this.GetRootCompoundWidget());
+    let bg = new inkRectangle();
+    bg.SetAnchor(inkEAnchor.Fill);
+    bg.SetTintColor(HDRColor(0.05, 0.04, 0.06, 1.0));
+    bg.SetOpacity(0.97);
+    bg.Reparent(box);
+    let frame = new FHBorder();
+    frame.SetAnchor(inkEAnchor.Fill);
+    frame.SetThickness(4.0);
+    frame.SetTintColor(HDRColor(0.83, 0.69, 0.22, 1.0));
+    frame.Reparent(box);
+
+    this.MakeBusyText(box, s"DRESSING WINDOW \(this.m_selectedMannequin + 1)", 68, 44.0, gold);
+    this.m_busyText = this.MakeBusyText(box, "Getting the model ready", 40, 140.0, pale);
+    this.m_busyPercent = this.MakeBusyText(box, "0%", 40, 292.0, gold);
+    this.MakeBusyText(box, "Your outfit is saved. This closes by itself when the model is ready", 32, 362.0, pale);
+
+    // The bar: 1300 wide
+    let bar = new inkCanvas();
+    bar.SetAnchor(inkEAnchor.TopLeft);
+    bar.SetMargin(inkMargin(100.0, 226.0, 0.0, 0.0));
+    bar.SetSize(Vector2(1300.0, 44.0));
+    bar.Reparent(box);
+    let back = new inkRectangle();
+    back.SetAnchor(inkEAnchor.Fill);
+    back.SetTintColor(HDRColor(0.20, 0.17, 0.12, 1.0));
+    back.Reparent(bar);
+    let fill = new inkRectangle();
+    fill.SetAnchor(inkEAnchor.TopLeft);
+    fill.SetSize(Vector2(1.0, 44.0));
+    fill.SetTintColor(HDRColor(0.83, 0.69, 0.22, 1.0));
+    fill.Reparent(bar);
+    let glint = new inkRectangle();
+    glint.SetAnchor(inkEAnchor.TopLeft);
+    glint.SetSize(Vector2(90.0, 44.0));
+    glint.SetTintColor(HDRColor(1.0, 0.95, 0.75, 1.0));
+    glint.SetOpacity(0.35);
+    glint.Reparent(bar);
+    this.m_busyBox = box;
+    this.m_busyFill = fill;
+    this.m_busyGlint = glint;
+    this.m_applyShown = 0.0;
+  }
+
+  private func TickBusyPanel() -> Void {
+    if !IsDefined(this.m_busyBox) {
+      return;
+    };
+    let text: String;
+    let real = this.m_sys.GetApplyProgress(this.m_prev.GetTargetWindow(), text);
+    if real > this.m_applyShown {
+      this.m_applyShown += (real - this.m_applyShown) * 0.15;
+    } else if this.m_applyShown < 0.98 {
+      this.m_applyShown += 0.0003;
+    };
+    this.m_busyText.SetText(text);
+    this.m_busyPercent.SetText(s"\(RoundF(this.m_applyShown * 100.0))%");
+    this.m_busyFill.SetSize(Vector2(MaxF(1.0, 1300.0 * this.m_applyShown), 44.0));
+    // A light that runs along the whole bar in 1.5 s, so something moves even while one garment takes long
+    this.m_busyGlint.SetMargin(inkMargin(Cast<Float>(this.m_applyTicks % 30) / 29.0 * 1210.0, 0.0, 0.0, 0.0));
   }
 
   protected cb func OnHide() -> Void {
@@ -1438,6 +1530,7 @@ public class FashionHousePopup extends InGamePopup {
           this.m_applyTicks = 0;
           this.m_container.SetOpacity(0.35);
           this.BuildStageOverlays();
+          this.ShowBusyPanel();
           this.WaitForWindow();
           return true;
         };

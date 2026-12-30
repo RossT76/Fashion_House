@@ -398,6 +398,12 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 - New files `fh_woman_more`, `fh_man_more`, `fh_woman_walk`, `fh_man_walk` (`.anims`). Order in the menu must not change: outfits save a pose by its number
 - Checked: packed and read back, every name in the script exists in the files for both sexes; nothing else changed since 0.9.52
 
+## 0.9.54: progress panel after Apply (30 Dec, built by Claude on 0.9.53, not yet tested in game)
+- **User, 30 Dec 21:38:** the wait between APPLY TO WINDOW and the designer closing should show that something is happening, so nobody thinks it has crashed. In the log it took about 11 s for nine garments, eight of them modded
+- **Changed:** a large panel in the middle of the screen: DRESSING WINDOW N, what is going on (the name of each modded garment, then hats, pose, finishing touches), a bar with a percentage, and a light that keeps running along the bar. It says that the outfit is saved and that the designer closes by itself. ESC still closes it sooner
+- The waiting time itself is unchanged. The percentage follows the steps (`GetApplyProgress` in `_Mannequins`), not the clock
+- Checked: scripts give the same known messages as before; only `_UI`, `_Mannequins` and `_Slots` changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -490,7 +496,7 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.53, in this order: boots in window 1 seen from a distance; the new poses; put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.54, in this order: progress panel after Apply; boots in window 1 seen from a distance; the new poses; put the turtleneck back on in the designer and Apply; restart and visit again (the visit without it went well in 0.9.49). Then turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22); "still needs work" on 30 Dec 15:28, see 0.9.51
 - Test dressing an NPC with NPC Outfit Manager

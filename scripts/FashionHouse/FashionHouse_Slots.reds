@@ -383,6 +383,11 @@ public class FHDresser extends ScriptableSystem {
     return IsDefined(obj) && Equals(ItemID.GetTDBID(obj.GetItemID()), TDBID.Create(itemStr));
   }
 
+  // The modded garment that is going on this model right now, "" = none
+  public func GetCurrentItem(npc: ref<NPCPuppet>) -> String {
+    return this.IsMine(npc) && NotEquals(this.m_busyItem, FHDresser.ThirdPersonItem()) ? this.m_busyItem : "";
+  }
+
   private func IsMine(npc: ref<NPCPuppet>) -> Bool {
     return this.m_busy && Equals(this.m_busyID, npc.GetEntityID());
   }

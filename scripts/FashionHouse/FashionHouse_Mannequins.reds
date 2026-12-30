@@ -25,6 +25,7 @@ public class FHMannequinState {
   public let entityID: EntityID;
   public let spawned: Bool;
   public let applyToken: Int32;
+  public let applyStage: Int32; // where RunApplyStage is, for the progress panel only
   public let headHeight: Float; // last logged height of the drawn head
   public let settledToken: Int32; // equals applyToken once the model is dressed and frozen
 }
@@ -276,6 +277,53 @@ public class FashionHouseSystem extends ScriptableSystem {
     return !IsDefined(m) || !m.spawned || m.settledToken == m.applyToken;
   }
 
+  // For the progress panel: how far the window model is (0 to 1), and what is happening to it
+  public func GetApplyProgress(index: Int32, out text: String) -> Float {
+    let m = this.GetMannequin(index);
+    text = "Getting the model ready";
+    if !IsDefined(m) || this.IsWindowReady(index) {
+      text = "Ready";
+      return 1.0;
+    };
+    let gi = this.GetGameInstance();
+    let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
+    if !IsDefined(npc) || m.applyStage <= 2 {
+      return m.applyStage == 2 ? 0.08 : 0.03;
+    };
+    switch m.applyStage {
+      case 10:
+        let total = ArraySize(m.entries);
+        let worn = 0;
+        let ts = GameInstance.GetTransactionSystem(gi);
+        for e in m.entries {
+          if IsDefined(ts.GetItemInSlot(npc, e.slotID)) {
+            worn += 1;
+          };
+        };
+        text = "Putting on the clothes";
+        let item = FHDresser.GetInstance(gi).GetCurrentItem(npc);
+        if NotEquals(item, "") {
+          text = s"Putting on: \(FHGuard.Get().GetName(item))";
+        };
+        return total == 0 ? 0.60 : 0.10 + 0.50 * Cast<Float>(worn) / Cast<Float>(total);
+      case 3:
+        text = "Checking that everything has arrived";
+        return 0.64;
+      case 9:
+        text = "Fitting hats and masks";
+        return 0.70;
+      case 4:
+      case 7:
+        text = "Taking the pose";
+        return 0.78;
+      case 8:
+        text = "Taking the pose";
+        return 0.86;
+    };
+    text = "Finishing touches";
+    return 0.95;
+  }
+
   public func SaveLookbookFromDraft(isMale: Bool, entries: array<ref<FHSlotEntry>>, lookName: String) -> Void {
     if ArraySize(entries) == 0 {
       return;
@@ -371,6 +419,7 @@ public class FashionHouseSystem extends ScriptableSystem {
             m.poser.LogPose(npc, s"window \(i + 1) DROPPED, putting it back (\(m.poseRepairs))");
             npc.UnsetIndividualTimeDilation(n"None");
             m.applyToken += 1;
+            m.applyStage = 0;
             GameInstance.GetDelaySystem(gi).DelayCallback(FHApplyMannequinCallback.Create(this, i, m.applyToken, 4), 0.05);
           };
           let head = FHSlotHelper.GetHeadHeight(npc);
@@ -408,6 +457,7 @@ public class FashionHouseSystem extends ScriptableSystem {
       let m = this.m_mannequins[i];
       if m.spawned {
         m.applyToken += 1;
+        m.applyStage = 0;
         if IsDefined(dyn) && dyn.IsReady() && EntityID.IsDefined(m.entityID) {
           let dresser = FHDresser.GetInstance(this.GetGameInstance());
           if IsDefined(dresser) {
@@ -476,6 +526,7 @@ public class FashionHouseSystem extends ScriptableSystem {
       return;
     };
     m.applyToken += 1;
+    m.applyStage = 0;
     let tok = m.applyToken;
     GameInstance.GetDelaySystem(this.GetGameInstance()).DelayCallback(
       FHApplyMannequinCallback.Create(this, index, tok, 1),
@@ -488,6 +539,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     if !IsDefined(m) || !m.spawned || m.applyToken != token {
       return;
     };
+    m.applyStage = stage;
 
     let gi = this.GetGameInstance();
     let npc = GameInstance.FindEntityByID(gi, m.entityID) as NPCPuppet;
@@ -693,6 +745,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     if IsDefined(npc) && npc.IsAttached() {
       npc.UnsetIndividualTimeDilation(n"None");
       m.applyToken += 1;
+      m.applyStage = 0;
       GameInstance.GetDelaySystem(gi).DelayCallback(FHApplyMannequinCallback.Create(this, index, m.applyToken, 2), 0.05);
     } else if !m.spawned {
       this.m_windowActive = true;
@@ -722,6 +775,7 @@ public class FashionHouseSystem extends ScriptableSystem {
     if IsDefined(npc) && npc.IsAttached() {
       npc.UnsetIndividualTimeDilation(n"None");
       m.applyToken += 1;
+      m.applyStage = 0;
       GameInstance.GetDelaySystem(gi).DelayCallback(FHApplyMannequinCallback.Create(this, index, m.applyToken, 2), 0.05);
     };
   }
