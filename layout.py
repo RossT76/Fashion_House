@@ -87,8 +87,8 @@ def art(g,name,p,fr,x,y,z,yaw,s=1):
     M.setdefault('art_'+p,PT+p+'.mesh'); M.setdefault('art_frame_'+fr,PT+'frame_'+fr+'.mesh')
     a=math.radians(yaw); P(g,f'Art_{name}','art_'+p,x-.015*math.sin(a),y+.015*math.cos(a),z,yaw,(s,1,s)); P(g,f'Art_{name}_Frame','art_frame_'+fr,x,y,z,yaw,(s,1,s),'gold')
 AX=E-.012
-art(g,'Moon','ah','a',AX,18.6,15.105,90)                                                          # over the right sofa; its top is level with Gold's (z 15.57), as the user drew it
-for i,p in enumerate(('ak','al','am')): art(g,f'Thread_{i+1}',p,'b',AX,21.75+.66*(1-i),15.24,90,.95)   # three narrow ones over the left sofa: gold threads, like the lines on the pillars
+art(g,'Moon','ah','a',AX,18.6,15.15,90,.9)                                                          # over the right sofa; same size as Gold. All on this wall have their middle at z 15.15 (user, 30 Dec)
+for i,p in enumerate(('ak','al','am')): art(g,f'Thread_{i+1}',p,'b',AX,21.75+.66*(1-i),15.15,90,.95)   # three narrow ones over the left sofa: gold threads, like the lines on the pillars
 art(g,'Gold','aj','a',AX,24.62,15.15,90,.9)                                                       # over the coffee machine
 art(g,'Kimono','aq','d',-2323.4,16.82+.012,14.75,0)                                              # tall one on the side wall next to the right sofa
 # Goods on the shelves (user, 30 Dec). A cabinet's open side is local +Y; its shelves are at 0.21, 1.0 and 1.68 m (the big one: 0.21, 1.03 and 2.08)

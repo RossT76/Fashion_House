@@ -320,6 +320,12 @@
 - **User's game, 30 Dec:** 30,025 clothes, 90 brands counting "No brand", 88 tags
 - Checked: scripts give the same known messages as before; only `_UI` and `_Catalog` changed
 
+## 0.9.45: back wall paintings lined up (30 Dec, built by Claude on 0.9.44, not yet tested in game)
+- **In game (user, 30 Dec 13:25):** after Apply the model appears to be in its pose when the designer closes (0.9.43)
+- **User, 30 Dec 13:25:** right painting the same height as the left one, all middles level with the left one
+- **Changed:** moon scaled 0.9 like the gold painting (0.84 m high with frame); moon and the three narrow ones have their middle at z 15.15. The bird on the side wall is unchanged
+- Checked: only these four paintings and their frames changed
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -412,7 +418,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.44: brand page, Apply shows the model already posed, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.45: painting heights, brand page, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager
