@@ -279,6 +279,13 @@
 - **Animation file format:** movement keys are 10 bytes (time, bone + kind + sign, three packed values), then 16-byte raw keys, 16-byte constant keys (bone first), 8-byte weights
 - Checked: the six files read back motionless and drawn as skeletons, feet on the floor; the archive differs only by the pose files; scripts give the same known messages as before
 
+## 0.9.39: feet turn with the model, preview buttons gone (30 Dec, built by Claude on 0.9.38, not yet tested in game)
+- **0.9.38 in game (user, 30 Dec 10:09):** mouse controls, zoom and moving the model work. The ankle still twists when a posed model is turned (seen on CASUAL). No dropped poses in the log of that session
+- **Cause:** the photo mode poses carry a switch `footSnapIkEnabled`, set to on. It keeps the feet on the ground in their first direction. Appearance Menu Mod has the same clash and turns the game's `SnapToTerrainIk` off while it moves someone. The 0.9.38 explanation was right for NATURAL only
+- **Fix:** all poses are now our own copies with that switch, and the three foot weights in the animation, off (`build_pose_anims.py`; photo mode poses in `fh_woman_photo.anims`, `fh_man_photo.anims`, names `fh_stand_01` and so on)
+- **Preview buttons removed** (user, 30 Dec 10:10). The instructions stay, in a slim bar at the bottom. RESET VIEW is now the R key, ignored while typing in the search box
+- Checked: all 24 poses read back with the switch off, toes 0.5 to 2.7 cm above the floor line as in the originals; the archive differs only by pose files; scripts give the same known messages as before
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -371,7 +378,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.38: turning a NATURAL model, then pose kept on leaving the shop, preview zoom and moving. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.39: ankles when turning a posed model, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

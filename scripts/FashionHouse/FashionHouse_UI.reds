@@ -1,5 +1,5 @@
 // Fashion House — Full-Screen 4K-Scaled Native Codeware InkUI Clothing Designer (3840x2160 virtual canvas)
-// Left half (1700x2040): Open framed 3D model stage with header & turntable spin bar
+// Left half (1700x2040): Open framed 3D model stage with header & mouse / key instructions
 // Right half (1960x2040): Spacious neo-kitsch catalog with properly scaled clothing preview icons & Draft -> Apply/Cancel
 
 module FashionHouse.UI
@@ -440,7 +440,6 @@ public class FashionHousePopup extends InGamePopup {
   private let m_catalog: ref<FHCatalog>;
   private let m_panel: wref<inkVerticalPanel>;
   private let m_stageHeader: wref<inkVerticalPanel>;
-  private let m_turntablePanel: wref<inkVerticalPanel>;
   private let m_searchInput: ref<HubTextInput>;
 
   // Mouse and arrow keys on the preview
@@ -549,7 +548,7 @@ public class FashionHousePopup extends InGamePopup {
     dragArea.SetName(n"fh_drag_area");
     dragArea.SetAnchor(inkEAnchor.TopLeft);
     dragArea.SetMargin(inkMargin(0.0, 114.0, 0.0, 0.0));
-    dragArea.SetSize(Vector2(1660.0, 1724.0));
+    dragArea.SetSize(Vector2(1660.0, 1800.0));
     dragArea.SetInteractive(true);
     dragArea.Reparent(stageFrame);
     let dragBg = new inkRectangle();
@@ -560,37 +559,28 @@ public class FashionHousePopup extends InGamePopup {
     dragArea.RegisterToCallback(n"OnHoverOver", this, n"OnStageHoverOver");
     dragArea.RegisterToCallback(n"OnHoverOut", this, n"OnStageHoverOut");
 
+    // Instructions in a slim bar at the bottom (the buttons that were here are gone: user, 30 Dec)
+    let hintBar = new inkCanvas();
+    hintBar.SetAnchor(inkEAnchor.BottomLeft);
+    hintBar.SetAnchorPoint(Vector2(0.0, 1.0));
+    hintBar.SetSize(Vector2(1660.0, 70.0));
+    hintBar.Reparent(stageFrame);
+
+    let hintBg = new inkRectangle();
+    hintBg.SetAnchor(inkEAnchor.Fill);
+    hintBg.SetTintColor(HDRColor(0.05, 0.04, 0.06, 1.0));
+    hintBg.SetOpacity(0.88);
+    hintBg.Reparent(hintBar);
+
     let hint = new inkText();
     hint.SetFontFamily("base\\gameplay\\gui\\fonts\\raj\\raj.inkfontfamily");
     hint.SetFontStyle(n"Medium");
-    hint.SetFontSize(28);
+    hint.SetFontSize(30);
     hint.SetTintColor(HDRColor(0.95, 0.88, 0.70, 1.0));
-    hint.SetOpacity(0.85);
-    hint.SetAnchor(inkEAnchor.BottomCenter);
-    hint.SetAnchorPoint(Vector2(0.5, 1.0));
-    hint.SetMargin(inkMargin(0.0, 0.0, 0.0, 164.0));
-    hint.SetText("LEFT DRAG: TURN     RIGHT DRAG: MOVE     WHEEL: ZOOM     ARROW KEYS: TURN, UP / DOWN");
-    hint.Reparent(stageFrame);
-
-    // Bottom Turntable Bar inside Left Stage
-    let ttBar = new inkCanvas();
-    ttBar.SetAnchor(inkEAnchor.BottomLeft);
-    ttBar.SetAnchorPoint(Vector2(0.0, 1.0));
-    ttBar.SetSize(Vector2(1660.0, 146.0));
-    ttBar.Reparent(stageFrame);
-
-    let ttBg = new inkRectangle();
-    ttBg.SetAnchor(inkEAnchor.Fill);
-    ttBg.SetTintColor(HDRColor(0.05, 0.04, 0.06, 1.0));
-    ttBg.SetOpacity(0.88);
-    ttBg.Reparent(ttBar);
-
-    let ttPanel = new inkVerticalPanel();
-    ttPanel.SetAnchor(inkEAnchor.Fill);
-    ttPanel.SetMargin(inkMargin(28.0, 22.0, 28.0, 22.0));
-    ttPanel.SetChildMargin(inkMargin(0.0, 0.0, 0.0, 12.0));
-    ttPanel.Reparent(ttBar);
-    this.m_turntablePanel = ttPanel;
+    hint.SetAnchor(inkEAnchor.Centered);
+    hint.SetAnchorPoint(Vector2(0.5, 0.5));
+    hint.SetText("LEFT DRAG: TURN     RIGHT DRAG: MOVE     WHEEL: ZOOM     ARROW KEYS: TURN, UP / DOWN     R: RESET");
+    hint.Reparent(hintBar);
 
     // ---- RIGHT HALF: Full-Height Neo-Kitsch Catalog Panel (1940 x 1984) ----
     let container = new inkCanvas();
@@ -742,8 +732,14 @@ public class FashionHousePopup extends InGamePopup {
       return;
     };
 
-    // While typing in the search box the arrow keys belong to the text
+    // While typing in the search box these keys belong to the text
     let typing = this.m_viewMode == 0 && IsDefined(this.m_searchInput) && this.m_searchInput.IsFocused();
+    if Equals(key, EInputKey.IK_R) {
+      if down && !typing {
+        this.m_prev.ResetPreviewView();
+      };
+      return;
+    };
     let amount = (down && !typing) ? 1.0 : 0.0;
     if Equals(key, EInputKey.IK_Left) {
       this.m_keyTurn = -amount;
@@ -913,19 +909,6 @@ public class FashionHousePopup extends InGamePopup {
         h2.SetText(s"TARGET RIG: \(genderLabel)   |   FINISH: \(finishLabel)   |   POSE: \(poseLabel)   |   \(pieceCount) EQUIPPED");
       };
       h2.Reparent(this.m_stageHeader);
-    };
-
-    if IsDefined(this.m_turntablePanel) {
-      this.m_turntablePanel.RemoveAllChildren();
-      let row = new inkHorizontalPanel();
-      row.SetChildMargin(inkMargin(0.0, 0.0, 14.0, 0.0));
-      row.Reparent(this.m_turntablePanel);
-
-      this.AddBtn(row, "< -45°", 308.0, 94.0, 34, "rot_l", 0, "", false);
-      this.AddBtn(row, "RESET VIEW", 308.0, 94.0, 34, "rot_reset", 0, "", false);
-      this.AddBtn(row, "+45° >", 308.0, 94.0, 34, "rot_r", 0, "", false);
-      this.AddBtn(row, "ZOOM -", 308.0, 94.0, 34, "zoom_out", 0, "", false);
-      this.AddBtn(row, "ZOOM +", 308.0, 94.0, 34, "zoom_in", 0, "", false);
     };
   }
 
@@ -1300,26 +1283,6 @@ public class FashionHousePopup extends InGamePopup {
         this.m_prev.ClosePreview();
       };
       this.Close();
-      return true;
-    };
-    if Equals(tag, "rot_l") {
-      if IsDefined(this.m_prev) { this.m_prev.RotatePreview(-45.0); };
-      return true;
-    };
-    if Equals(tag, "rot_r") {
-      if IsDefined(this.m_prev) { this.m_prev.RotatePreview(45.0); };
-      return true;
-    };
-    if Equals(tag, "rot_reset") {
-      if IsDefined(this.m_prev) { this.m_prev.ResetPreviewView(); };
-      return true;
-    };
-    if Equals(tag, "zoom_out") {
-      if IsDefined(this.m_prev) { this.m_prev.ZoomPreview(-5.0); };
-      return true;
-    };
-    if Equals(tag, "zoom_in") {
-      if IsDefined(this.m_prev) { this.m_prev.ZoomPreview(5.0); };
       return true;
     };
     if Equals(tag, "mannequin") {

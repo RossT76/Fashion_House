@@ -1,11 +1,22 @@
 """Makes motionless copies of three of the game's standing animations, for women and men (archive_build/props/fh_<woman|man>_<name>.anims).
-Every movement key is given the value of the first one, so nothing sways. Photo mode poses are single pictures already and are used as they are.
-Usage: python build_pose_anims.py <folder with the game's interactive_scene .anims.json files, holding female_average/ and male_average/> <WolvenKit.CLI.dll> <work folder>"""
-import base64,json,os,shutil,struct,subprocess,sys
-SRC,WK,T=sys.argv[1:4]; H=os.path.dirname(os.path.abspath(__file__))
+Every movement key is given the value of the first one, so nothing sways.
+Also copies the photo mode poses (fh_<woman|man>_photo.anims), which are single pictures already.
+In all of them the game's foot-to-ground correction is off (footSnapIkEnabled and the three foot weights): it holds the feet in their first
+direction, which twisted the ankles when a model was turned (0.9.38).
+Usage: python build_pose_anims.py <folder with the game's interactive_scene .anims.json files, holding female_average/ and male_average/> <folder with photomode__*__idle.anims.json> <WolvenKit.CLI.dll> <work folder>"""
+import base64,copy,json,os,shutil,struct,subprocess,sys
+SRC,PH,WK,T=sys.argv[1:5]; H=os.path.dirname(os.path.abspath(__file__))
 def P(s,p): return f'{SRC}/{s}_average/interactive_scene/generic_{s}_average__stand__{p}__01.anims.json'
-JOBS=[('woman','natural',P('female','2h_on_sides'),'stand__2h_on_sides__01__shuffle__05'),('woman','hand_on_hip',P('female','rh_on_hip'),'stand__rh_on_hip__01'),('woman','hands_on_hips',P('female','2h_on_hip'),'stand__2h_on_hip__01'),
-      ('man','natural',P('male','2h_on_sides'),'stand__2h_on_sides__01'),('man','hand_on_hip',P('male','rh_on_hip'),'stand__rh_on_hip__01'),('man','hands_on_hips',P('male','2h_on_hip'),'stand__2h_on_hip__01')]
+PHOTO=['idle_stand_01','idle_stand_03','idle_stand_04','idle_stand_05','idle_stand_06','idle_stand_08','idle_stand_09','idle_posing_01','idle_posing_02']
+def photo(s): return {n:'fh_'+n[5:] for n in PHOTO}   # fh_stand_01 ... fh_posing_02
+JOBS=[('woman','natural',P('female','2h_on_sides'),{'stand__2h_on_sides__01__shuffle__05':'fh_natural'}),('woman','hand_on_hip',P('female','rh_on_hip'),{'stand__rh_on_hip__01':'fh_hand_on_hip'}),('woman','hands_on_hips',P('female','2h_on_hip'),{'stand__2h_on_hip__01':'fh_hands_on_hips'}),
+      ('man','natural',P('male','2h_on_sides'),{'stand__2h_on_sides__01':'fh_natural'}),('man','hand_on_hip',P('male','rh_on_hip'),{'stand__rh_on_hip__01':'fh_hand_on_hip'}),('man','hands_on_hips',P('male','2h_on_hip'),{'stand__2h_on_hip__01':'fh_hands_on_hips'}),
+      ('woman','photo',f'{PH}/photomode__female__idle.anims.json',photo('f')),('man','photo',f'{PH}/photomode__male__idle.anims.json',photo('m'))]
+FEET=(7,8,9)   # allowFeetIk, enableLeftFootIk, enableRightFootIk
+def nosnap():
+    n=lambda x:{'$type':'CName','$storage':'string','$value':x}
+    return {'$type':'animAdditionalFloatTrackContainer','entries':[{'$type':'animAdditionalFloatTrackEntry','name':n('None'),'trackInfo':{'$type':'animFloatTrackInfo','name':n('footSnapIkEnabled'),'referenceValue':0},
+      'values':{'InterpolationType':'Linear','LinkType':'ESLT_Normal','Elements':[{'Point':0,'Value':0}]}}],'overwriteExistingValues':1}
 def still(b,raw):
     raw=bytearray(raw); p=0; first={}
     for i in range(int(b['numAnimKeys'])):          # time, bone (13 bits) + kind (2) + sign (1), 3 packed values
@@ -21,15 +32,23 @@ def still(b,raw):
     for i in range(int(b['numTrackKeys'])):         # weights
         t,tr,val=struct.unpack_from('<HHf',raw,p)
         assert tr<int(b['numTracks']) and -10<val<200,(i,t,tr,val)
-        first.setdefault(tr,val); struct.pack_into('<f',raw,p+4,first[tr]); p+=8
-    assert p+8*int(b['numConstTrackKeys'])==len(raw),(p,len(raw)); return bytes(raw)
+        first.setdefault(tr,0.0 if tr in FEET else val); struct.pack_into('<f',raw,p+4,first[tr]); p+=8
+    for i in range(int(b['numConstTrackKeys'])):    # weights that never change
+        tr,t,val=struct.unpack_from('<HHf',raw,p); assert tr<int(b['numTracks']),(tr,t,val)
+        if tr in FEET: struct.pack_into('<f',raw,p+4,0.0)
+        p+=8
+    assert p==len(raw),(p,len(raw)); return bytes(raw)
 shutil.rmtree(T,ignore_errors=True); os.makedirs(T)
-for g,n,f,a in JOBS:
-    d=json.load(open(f,encoding='utf-8')); r=d['Data']['RootChunk']
-    keep=[x for x in r['animations'] if x['Data']['animation']['Data']['name']['$value']==a]; assert len(keep)==1
-    an=keep[0]['Data']['animation']['Data']; b=an['animBuffer']['Data']; raw=still(b,base64.b64decode(b['tempBuffer']['Bytes'])); s=base64.b64encode(raw).decode()
-    b['tempBuffer']['Bytes']=s; b['dataAddress'].update(fsetInBytes=0,unkIndex=0,zeInBytes=len(raw)); an['name']['$value']='fh_'+n; an['motionExtraction']=None; keep[0]['Data']['events']=None
-    r['animations']=keep; c=r['animationDataChunks'][0]; c['buffer']['Bytes']=s; r['animationDataChunks']=[c]; d['Header']['ArchiveFileName']=''
+for g,n,f,names in JOBS:
+    d=json.load(open(f,encoding='utf-8')); r=d['Data']['RootChunk']; keep=[]; chunks=[]
+    for x in r['animations']:
+        an=x['Data']['animation']['Data']; old=an['name']['$value']
+        if old not in names: continue
+        b=an['animBuffer']['Data']; raw=still(b,base64.b64decode(b['tempBuffer']['Bytes'])); s=base64.b64encode(raw).decode()
+        b['tempBuffer']['Bytes']=s; b['dataAddress'].update(fsetInBytes=0,unkIndex=len(chunks),zeInBytes=len(raw)); an['name']['$value']=names[old]
+        an['motionExtraction']=None; an['additionalTracks']=nosnap(); x['Data']['events']=None
+        c=copy.deepcopy(r['animationDataChunks'][0]); c['buffer']['Bytes']=s; c['buffer']['BufferId']=str(9000+len(chunks)); keep.append(x); chunks.append(c)
+    assert len(keep)==len(names),(f,len(keep)); r['animations']=keep; r['animationDataChunks']=chunks; d['Header']['ArchiveFileName']=''
     o=f'fh_{g}_{n}.anims'; json.dump(d,open(f'{T}/{o}.json','w'))
-    q=subprocess.run(['dotnet',WK,'convert','deserialize',f'{T}/{o}.json','-v','Minimal'],capture_output=True,text=True); print(o,len(raw),q.stdout[-160:].strip())
+    q=subprocess.run(['dotnet',WK,'convert','deserialize',f'{T}/{o}.json','-v','Minimal'],capture_output=True,text=True); print(o,len(keep),'Success' in q.stdout)
     shutil.copy(f'{T}/{o}',f'{H}/archive_build/props/{o}')

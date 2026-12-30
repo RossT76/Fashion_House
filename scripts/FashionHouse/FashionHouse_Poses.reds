@@ -50,16 +50,16 @@ public class FHPosePlayer extends IScriptable {
   // The same pose can have a different number for men and women. Names must be in build_poses.py too
   public static func GetAnim(pose: Int32, isMale: Bool) -> CName {
     switch pose {
-      case 1: return n"idle_stand_01";
+      case 1: return n"fh_stand_01";
       case 2: return n"fh_hand_on_hip";
       case 3: return n"fh_hands_on_hips";
-      case 4: return isMale ? n"idle_stand_03" : n"idle_stand_05";
-      case 5: return isMale ? n"idle_stand_04" : n"idle_stand_06";
-      case 6: return n"idle_stand_08";
-      case 7: return n"idle_stand_09";
-      case 8: return n"idle_posing_01";
-      case 9: return n"idle_posing_02";
-      case 10: return isMale ? n"idle_stand_06" : n"idle_stand_04";
+      case 4: return isMale ? n"fh_stand_03" : n"fh_stand_05";
+      case 5: return isMale ? n"fh_stand_04" : n"fh_stand_06";
+      case 6: return n"fh_stand_08";
+      case 7: return n"fh_stand_09";
+      case 8: return n"fh_posing_01";
+      case 9: return n"fh_posing_02";
+      case 10: return isMale ? n"fh_stand_06" : n"fh_stand_04";
     };
     return n"fh_natural";
   }
