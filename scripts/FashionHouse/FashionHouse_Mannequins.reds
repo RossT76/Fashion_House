@@ -516,25 +516,29 @@ public class FashionHouseSystem extends ScriptableSystem {
 
     if stage == 2 {
       // The third-person item first: clothes choose their version at the moment they are put on
-      if !FHSlotHelper.WearThirdPerson(npc) && attempt < 30 {
+      if attempt < 30 && !FHSlotHelper.WearThirdPerson(npc) {
         ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 2, attempt + 1), 0.10);
         return;
       };
-      if attempt >= 30 {
-        FTLog("[FashionHouse] Third person item: did not arrive");
-      };
-      for e in m.entries {
-        let tid = TDBID.Create(e.itemStr);
-        if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
-          let itemID = ItemID.FromTDBID(tid);
-          if ItemID.IsValid(itemID) {
-            ts.RemoveItemFromSlot(npc, e.slotID);
-            ts.GiveItem(npc, itemID, 1);
-            ts.AddItemToSlot(npc, e.slotID, itemID);
-          };
+      let dresser = FHDresser.GetInstance(gi);
+      if attempt < 100 {
+        if attempt >= 30 {
+          FTLog("[FashionHouse] Third person item: did not arrive");
         };
+        dresser.Begin(npc);
       };
-      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 3), 0.30);
+      let slots: array<TweakDBID>;
+      let items: array<String>;
+      for e in m.entries {
+        ArrayPush(slots, e.slotID);
+        ArrayPush(items, e.itemStr);
+      };
+      // From attempt 100 on: dressing. Every step is 0.1 s, at most 40 s
+      if !dresser.Step(npc, slots, items) && attempt < 500 {
+        ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 2, (attempt < 100 ? 100 : attempt) + 1), 0.10);
+        return;
+      };
+      ds.DelayCallback(FHApplyMannequinCallback.Create(this, index, token, 3, 1), 0.20);
       return;
     };
 

@@ -343,6 +343,16 @@
 - **Log:** `Third person item:` should say `add=true`. `Parts with` now gives each part's model file as a number: for the female sleeveless turtleneck 5688206823146879888 is right, 4876152728606319570 is the first-person one
 - Checked: only the two head models changed in the mannequin archive, and only their shape; scripts give the same known messages as before
 
+## 0.9.48: modded clothes go on one at a time, against a crash (30 Dec, built by Claude on 0.9.47, not yet tested in game)
+- **0.9.47 was never given to the user on its own:** its turtleneck and balaclava changes are tested with this build
+- **Crash, 30 Dec 13:35:40, with 0.9.44 installed:** 1 s after Apply on window 1, ten items, nine of them modded (see `claude/crash-log.md`)
+- **What the log shows:** the model name in ArchiveXL's warning still had its blanks (`turtleneck_{gender}_{body}.mesh`), so the file is not missing or broken; ArchiveXL passed the name on before filling it in. In its code (`OnProcessGarmentMesh`) that happens when it cannot find, or sees no change in, the model's own data while a garment is processed
+- **Likely cause, not proven:** all items were put on in the same moment. On the preview they went on one by one, and it never crashed
+- **Fix:** `FHDresser` (`FashionHouse_Slots.reds`): the game's own clothes together, modded ones strictly one at a time over all mannequins, each 0.2 s after the last has arrived. Used by the window and the preview. Ten modded items take roughly 8 s (estimate); Apply waits up to 30 s
+- **Log:** `Dress item=` per garment, in order. After another crash, the last such line names the garment
+- Checked: the order logic run against a stand-in for the game (never two modded items loading, a failing item does not block the rest); scripts give the same known messages as before; only `_Slots`, `_Mannequins`, `_Preview` and `_UI` changed since 0.9.47
+- **Confirmed by the same log:** the turtleneck's third-person part was off and its first-person part on (`&camera=tpp(off)`)
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
@@ -435,7 +445,7 @@
 - The game's own `mannequin_real` models have no skeleton, so clothes cannot fit them
 
 ## Open
-- Test 0.9.47: turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
+- Test 0.9.48: Apply with many modded items does not crash, turtlenecks and balaclavas, brand and tag pages without empty ones, painting heights, then pose kept on leaving the shop. Then person outside, modded clothes, outfits saved after a restart, turning the model, ESC
 - Dress a mannequin with base-game and modded clothes
 - Mannequin feet: heels look right in game (user, 29 Dec 15:22)
 - Test dressing an NPC with NPC Outfit Manager

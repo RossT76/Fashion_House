@@ -830,14 +830,14 @@ public class FashionHousePopup extends InGamePopup {
   }
 
   // Closes the menu as soon as the window model is dressed and in its pose, so its changes are never seen.
-  // The outfit is saved already, so ESC can still close it earlier. Gives up waiting after 15 s
+  // The outfit is saved already, so ESC can still close it earlier. Gives up waiting after 30 s
   public func WaitForWindow() -> Void {
     if !this.m_applying {
       return;
     };
     this.m_applyTicks += 1;
     let ready = this.m_sys.IsWindowReady(this.m_prev.GetTargetWindow());
-    if ready || this.m_applyTicks > 150 {
+    if ready || this.m_applyTicks > 300 {
       FTLog(s"[FashionHouse] Apply: window model ready=\(ready) after \(this.m_applyTicks) checks");
       this.m_applying = false;
       this.m_prev.ClosePreview();

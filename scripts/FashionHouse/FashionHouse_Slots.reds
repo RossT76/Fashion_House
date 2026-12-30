@@ -314,6 +314,124 @@ public abstract class FHSlotHelper {
   }
 }
 
+// Puts clothes on the mannequins. The game's own clothes go on together, modded (ArchiveXL dynamic) ones strictly one at a
+// time, over all mannequins. Crash of 30 Dec 13:35: ten items at once, and ArchiveXL passed on a model name it had not filled
+// in yet ("...turtleneck_{gender}_{body}.mesh failed to load ... will crash the game when used")
+public class FHDresser extends ScriptableSystem {
+  private let m_busyNPC: wref<NPCPuppet>;
+  private let m_busySlot: TweakDBID;
+  private let m_busySince: Float;
+  private let m_busyItem: String;
+  private let m_quietSince: Float; // when the item was seen to have arrived; 0 = not yet
+  private let m_gaveUp: array<String>;
+
+  public static func GetInstance(gi: GameInstance) -> ref<FHDresser> {
+    return GameInstance.GetScriptableSystemsContainer(gi).Get(n"EquipmentEx.FHDresser") as FHDresser;
+  }
+
+  private func Now() -> Float {
+    return EngineTime.ToFloat(GameInstance.GetEngineTime(this.GetGameInstance()));
+  }
+
+  private func Wears(npc: ref<NPCPuppet>, slotID: TweakDBID, tid: TweakDBID) -> Bool {
+    let obj = GameInstance.GetTransactionSystem(npc.GetGame()).GetItemInSlot(npc, slotID);
+    return IsDefined(obj) && Equals(ItemID.GetTDBID(obj.GetItemID()), tid);
+  }
+
+  private func Key(npc: ref<NPCPuppet>, itemStr: String) -> String {
+    return s"\(EntityID.GetHash(npc.GetEntityID()))/" + itemStr;
+  }
+
+  private func PutOn(npc: ref<NPCPuppet>, slotID: TweakDBID, itemID: ItemID, itemStr: String) -> Void {
+    let ts = GameInstance.GetTransactionSystem(npc.GetGame());
+    ts.RemoveItemFromSlot(npc, slotID);
+    let gave = ts.GiveItem(npc, itemID, 1);
+    let can = ts.CanPlaceItemInSlot(npc, slotID, itemID);
+    let ok = ts.AddItemToSlot(npc, slotID, itemID);
+    FTLog(s"[FashionHouse] Dress item=\(itemStr) slot=\(TDBID.ToStringDEBUG(slotID)) gave=\(gave) can=\(can) add=\(ok)");
+  }
+
+  // Call every 0.1 s. Returns true once everything is on (or will not come)
+  public func Step(npc: ref<NPCPuppet>, slots: array<TweakDBID>, items: array<String>) -> Bool {
+    let ts = GameInstance.GetTransactionSystem(npc.GetGame());
+    let now = this.Now();
+    let waiting = false;
+    let next = -1;
+    let i = 0;
+    while i < ArraySize(items) {
+      let tid = TDBID.Create(items[i]);
+      let rec = TweakDBInterface.GetClothingRecord(tid);
+      if IsDefined(rec) && !this.Wears(npc, slots[i], tid) {
+        let asked = ArrayContains(this.m_gaveUp, this.Key(npc, items[i]));
+        if StrContains(NameToString(rec.AppearanceName()), "!") {
+          if next < 0 && !asked {
+            next = i;
+          };
+        } else {
+          // Leave a garment that is still loading alone: removing it may cancel it
+          if ts.IsSlotSpawningItem(npc, slots[i], ItemID.FromTDBID(tid)) {
+            waiting = true;
+          } else {
+            if !asked {
+              this.PutOn(npc, slots[i], ItemID.FromTDBID(tid), items[i]);
+              ArrayPush(this.m_gaveUp, this.Key(npc, items[i])); // asked for once only
+              waiting = true;
+            };
+          };
+        };
+      };
+      i += 1;
+    };
+
+    // Is a modded garment on its way, on this mannequin or another?
+    if IsDefined(this.m_busyNPC) {
+      if this.m_quietSince == 0.0 && this.Wears(this.m_busyNPC, this.m_busySlot, TDBID.Create(this.m_busyItem)) {
+        this.m_quietSince = now;
+      };
+      if this.m_quietSince > 0.0 {
+        if now - this.m_quietSince < 0.20 {
+          return false;
+        };
+      } else if now - this.m_busySince < 1.0 || (now - this.m_busySince < 5.0
+        && GameInstance.GetTransactionSystem(this.m_busyNPC.GetGame()).IsSlotSpawningItem(this.m_busyNPC, this.m_busySlot, ItemID.FromTDBID(TDBID.Create(this.m_busyItem)))) {
+        return false;
+      } else {
+        FTLog(s"[FashionHouse] Dress item=\(this.m_busyItem) did not arrive");
+        ArrayPush(this.m_gaveUp, this.Key(this.m_busyNPC, this.m_busyItem));
+      };
+      this.m_busyNPC = null;
+      return false;
+    };
+    if waiting {
+      return false;
+    };
+    if next < 0 {
+      return true;
+    };
+    this.m_busyNPC = npc;
+    this.m_busySlot = slots[next];
+    this.m_busyItem = items[next];
+    this.m_busySince = now;
+    this.m_quietSince = 0.0;
+    if !ts.IsSlotSpawningItem(npc, slots[next], ItemID.FromTDBID(TDBID.Create(items[next]))) {
+      this.PutOn(npc, slots[next], ItemID.FromTDBID(TDBID.Create(items[next])), items[next]);
+    };
+    return false;
+  }
+
+  // Before dressing starts: earlier failures no longer count
+  public func Begin(npc: ref<NPCPuppet>) -> Void {
+    let prefix = this.Key(npc, "");
+    let kept: array<String>;
+    for k in this.m_gaveUp {
+      if !StrBeginsWith(k, prefix) {
+        ArrayPush(kept, k);
+      };
+    };
+    this.m_gaveUp = kept;
+  }
+}
+
 // Shows modded (ArchiveXL dynamic) items that exist only in a third-person version, e.g. scorpion_opscore_headset&camera=tpp.
 // Mannequins do not count as "third person", so ArchiveXL finds no version for them and the item stays invisible.
 // ArchiveXL has a way to force it (ConvertAppearanceNameToTPP, "...!variant+camera=tpp"), but in 1.29 its check is broken:

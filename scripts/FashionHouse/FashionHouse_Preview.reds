@@ -378,35 +378,29 @@ public class FHPreviewSystem extends ScriptableSystem {
 
     if stage == 2 {
       // The third-person item first: clothes choose their version at the moment they are put on
-      if !FHSlotHelper.WearThirdPerson(npc) && attempt < 30 {
+      if attempt < 30 && !FHSlotHelper.WearThirdPerson(npc) {
         ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 2, attempt + 1), 0.10);
         return;
       };
-      if attempt >= 30 {
-        FTLog("[FashionHouse] Third person item: did not arrive");
-      };
-      let recSlots = TweakDBInterface.GetForeignKeyArray(npc.GetRecordID() + t".attachmentSlots");
-      let v = GameInstance.GetPlayerSystem(gi).GetLocalPlayerMainGameObject() as PlayerPuppet;
-      let vGender = IsDefined(v) ? NameToString(v.GetResolvedGenderName()) : "-";
-      for e in this.m_draftEntries {
-        let tid = TDBID.Create(e.itemStr);
-        if IsDefined(TweakDBInterface.GetClothingRecord(tid)) {
-          let itemID = ItemID.FromTDBID(tid);
-          if ItemID.IsValid(itemID) {
-            let curObj = ts.GetItemInSlot(npc, e.slotID);
-            let wearing = IsDefined(curObj) && Equals(ItemID.GetTDBID(curObj.GetItemID()), tid);
-            // Leave a garment that is still loading alone: removing it may cancel it
-            if !wearing && !ts.IsSlotSpawningItem(npc, e.slotID, itemID) {
-              ts.RemoveItemFromSlot(npc, e.slotID);
-              let gave = ts.GiveItem(npc, itemID, 1);
-              let can = ts.CanPlaceItemInSlot(npc, e.slotID, itemID);
-              let ok = ts.AddItemToSlot(npc, e.slotID, itemID);
-              FTLog(s"[FashionHouse] Stage2 gender=\(NameToString(npc.GetResolvedGenderName())) vGender=\(vGender) crowd=\(npc.IsCrowd()) slots=\(ArraySize(recSlots)) item=\(e.itemStr) slot=\(e.slotStr) gave=\(gave) can=\(can) add=\(ok) loading=\(ts.IsSlotSpawningItem(npc, e.slotID, itemID))");
-            };
-          };
+      let dresser = FHDresser.GetInstance(gi);
+      if attempt < 100 {
+        if attempt >= 30 {
+          FTLog("[FashionHouse] Third person item: did not arrive");
         };
+        dresser.Begin(npc);
       };
-      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 3, 1), 0.30);
+      let slots: array<TweakDBID>;
+      let items: array<String>;
+      for e in this.m_draftEntries {
+        ArrayPush(slots, e.slotID);
+        ArrayPush(items, e.itemStr);
+      };
+      // From attempt 100 on: dressing. Every step is 0.1 s, at most 40 s
+      if !dresser.Step(npc, slots, items) && attempt < 500 {
+        ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 2, (attempt < 100 ? 100 : attempt) + 1), 0.10);
+        return;
+      };
+      ds.DelayCallback(FHPreviewDummyCallback.Create(this, sessionToken, dummyToken, 3, 1), 0.20);
       return;
     };
 
