@@ -154,8 +154,8 @@ P(g,'Glow_Vase_1','vaseglow',SX-2.45,32.3,F); P(g,'Glow_Vase_2','vaseglow',SX+2.
 x,y=-2334.4,31.0                      # folding screen 1 (south side of changing corner)
 for i,a in enumerate((18,-18,18)):
     P(g,f'Changing_Screen_{i+1}','screen' if i%2==0 else 'screenb',x,y,F+FU,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
-x,y=-2334.20,34.50                    # folding screen 2 (east side, from Bay_NW south to y 32.04 — leaves a 1.04 m walk-in gap and stays clear of Glow_Vase_1)
-for i,a in enumerate((72,108,72)):
+x,y=-2334.40,31.00                    # folding screen 2: joins Screen 1 at the corner and wraps north-east, leaving a 1.4 m walk-in entry behind Glow_Vase_1
+for i,a in enumerate((-115,-80,-115)):
     P(g,f'Changing_Screen_{i+4}','screen' if i%2==0 else 'screenb',x,y,F+FU,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
 # Full-length boutique mirror mounted flush on the angled Bay_NW wall inside the changing corner (mirror_a front is local +Y; yaw -135 faces SE into the booth)
 P(g,'Changing_Mirror','mirror',-2335.39,33.29,F+FU+1.08,-135,(1.65,1.0,1.25))

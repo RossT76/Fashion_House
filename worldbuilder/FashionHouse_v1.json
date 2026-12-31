@@ -18460,8 +18460,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2334.2,
-            "y": 34.5,
+            "x": -2334.4,
+            "y": 31.0,
             "z": 12.852,
             "w": 0
           },
@@ -18494,14 +18494,14 @@
             "spawnData": "base\\environment\\decoration\\furniture\\living_room\\rich_asian_screen_01\\rich_asian_screen_01_a.mesh",
             "app": "default",
             "position": {
-              "x": -2334.2,
-              "y": 34.5,
+              "x": -2334.4,
+              "y": 31.0,
               "z": 12.852,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 72,
+              "yaw": -115,
               "roll": 0
             },
             "scale": {
@@ -18533,8 +18533,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2334.46575,
-            "y": 33.68209,
+            "x": -2334.03655,
+            "y": 31.77942,
             "z": 12.852,
             "w": 0
           },
@@ -18567,14 +18567,14 @@
             "spawnData": "base\\environment\\decoration\\furniture\\living_room\\rich_asian_screen_01\\rich_asian_screen_01_b.mesh",
             "app": "default",
             "position": {
-              "x": -2334.46575,
-              "y": 33.68209,
+              "x": -2334.03655,
+              "y": 31.77942,
               "z": 12.852,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 108,
+              "yaw": -80,
               "roll": 0
             },
             "scale": {
@@ -18606,8 +18606,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2334.2,
-            "y": 32.86418,
+            "x": -2334.18589,
+            "y": 32.62636,
             "z": 12.852,
             "w": 0
           },
@@ -18640,14 +18640,14 @@
             "spawnData": "base\\environment\\decoration\\furniture\\living_room\\rich_asian_screen_01\\rich_asian_screen_01_a.mesh",
             "app": "default",
             "position": {
-              "x": -2334.2,
-              "y": 32.86418,
+              "x": -2334.18589,
+              "y": 32.62636,
               "z": 12.852,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 72,
+              "yaw": -115,
               "roll": 0
             },
             "scale": {
