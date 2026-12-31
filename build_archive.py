@@ -159,7 +159,9 @@ def main():
     add_box_collider("01_Collisions / FH_Cabinet_1", (-2333.84, 11.21, 14.14), (0.68, 0.39, 1.3))
     add_box_collider("01_Collisions / FH_Cabinet_2", (-2330.64, 11.21, 14.14), (0.68, 0.39, 1.3))
     add_box_collider("01_Collisions / FH_Cabinet_3", (-2327.44, 11.21, 14.14), (0.68, 0.39, 1.3))
-    add_box_collider("01_Collisions / FH_Cabinet_West", (-2336.36, 28.925, 14.14), (0.56, 1.575, 1.3))
+    # The radio stands on this cabinet's top shelf (z 14.92). Up there only the back is solid: a box around the radio hides it from the game's "what is V looking at" test
+    add_box_collider("01_Collisions / FH_Cabinet_West", (-2336.36, 28.925, 13.87), (0.56, 1.575, 1.03))
+    add_box_collider("01_Collisions / FH_Cabinet_West_Top", (-2336.66, 28.925, 15.17), (0.26, 1.575, 0.27))
     add_box_collider("01_Collisions / FH_Cabinet_East", (-2322.33, 27.385, 14.14), (0.41, 0.69, 1.3))
     add_box_collider("01_Collisions / FH_Window_Infill", (-2336.26, 25.62, 14.84), (0.05, 0.16, 2.0))
     add_box_collider("01_Collisions / FH_Bath_West", (-2324.81, 30.32, 14.84), (0.11, 1.5, 2.0))
@@ -175,6 +177,29 @@ def main():
     add_box_collider("01_Collisions / FH_Console_2", (-2333.75, 20.4, 13.34), (0.23, 0.23, 0.5))
     add_box_collider("01_Collisions / FH_Console_3", (-2333.75, 22.2, 13.34), (0.23, 0.23, 0.5))
     add_box_collider("01_Collisions / FH_Console_4", (-2333.75, 24.0, 13.34), (0.23, 0.23, 0.5))
+
+    # Furniture whose collision follows the layout by itself: model name -> boxes (min, max) in the model's own space, in metres
+    screen = [((-0.865, -0.04, 0.0), (0.0, 0.04, 2.25))]
+    def sofa(w, a):   # w: half width, a: where the arms begin. The seat has its own box above
+        return [((-a, -0.26, 0.5), (a, -0.13, 0.95)), ((-w, -0.19, 0.5), (-a, 0.36, 0.7)), ((a, -0.19, 0.5), (w, 0.36, 0.7))]
+    solid = {
+        "rich_asian_screen_01_a": screen, "rich_asian_screen_01_b": screen,
+        "rich_vase_large_a": [((-0.125, -0.125, 0.0), (0.125, 0.125, 0.7))],
+        "rich_vase_large_d": [((-0.195, -0.195, 0.0), (0.195, 0.195, 0.457))],
+        "arasaka_vase_glow_01_a": [((-0.135, -0.135, 0.0), (0.135, 0.135, 0.6))],
+        "rich_asian_side_table_a": [((-0.9, -0.314, 0.0), (0.9, 0.324, 0.807))],
+        "neokitsch_sofa_a": sofa(1.77, 1.53), "neokitsch_sofa_b": sofa(0.94, 0.70),
+    }
+    for full_name, sp in items:
+        boxes = solid.get(sp.get("spawnData", "").split("\\")[-1].replace(".mesh", ""))
+        if not boxes:
+            continue
+        p, s, yaw = sp["position"], sp["scale"], float(sp["rotation"]["yaw"])
+        c, d = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        for k, (lo, hi) in enumerate(boxes):
+            m = [(lo[i] + hi[i]) / 2 * s["xyz"[i]] for i in range(3)]
+            h = tuple((hi[i] - lo[i]) / 2 * s["xyz"[i]] for i in range(3))
+            add_box_collider(f"01_Collisions / {full_name.split(' / ')[-1]}_{k + 1}", (p["x"] + m[0] * c - m[1] * d, p["y"] + m[0] * d + m[1] * c, p["z"] + m[2]), h, yaw)
 
     for full_name, sp in items:
         dtype = sp.get("dataType", "")
@@ -249,6 +274,7 @@ def main():
         ("FH_Light_Bath", (-2323.32, 30.465, 15.35), 450.0, 4.0),
         ("FH_Light_Basin", (-2322.35, 29.85, 15.0), 120.0, 2.5),
         ("FH_Light_Stage", (-2330.92, 32.2, 16.4), 1100.0, 8.0),
+        ("FH_Light_Mirror", (-2335.80, 32.23, 15.05), 150.0, 3.0),   # in front of the lamp over the changing mirror
         ("FH_Light_Window_1", (-2336.0, 17.7, 15.72), 150.0, 4.0),
         ("FH_Light_Window_2", (-2336.0, 19.5, 15.72), 150.0, 4.0),
         ("FH_Light_Window_3", (-2336.0, 21.3, 15.72), 150.0, 4.0),

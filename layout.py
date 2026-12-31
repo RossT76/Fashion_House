@@ -1,4 +1,4 @@
-"""Fashion House layout 0.9.50. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
+"""Fashion House layout 0.9.63. Rewrites the room pieces in worldbuilder\\FashionHouse_v1.json. Run, then run build_archive.py.
 Kit pieces run along their own -X; wall faces: yaw 0 = south, 90 = east, 180 = north, -90 = west."""
 import json,copy,math,sys
 K='base\\environment\\architecture\\common\\int\\int_nkt_apartment_a\\int_nkt_apartment_a_'
@@ -7,7 +7,7 @@ M={'wall3':K+'wall_l300_aa.mesh','wall1':K+'wall_l100_aa.mesh','low3':K+'wall_l3
 'ceil6':K+'ceiling_l300_h600_aa.mesh','ceil3':K+'ceiling_l300_h300_aa.mesh','ceil2':K+'ceiling_l200_h300_aa.mesh','pillar':K+'deco_pillar_l60_h400_aa.mesh','panel':K+'ceiling_light_l300_bb.mesh',
 'desk':D+'furniture\\office\\neokitsch_desk\\neokitsch_desk_a.mesh','chair':D+'furniture\\office\\rich_office_chair\\rich_office_chair_a.mesh','sofa':LR+'neokitsch_sofa\\neokitsch_sofa_a.mesh','sofa2':LR+'neokitsch_sofa\\neokitsch_sofa_b.mesh',
 'table':LR+'neokitsch_low_table\\neokitsch_low_table_a.mesh','cab':LR+'rich_asian_wardrobe\\rich_asian_wardrobe_01_a.mesh','cabbig':LR+'rich_asian_wardrobe\\rich_asian_wardrobe_01_d.mesh','screen':LR+'rich_asian_screen_01\\rich_asian_screen_01_a.mesh','screenb':LR+'rich_asian_screen_01\\rich_asian_screen_01_b.mesh',
-'vaseglow':D+'containers\\vases\\arasaka_vase_glow_01\\arasaka_vase_glow_01_a.mesh','vase':D+'containers\\vases\\rich_vase_large\\rich_vase_large_a.mesh','strip':D+'lighting\\residential\\neokitsch_lamp\\neokitsch_lamp_e.mesh','pendant':D+'lighting\\residential\\kitsch_hanging_lamp\\kitsch_hanging_lamp_a.mesh',
+'vaseglow':D+'containers\\vases\\arasaka_vase_glow_01\\arasaka_vase_glow_01_a.mesh','vase':D+'containers\\vases\\rich_vase_large\\rich_vase_large_a.mesh','lamp_wide':D+'lighting\\residential\\neokitsch_lamp\\neokitsch_lamp_d.mesh','strip':D+'lighting\\residential\\neokitsch_lamp\\neokitsch_lamp_e.mesh','pendant':D+'lighting\\residential\\kitsch_hanging_lamp\\kitsch_hanging_lamp_a.mesh',
 'ped':D+'furniture\\restaurant\\konpeki_plaza_reception_desk\\konpeki_plaza_reception_desk_a.mesh','tablet':D+'electronics\\devices\\tablet\\tablet_d_neo_kistch.mesh'}
 BA=D+'furniture\\bathroom\\'
 M.update({'toilet':BA+'rich_toilet\\rich_toilet_a.mesh','seat':BA+'rich_toilet\\rich_toilet_a_seat.mesh','lid':BA+'rich_toilet\\rich_toilet_a_cover.mesh','shower':BA+'neokitsh_shower\\neokitsch_shower_a.mesh','tap':BA+'taps\\kitsch_tap_sink_b.mesh',
@@ -158,7 +158,9 @@ x,y=-2334.40,31.00                    # folding screen 2: joins Screen 1 at the 
 for i,a in enumerate((-115,-80,-115)):
     P(g,f'Changing_Screen_{i+4}','screen' if i%2==0 else 'screenb',x,y,F+FU,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
 # Full-length boutique mirror mounted flush on the angled Bay_NW wall inside the changing corner (mirror_a front is local +Y; yaw -135 faces SE into the booth)
-P(g,'Changing_Mirror','mirror',-2335.39,33.29,F+FU+1.08,-135,(1.65,1.0,1.25))
+# 0.9.63 (user, 31 Dec): 1.04 m further left, to the middle of the booth, with a lamp above it. Its light is FH_Light_Mirror in build_archive.py
+P(g,'Changing_Mirror','mirror',-2336.125,32.555,F+FU+1.08,-135,(1.65,1.0,1.25))
+P(g,'Changing_Mirror_Lamp','lamp_wide',-2336.133,32.565,14.955,45,(1.15,1,1),'gold_on')   # glowing side is local -Y; 0.80 m wide, 8 cm above the frame
 # Clothes rails. The stand runs along its own Y and hangers hook on at the top. Clothes stick out 0.36 m each side, so keep the rail 0.42 m from a wall
 RZ=.9                                 # stand height scale: rail at 1.8 m
 def rail(g,name,x,y,yaw,clothes):
@@ -202,8 +204,9 @@ X=[dict(name='Coffee_Machine',data='dlc\\dlc6_apart\\loc_dlc6_apart_cct_dtn\\que
    dict(name='Bath_Toilet_Device',data='fashion_house\\props\\fh_toilet.ent',app='toilet_rich',ref='$/fashion_house/bathroom_toilet',pos=(TX,IN,F),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ToiletControllerPS'),
    dict(name='Bath_Tap_Device',data='base\\gameplay\\devices\\custom\\tap_modern.ent',app='default',ref='$/fashion_house/bathroom_tap',pos=(IE-.05,29.85,F+1.02),yaw=90,pitch=0,scale=(1,1,1),kind='Device',ps='ToiletControllerPS'),
    dict(name='Bath_Shower_Device',data='base\\quest\\main_quests\\epilogue\\q203\\entities\\q203_shower.ent',app='default',ref='$/fashion_house/bathroom_shower',pos=(BX,30.95,F+.046+1.69),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
-   # Working interactive radio on the top shelf of Fit_Cabinet_W (shelf at F + 2.08 = 14.92)
-   dict(name='Fit_Radio',data='base\\gameplay\\devices\\home_appliances\\radio_sets\\radio_kitsch_1.ent',app='radio_kitsch',ref='$/fashion_house/fitting_radio',pos=(W+.74,28.93,F+2.085),yaw=-90,pitch=0,scale=(1,1,1),kind='Device',ps='RadioControllerPS')]
+   # Working radio on the top shelf of Fit_Cabinet_W (shelf at F + 2.08 = 14.92, front edge at x -2335.843). Its front is 1 cm behind the edge (user, 31 Dec).
+   # The game only offers the action if nothing solid is between V's eyes and the radio: keep the cabinet's collision (build_archive.py) clear of it
+   dict(name='Fit_Radio',data='base\\gameplay\\devices\\home_appliances\\radio_sets\\radio_kitsch_1.ent',app='radio_kitsch',ref='$/fashion_house/fitting_radio',pos=(-2335.958,28.93,F+2.085),yaw=-90,pitch=0,scale=(1,1,1),kind='Device',ps='RadioControllerPS')]
 # tray: drain along the open edge; glass: high end against the wall
 P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,IN,F+.02,180,(1,(IN-30.45)/2,.7))
 P(g,'Towel_Rack','rack',BX,29.79,F+1.35,-90); P(g,'Towel','towel',BX+.10,29.79,F+1.52,-90)   # wall between the door and the shower
@@ -216,6 +219,7 @@ M.update({
     'pot_vase':D+'containers\\vases\\rich_vase_large\\rich_vase_large_d.mesh',
     'desk_vase':D+'containers\\vases\\rich_vase_small\\rich_vase_small_a.mesh',
     'ficus':'base\\environment\\vegetation\\trees\\ficus\\ficus_low.mesh',
+    'soil':'fashion_house\\props\\fh_soil.mesh',   # a round mound of earth, 1 m radius (props_soil.py)
     'bamboo':'base\\environment\\vegetation\\shrubs\\bamboo\\bamboo_konpeki_single_a.mesh',
     'sidetable':LR+'rich_asian_side_table\\rich_asian_side_table_a.mesh',
     'mag_c':D+'misc\\paper\\magazine\\magazine_c.mesh',
@@ -234,7 +238,11 @@ P('20_Showroom','Rug_Showroom_Sofas','rug_b',-2324.20,20.20,12.845,90)
 P('20_Showroom','Pot_Showroom_N1','pot_vase',-2333.20,25.25,12.850,0,(1.25,1.25,1.25))
 P('20_Showroom','Plant_Showroom_N1','ficus',-2333.20,25.25,13.180,20,(.22,.22,.22))
 P('20_Showroom','Pot_Entrance','pot_vase',-2335.60,12.00,12.840,0,(1.05,1.05,1.05))
-P('20_Showroom','Bamboo_Entrance','bamboo',-2335.60,12.00,13.050,15,(.35,.35,.35))
+# The pot's neck is only 7.3 cm in radius (times its scale). The bamboo's stems stand within 27 cm (times its scale) of a point at (-0.01, 0.035)
+BS=.225; ba=math.radians(15); bx,by=-.01*BS,.035*BS
+P('20_Showroom','Bamboo_Entrance','bamboo',-2335.60-(bx*math.cos(ba)-by*math.sin(ba)),12.00-(bx*math.sin(ba)+by*math.cos(ba)),12.840+1.05*.4355-.005,15,(BS,BS,BS))
+# Soil: fills the neck 2 cm below the lip. The edge sits inside the thickness of the pot's wall
+for n,x,y,z,s in(('N1',-2333.20,25.25,12.850,1.25),('Entrance',-2335.60,12.00,12.840,1.05)): P('20_Showroom',f'Soil_{n}','soil',x,y,z+s*.4355,0,(.0748*s,.0748*s,.09*s),'soil')
 P('20_Showroom','Desk_Vase','desk_vase',-2326.45,13.05,13.515,0)
 P('20_Showroom','Desk_Lamp','desk_lamp',-2327.35,13.75,13.640,-115)
 P('20_Showroom','Desk_Organizer','desk_org',-2327.40,15.65,13.640,-135)

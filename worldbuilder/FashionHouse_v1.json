@@ -15582,9 +15582,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2335.6,
-            "y": 12.0,
-            "z": 13.05,
+            "x": -2335.59579,
+            "y": 11.99298,
+            "z": 13.29227,
             "w": 0
           },
           "hiddenByParent": false,
@@ -15616,9 +15616,9 @@
             "spawnData": "base\\environment\\vegetation\\shrubs\\bamboo\\bamboo_konpeki_single_a.mesh",
             "app": "default",
             "position": {
-              "x": -2335.6,
-              "y": 12.0,
-              "z": 13.05,
+              "x": -2335.59579,
+              "y": 11.99298,
+              "z": 13.29227,
               "w": 0
             },
             "rotation": {
@@ -15627,9 +15627,155 @@
               "roll": 0
             },
             "scale": {
-              "x": 0.35,
-              "y": 0.35,
-              "z": 0.35
+              "x": 0.225,
+              "y": 0.225,
+              "z": 0.225
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2333.2,
+            "y": 25.25,
+            "z": 13.39438,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Soil_N1",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "fashion_house\\props\\fh_soil.mesh",
+            "app": "soil",
+            "position": {
+              "x": -2333.2,
+              "y": 25.25,
+              "z": 13.39438,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.0935,
+              "y": 0.0935,
+              "z": 0.1125
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2335.6,
+            "y": 12.0,
+            "z": 13.29727,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Soil_Entrance",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "fashion_house\\props\\fh_soil.mesh",
+            "app": "soil",
+            "position": {
+              "x": -2335.6,
+              "y": 12.0,
+              "z": 13.29727,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 0,
+              "roll": 0
+            },
+            "scale": {
+              "x": 0.07854,
+              "y": 0.07854,
+              "z": 0.0945
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -18679,8 +18825,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2335.39,
-            "y": 33.29,
+            "x": -2336.125,
+            "y": 32.555,
             "z": 13.932,
             "w": 0
           },
@@ -18713,8 +18859,8 @@
             "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\mirror\\mirror_a.mesh",
             "app": "default",
             "position": {
-              "x": -2335.39,
-              "y": 33.29,
+              "x": -2336.125,
+              "y": 32.555,
               "z": 13.932,
               "w": 0
             },
@@ -18727,6 +18873,79 @@
               "x": 1.65,
               "y": 1.0,
               "z": 1.25
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.133,
+            "y": 32.565,
+            "z": 14.955,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Changing_Mirror_Lamp",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\lighting\\residential\\neokitsch_lamp\\neokitsch_lamp_d.mesh",
+            "app": "gold_on",
+            "position": {
+              "x": -2336.133,
+              "y": 32.565,
+              "z": 14.955,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 45,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1.15,
+              "y": 1,
+              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -21884,7 +22103,7 @@
         {
           "visible": true,
           "pos": {
-            "x": -2336.1800000000003,
+            "x": -2335.958,
             "y": 28.93,
             "z": 14.925,
             "w": 0
@@ -21918,7 +22137,7 @@
             "spawnData": "base\\gameplay\\devices\\home_appliances\\radio_sets\\radio_kitsch_1.ent",
             "app": "radio_kitsch",
             "position": {
-              "x": -2336.1800000000003,
+              "x": -2335.958,
               "y": 28.93,
               "z": 14.925,
               "w": 0
