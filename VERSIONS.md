@@ -75,5 +75,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.60 | Gemini | released, not yet tested in game | Changing corner screen 2 moved forward to join Screen 1 at the corner, closing the front gap and opening a 1.4 m walk-in entry behind the glowing vase |
 | 0.9.61 | Gemini | released, not yet tested in game | Raise Art_Kimono (+0.40 m to Z 15.15) so it clears the console lamp shade and aligns with the back-wall paintings |
 | 0.9.62 | Gemini | released, not yet tested in game | Add working interactive radio (radio_kitsch_1.ent, RadioControllerPS) on the top shelf of the fitting room cabinet |
+| 0.9.63 | Claude | in progress | 0.9.62 plus: small bamboo that fits its pot, soil in both plant pots, radio moved forward and within reach, collision for all furniture, changing mirror moved with a light above it |
 
-**Next free number: 0.9.63**
+**Next free number: 0.9.64**
