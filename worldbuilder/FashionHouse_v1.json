@@ -15363,152 +15363,6 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.4,
-            "y": 18.1,
-            "z": 13.252,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Pillow_Show_1",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\textiles\\bedding\\sofa_pillow\\sofa_pillow_c.mesh",
-            "app": "default",
-            "position": {
-              "x": -2322.4,
-              "y": 18.1,
-              "z": 13.252,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 80,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2322.4,
-            "y": 22.25,
-            "z": 13.266,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Pillow_Show_2",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\textiles\\bedding\\sofa_pillow\\sofa_pillow_d.mesh",
-            "app": "default",
-            "position": {
-              "x": -2322.4,
-              "y": 22.25,
-              "z": 13.266,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 100,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
             "x": -2333.2,
             "y": 25.25,
             "z": 12.85,
@@ -15540,7 +15394,7 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\containers\\planter\\kitsch_flower_pot\\kitsch_flower_pot_a.mesh",
+            "spawnData": "base\\environment\\decoration\\containers\\vases\\rich_vase_large\\rich_vase_large_d.mesh",
             "app": "default",
             "position": {
               "x": -2333.2,
@@ -15554,9 +15408,9 @@
               "roll": 0
             },
             "scale": {
-              "x": 2.2,
-              "y": 2.2,
-              "z": 2.2
+              "x": 1.25,
+              "y": 1.25,
+              "z": 1.25
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -15584,7 +15438,7 @@
           "pos": {
             "x": -2333.2,
             "y": 25.25,
-            "z": 13.25,
+            "z": 13.18,
             "w": 0
           },
           "hiddenByParent": false,
@@ -15618,7 +15472,7 @@
             "position": {
               "x": -2333.2,
               "y": 25.25,
-              "z": 13.25,
+              "z": 13.18,
               "w": 0
             },
             "rotation": {
@@ -15686,7 +15540,7 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\containers\\planter\\kitsch_flower_pot\\kitsch_flower_pot_b.mesh",
+            "spawnData": "base\\environment\\decoration\\containers\\vases\\rich_vase_large\\rich_vase_large_d.mesh",
             "app": "default",
             "position": {
               "x": -2335.6,
@@ -15700,9 +15554,9 @@
               "roll": 0
             },
             "scale": {
-              "x": 1.8,
-              "y": 1.8,
-              "z": 1.8
+              "x": 1.05,
+              "y": 1.05,
+              "z": 1.05
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -15730,7 +15584,7 @@
           "pos": {
             "x": -2335.6,
             "y": 12.0,
-            "z": 13.073,
+            "z": 13.05,
             "w": 0
           },
           "hiddenByParent": false,
@@ -15764,7 +15618,7 @@
             "position": {
               "x": -2335.6,
               "y": 12.0,
-              "z": 13.073,
+              "z": 13.05,
               "w": 0
             },
             "rotation": {
@@ -15803,7 +15657,7 @@
           "pos": {
             "x": -2326.55,
             "y": 13.65,
-            "z": 13.648,
+            "z": 13.64,
             "w": 0
           },
           "hiddenByParent": false,
@@ -15812,7 +15666,7 @@
             "transform": true,
             "worldNode": false
           },
-          "name": "FH_Desk_Bonsai",
+          "name": "FH_Desk_Vase",
           "expandable": false,
           "transformExpanded": false,
           "childs": [],
@@ -15832,23 +15686,23 @@
           "spawnable": {
             "dataType": "Static Mesh",
             "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\vegetation\\trees\\niwaki\\niwaki_bonsai_a.mesh",
+            "spawnData": "base\\environment\\decoration\\containers\\vases\\rich_vase_small\\rich_vase_small_a.mesh",
             "app": "default",
             "position": {
               "x": -2326.55,
               "y": 13.65,
-              "z": 13.648,
+              "z": 13.64,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 35,
+              "yaw": 0,
               "roll": 0
             },
             "scale": {
-              "x": 0.28,
-              "y": 0.28,
-              "z": 0.28
+              "x": 1,
+              "y": 1,
+              "z": 1
             },
             "rotationRelative": false,
             "primaryRange": 140,
@@ -15915,7 +15769,7 @@
             },
             "rotation": {
               "pitch": 0,
-              "yaw": -40,
+              "yaw": 75,
               "roll": 0
             },
             "scale": {
@@ -15948,7 +15802,7 @@
           "visible": true,
           "pos": {
             "x": -2327.4,
-            "y": 15.1,
+            "y": 15.65,
             "z": 13.64,
             "w": 0
           },
@@ -15982,13 +15836,13 @@
             "app": "default",
             "position": {
               "x": -2327.4,
-              "y": 15.1,
+              "y": 15.65,
               "z": 13.64,
               "w": 0
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 15,
+              "yaw": 0,
               "roll": 0
             },
             "scale": {
@@ -19263,298 +19117,6 @@
         {
           "visible": true,
           "pos": {
-            "x": -2331.55,
-            "y": 28.17,
-            "z": 13.267,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Pillow_Fit_1",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\textiles\\bedding\\sofa_pillow\\sofa_pillow_a.mesh",
-            "app": "default",
-            "position": {
-              "x": -2331.55,
-              "y": 28.17,
-              "z": 13.267,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 15,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2330.3,
-            "y": 28.17,
-            "z": 13.257,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Pillow_Fit_2",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\textiles\\bedding\\sofa_pillow\\sofa_pillow_b.mesh",
-            "app": "default",
-            "position": {
-              "x": -2330.3,
-              "y": 28.17,
-              "z": 13.257,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": -20,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2333.5,
-            "y": 30.2,
-            "z": 12.852,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Fitting_Ottoman",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\furniture\\lobby\\rich_asian_low_seat\\rich_asian_low_seat_a.mesh",
-            "app": "default",
-            "position": {
-              "x": -2333.5,
-              "y": 30.2,
-              "z": 12.852,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 30,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2335.6,
-            "y": 31.3,
-            "z": 13.715,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Changing_Mirror",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "base\\environment\\decoration\\furniture\\bedroom\\mirror\\mirror_a_frame.mesh",
-            "app": "default",
-            "position": {
-              "x": -2335.6,
-              "y": 31.3,
-              "z": 13.715,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 90,
-              "yaw": 135,
-              "roll": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
             "x": -2331.22,
             "y": 29.55,
             "z": 13.302,
@@ -21265,8 +20827,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.12,
-            "y": 29.42,
+            "x": -2322.19,
+            "y": 29.3,
             "z": 13.717,
             "w": 0
           },
@@ -21299,8 +20861,8 @@
             "spawnData": "base\\environment\\decoration\\textiles\\bathwear\\towel\\towel_d_roll_pile.mesh",
             "app": "default",
             "position": {
-              "x": -2322.12,
-              "y": 29.42,
+              "x": -2322.19,
+              "y": 29.3,
               "z": 13.717,
               "w": 0
             },
@@ -21338,81 +20900,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.12,
-            "y": 30.22,
-            "z": 13.723,
-            "w": 0
-          },
-          "hiddenByParent": false,
-          "propertyHeaderStates": {
-            "worldMeshNode": true,
-            "transform": true,
-            "worldNode": false
-          },
-          "name": "FH_Bath_Soap",
-          "expandable": false,
-          "transformExpanded": false,
-          "childs": [],
-          "headerOpen": false,
-          "rotationLocked": false,
-          "selected": false,
-          "modulePath": "modules/classes/editor/spawnableElement",
-          "rotationRelative": false,
-          "isUsingSpawnables": true,
-          "scaleLocked": false,
-          "randomizationSettings": {
-            "randomizeRotation": false,
-            "probability": 0.5,
-            "randomizeAppearance": false,
-            "randomizeRotationAxis": 2
-          },
-          "spawnable": {
-            "dataType": "Static Mesh",
-            "modulePath": "mesh/mesh",
-            "spawnData": "ep1\\environment\\decoration\\medical\\accessories\\soap_stack_01.mesh",
-            "app": "default",
-            "position": {
-              "x": -2322.12,
-              "y": 30.22,
-              "z": 13.723,
-              "w": 0
-            },
-            "rotation": {
-              "pitch": 0,
-              "yaw": 20,
-              "roll": 0
-            },
-            "scale": {
-              "x": 0.1,
-              "y": 0.1,
-              "z": 0.1
-            },
-            "rotationRelative": false,
-            "primaryRange": 140,
-            "secondaryRange": 160,
-            "uk10": 1040,
-            "uk11": 512,
-            "streamingRefPointOverride": false,
-            "streamingRefPoint": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 0
-            },
-            "nodeRef": "",
-            "windImpulseEnabled": false,
-            "castShadows": 1,
-            "castLocalShadows": 1,
-            "castRayTracedGlobalShadows": 1,
-            "castRayTracedLocalShadows": 1,
-            "occluderType": 0
-          }
-        },
-        {
-          "visible": true,
-          "pos": {
-            "x": -2322.15,
-            "y": 30.35,
+            "x": -2322.22,
+            "y": 30.44,
             "z": 13.878,
             "w": 0
           },
@@ -21445,8 +20934,8 @@
             "spawnData": "base\\environment\\decoration\\lighting\\candles\\nkts_candle\\nkts_candle_a.mesh",
             "app": "default",
             "position": {
-              "x": -2322.15,
-              "y": 30.35,
+              "x": -2322.22,
+              "y": 30.44,
               "z": 13.878,
               "w": 0
             },
