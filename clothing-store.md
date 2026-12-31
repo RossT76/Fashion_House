@@ -409,6 +409,17 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 - **Changed:** the second line of each row now reads slot, brand, tags, for example `Head • No brand • Tags: Corpo, Rich`. As many tags as fit; `+2` means two more. Game-internal tags are left out, as on the tag page. Items without a useful tag show none. Tags with fewer than 3 items show here too, though the tag page does not list them; the search box finds them
 - Checked: scripts give the same known messages as before; only `_UI` changed
 
+## 0.9.63: pots, radio, collision, changing mirror (31 Dec, built by Claude on 0.9.62, not yet tested in game)
+- **0.9.62 in game (user, 31 Dec 20:26 to 20:32):** bamboo too big for its pot, no soil in either plant pot, radio plays but cannot be used and stands too far back, some furniture (folding screens) has no collision, changing mirror should move left and get a lamp
+- **Bamboo:** scale 0.225 (was 0.35), about 1.75 m tall, centred on its stems. The pot's neck is only 7.3 cm in radius (times its scale); the stems stand within 27 cm (times theirs)
+- **Soil:** new `fh_soil.mesh` / `.mlsetup` (`props_soil.py`), the game's round mound of earth with its dark potting peat, in both pots, 2 cm below the lip
+- **Radio:** 22 cm forward, 1 cm behind the shelf's front edge. **Likely reason it could not be used:** it stood inside the cabinet's own collision box, and the game offers the action only if V has a clear line to it. The box now stops just under the top shelf, with only the back solid above. Rule: never let a collision box enclose a device
+- **Collision** added for six folding screens, both plant pots, both pillar vases, both glowing vases, the Kimono console, backs and arms of the three sofas, and the base of the window display. `solid` in `build_archive.py` makes these from the layout, so they follow when a piece moves; add new furniture there
+- **Changing mirror** 1.04 m to the left, as drawn. `neokitsch_lamp_d` (`gold_on`) above it, with its own soft light (`FH_Light_Mirror`). The mirror is still decoration: it does not reflect
+- Checked: packed and read back (411 nodes, 6 devices; only the pieces above changed), rendered outside the game; from 180 eye positions the radio was reachable from 0 before and 180 now. Scripts unchanged
+- `ClothingStore.blend` was NOT updated: the PC has uncommitted changes in it
+- Zip: `dev\RT-FashionHouse_v0.9.63.zip`
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
