@@ -21880,6 +21880,84 @@
               "z": 1
             }
           }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2336.1800000000003,
+            "y": 28.93,
+            "z": 14.925,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldDeviceNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Fit_Radio",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": true,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Device",
+            "modulePath": "entity/device",
+            "spawnData": "base\\gameplay\\devices\\home_appliances\\radio_sets\\radio_kitsch_1.ent",
+            "app": "radio_kitsch",
+            "position": {
+              "x": -2336.1800000000003,
+              "y": 28.93,
+              "z": 14.925,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
+            },
+            "rotationRelative": false,
+            "primaryRange": 100,
+            "secondaryRange": 120,
+            "nodeRef": "$/fashion_house/fitting_radio",
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "deviceClassName": "RadioControllerPS",
+            "deviceConnections": [],
+            "persistent": false,
+            "controllerComponent": "",
+            "instanceDataChanges": {},
+            "defaultComponentData": {},
+            "componentOverridesByName": {},
+            "componentHelpers": {},
+            "previewed": true,
+            "showPositionMarker": false,
+            "showDoorsHelper": true,
+            "showSpeakerHelper": false,
+            "showSpeakerRangeSphere": false,
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
         }
       ]
     },

@@ -201,7 +201,9 @@ X=[dict(name='Coffee_Machine',data='dlc\\dlc6_apart\\loc_dlc6_apart_cct_dtn\\que
    # The shower's origin is 1.69 m above the shower floor; Native Interactions Framework runs it (interactions/FashionHouse.json)
    dict(name='Bath_Toilet_Device',data='fashion_house\\props\\fh_toilet.ent',app='toilet_rich',ref='$/fashion_house/bathroom_toilet',pos=(TX,IN,F),yaw=180,pitch=0,scale=(1,1,1),kind='Device',ps='ToiletControllerPS'),
    dict(name='Bath_Tap_Device',data='base\\gameplay\\devices\\custom\\tap_modern.ent',app='default',ref='$/fashion_house/bathroom_tap',pos=(IE-.05,29.85,F+1.02),yaw=90,pitch=0,scale=(1,1,1),kind='Device',ps='ToiletControllerPS'),
-   dict(name='Bath_Shower_Device',data='base\\quest\\main_quests\\epilogue\\q203\\entities\\q203_shower.ent',app='default',ref='$/fashion_house/bathroom_shower',pos=(BX,30.95,F+.046+1.69),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template')]
+   dict(name='Bath_Shower_Device',data='base\\quest\\main_quests\\epilogue\\q203\\entities\\q203_shower.ent',app='default',ref='$/fashion_house/bathroom_shower',pos=(BX,30.95,F+.046+1.69),yaw=-90,pitch=0,scale=(1,1,1),kind='Entity Template'),
+   # Working interactive radio on the top shelf of Fit_Cabinet_W (shelf at F + 2.08 = 14.92)
+   dict(name='Fit_Radio',data='base\\gameplay\\devices\\home_appliances\\radio_sets\\radio_kitsch_1.ent',app='radio_kitsch',ref='$/fashion_house/fitting_radio',pos=(W+.74,28.93,F+2.085),yaw=-90,pitch=0,scale=(1,1,1),kind='Device',ps='RadioControllerPS')]
 # tray: drain along the open edge; glass: high end against the wall
 P(g,'Shower_Tray','tray',BX,IN,F+.046,180,(SG-BX,(IN-30.45)/3,1)); P(g,'Shower_Glass','glass',SG,IN,F+.02,180,(1,(IN-30.45)/2,.7))
 P(g,'Towel_Rack','rack',BX,29.79,F+1.35,-90); P(g,'Towel','towel',BX+.10,29.79,F+1.52,-90)   # wall between the door and the shower
