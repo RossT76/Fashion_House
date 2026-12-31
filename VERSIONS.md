@@ -73,5 +73,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.58 | Gemini | released, seen in game | Fitting room changing corner: add 2nd folding screen enclosing the east side (with a 1 m walk-in gap) and mount a full-length wall mirror flush on the angled Bay_NW wall inside the booth |
 | 0.9.59 | Gemini | released, not yet tested in game | Desk & bathroom fine-tuning: rotate Desk_Lamp inward over workspace, angle Desk_Organizer 45 deg toward chair, seat Desk_Vase flush on the lower marble desk return, and nudge Bath_Candle & Bath_Towels squarely onto the vanity ledges |
 | 0.9.60 | Gemini | released, not yet tested in game | Changing corner screen 2 moved forward to join Screen 1 at the corner, closing the front gap and opening a 1.4 m walk-in entry behind the glowing vase |
+| 0.9.61 | Gemini | released, not yet tested in game | Raise Art_Kimono (+0.40 m to Z 15.15) so it clears the console lamp shade and aligns with the back-wall paintings |
 
-**Next free number: 0.9.61**
+**Next free number: 0.9.62**
