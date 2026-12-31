@@ -173,6 +173,7 @@ def main():
     add_box_collider("01_Collisions / FH_Table", (-2330.92, 29.65, 13.05), (0.68, 0.68, 0.21))
     add_box_collider("01_Collisions / FH_Sofa_Back_1", (-2322.385, 18.6, 13.09), (0.465, 0.93, 0.25))
     add_box_collider("01_Collisions / FH_Sofa_Back_2", (-2322.385, 21.75, 13.09), (0.465, 0.93, 0.25))
+    add_box_collider("01_Collisions / FH_Window_Display", (-2335.26, 21.025, 13.12), (1.04, 4.735, 0.29))   # top z 13.41, 1 cm under the display floor the models stand on
     add_box_collider("01_Collisions / FH_Console_1", (-2333.75, 18.6, 13.34), (0.23, 0.23, 0.5))
     add_box_collider("01_Collisions / FH_Console_2", (-2333.75, 20.4, 13.34), (0.23, 0.23, 0.5))
     add_box_collider("01_Collisions / FH_Console_3", (-2333.75, 22.2, 13.34), (0.23, 0.23, 0.5))
