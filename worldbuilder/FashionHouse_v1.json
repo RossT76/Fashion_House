@@ -18243,7 +18243,7 @@
           "pos": {
             "x": -2334.4,
             "y": 31.0,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -18277,7 +18277,7 @@
             "position": {
               "x": -2334.4,
               "y": 31.0,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -18316,7 +18316,7 @@
           "pos": {
             "x": -2335.21791,
             "y": 30.73425,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -18350,7 +18350,7 @@
             "position": {
               "x": -2335.21791,
               "y": 30.73425,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -18389,7 +18389,7 @@
           "pos": {
             "x": -2336.03582,
             "y": 31.0,
-            "z": 12.84,
+            "z": 12.852,
             "w": 0
           },
           "hiddenByParent": false,
@@ -18423,7 +18423,7 @@
             "position": {
               "x": -2336.03582,
               "y": 31.0,
-              "z": 12.84,
+              "z": 12.852,
               "w": 0
             },
             "rotation": {
@@ -18435,6 +18435,298 @@
               "x": 1,
               "y": 1,
               "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.2,
+            "y": 34.5,
+            "z": 12.852,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Changing_Screen_4",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\furniture\\living_room\\rich_asian_screen_01\\rich_asian_screen_01_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2334.2,
+              "y": 34.5,
+              "z": 12.852,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 72,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.46575,
+            "y": 33.68209,
+            "z": 12.852,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Changing_Screen_5",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\furniture\\living_room\\rich_asian_screen_01\\rich_asian_screen_01_b.mesh",
+            "app": "default",
+            "position": {
+              "x": -2334.46575,
+              "y": 33.68209,
+              "z": 12.852,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 108,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2334.2,
+            "y": 32.86418,
+            "z": 12.852,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Changing_Screen_6",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\furniture\\living_room\\rich_asian_screen_01\\rich_asian_screen_01_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2334.2,
+              "y": 32.86418,
+              "z": 12.852,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": 72,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotationRelative": false,
+            "primaryRange": 140,
+            "secondaryRange": 160,
+            "uk10": 1040,
+            "uk11": 512,
+            "streamingRefPointOverride": false,
+            "streamingRefPoint": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 0
+            },
+            "nodeRef": "",
+            "windImpulseEnabled": false,
+            "castShadows": 1,
+            "castLocalShadows": 1,
+            "castRayTracedGlobalShadows": 1,
+            "castRayTracedLocalShadows": 1,
+            "occluderType": 0
+          }
+        },
+        {
+          "visible": true,
+          "pos": {
+            "x": -2335.39,
+            "y": 33.29,
+            "z": 13.932,
+            "w": 0
+          },
+          "hiddenByParent": false,
+          "propertyHeaderStates": {
+            "worldMeshNode": true,
+            "transform": true,
+            "worldNode": false
+          },
+          "name": "FH_Changing_Mirror",
+          "expandable": false,
+          "transformExpanded": false,
+          "childs": [],
+          "headerOpen": false,
+          "rotationLocked": false,
+          "selected": false,
+          "modulePath": "modules/classes/editor/spawnableElement",
+          "rotationRelative": false,
+          "isUsingSpawnables": true,
+          "scaleLocked": false,
+          "randomizationSettings": {
+            "randomizeRotation": false,
+            "probability": 0.5,
+            "randomizeAppearance": false,
+            "randomizeRotationAxis": 2
+          },
+          "spawnable": {
+            "dataType": "Static Mesh",
+            "modulePath": "mesh/mesh",
+            "spawnData": "base\\environment\\decoration\\furniture\\bathroom\\mirror\\mirror_a.mesh",
+            "app": "default",
+            "position": {
+              "x": -2335.39,
+              "y": 33.29,
+              "z": 13.932,
+              "w": 0
+            },
+            "rotation": {
+              "pitch": 0,
+              "yaw": -135,
+              "roll": 0
+            },
+            "scale": {
+              "x": 1.65,
+              "y": 1.0,
+              "z": 1.25
             },
             "rotationRelative": false,
             "primaryRange": 140,

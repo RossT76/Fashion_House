@@ -151,9 +151,14 @@ for n,x,y,yaw,l in(('S',SX+1.5,SY-1.5,0,3),('N',SX-1.5,SY+1.5,180,3),('W',SX-1.5
 P(g,'Fit_Sofa','sofa',SX,28.0,F,0); P(g,'Fit_Table','table',SX,29.65,F)
 P(g,'Fit_Cabinet_W','cabbig',W+.58,28.93,F,-90); P(g,'Fit_Cabinet_E','cab',E-.42,27.385,F,90)   # centred between the dividing wall (y 26.04) and the bathroom (y 28.73)
 P(g,'Glow_Vase_1','vaseglow',SX-2.45,32.3,F); P(g,'Glow_Vase_2','vaseglow',SX+2.25,32.3,F)
-x,y=-2334.4,31.0                      # folding screen: a changing corner in the north-west
+x,y=-2334.4,31.0                      # folding screen 1 (south side of changing corner)
 for i,a in enumerate((18,-18,18)):
-    P(g,f'Changing_Screen_{i+1}','screen' if i%2==0 else 'screenb',x,y,F,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
+    P(g,f'Changing_Screen_{i+1}','screen' if i%2==0 else 'screenb',x,y,F+FU,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
+x,y=-2334.20,34.50                    # folding screen 2 (east side, from Bay_NW south to y 32.04 — leaves a 1.04 m walk-in gap and stays clear of Glow_Vase_1)
+for i,a in enumerate((72,108,72)):
+    P(g,f'Changing_Screen_{i+4}','screen' if i%2==0 else 'screenb',x,y,F+FU,a); x-=.86*math.cos(math.radians(a)); y-=.86*math.sin(math.radians(a))
+# Full-length boutique mirror mounted flush on the angled Bay_NW wall inside the changing corner (mirror_a front is local +Y; yaw -135 faces SE into the booth)
+P(g,'Changing_Mirror','mirror',-2335.39,33.29,F+FU+1.08,-135,(1.65,1.0,1.25))
 # Clothes rails. The stand runs along its own Y and hangers hook on at the top. Clothes stick out 0.36 m each side, so keep the rail 0.42 m from a wall
 RZ=.9                                 # stand height scale: rail at 1.8 m
 def rail(g,name,x,y,yaw,clothes):
