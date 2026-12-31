@@ -15655,9 +15655,9 @@
         {
           "visible": true,
           "pos": {
-            "x": -2326.55,
-            "y": 13.65,
-            "z": 13.64,
+            "x": -2326.45,
+            "y": 13.05,
+            "z": 13.515,
             "w": 0
           },
           "hiddenByParent": false,
@@ -15689,9 +15689,9 @@
             "spawnData": "base\\environment\\decoration\\containers\\vases\\rich_vase_small\\rich_vase_small_a.mesh",
             "app": "default",
             "position": {
-              "x": -2326.55,
-              "y": 13.65,
-              "z": 13.64,
+              "x": -2326.45,
+              "y": 13.05,
+              "z": 13.515,
               "w": 0
             },
             "rotation": {
@@ -15769,7 +15769,7 @@
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 75,
+              "yaw": -115,
               "roll": 0
             },
             "scale": {
@@ -15842,7 +15842,7 @@
             },
             "rotation": {
               "pitch": 0,
-              "yaw": 0,
+              "yaw": -135,
               "roll": 0
             },
             "scale": {
@@ -21119,8 +21119,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.19,
-            "y": 29.3,
+            "x": -2322.23,
+            "y": 29.27,
             "z": 13.717,
             "w": 0
           },
@@ -21153,8 +21153,8 @@
             "spawnData": "base\\environment\\decoration\\textiles\\bathwear\\towel\\towel_d_roll_pile.mesh",
             "app": "default",
             "position": {
-              "x": -2322.19,
-              "y": 29.3,
+              "x": -2322.23,
+              "y": 29.27,
               "z": 13.717,
               "w": 0
             },
@@ -21192,8 +21192,8 @@
         {
           "visible": true,
           "pos": {
-            "x": -2322.22,
-            "y": 30.44,
+            "x": -2322.28,
+            "y": 30.4,
             "z": 13.878,
             "w": 0
           },
@@ -21226,8 +21226,8 @@
             "spawnData": "base\\environment\\decoration\\lighting\\candles\\nkts_candle\\nkts_candle_a.mesh",
             "app": "default",
             "position": {
-              "x": -2322.22,
-              "y": 30.44,
+              "x": -2322.28,
+              "y": 30.4,
               "z": 13.878,
               "w": 0
             },

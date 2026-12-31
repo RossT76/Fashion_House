@@ -233,9 +233,9 @@ P('20_Showroom','Pot_Showroom_N1','pot_vase',-2333.20,25.25,12.850,0,(1.25,1.25,
 P('20_Showroom','Plant_Showroom_N1','ficus',-2333.20,25.25,13.180,20,(.22,.22,.22))
 P('20_Showroom','Pot_Entrance','pot_vase',-2335.60,12.00,12.840,0,(1.05,1.05,1.05))
 P('20_Showroom','Bamboo_Entrance','bamboo',-2335.60,12.00,13.050,15,(.35,.35,.35))
-P('20_Showroom','Desk_Vase','desk_vase',-2326.55,13.65,13.640,0)
-P('20_Showroom','Desk_Lamp','desk_lamp',-2327.35,13.75,13.640,75)
-P('20_Showroom','Desk_Organizer','desk_org',-2327.40,15.65,13.640,0)
+P('20_Showroom','Desk_Vase','desk_vase',-2326.45,13.05,13.515,0)
+P('20_Showroom','Desk_Lamp','desk_lamp',-2327.35,13.75,13.640,-115)
+P('20_Showroom','Desk_Organizer','desk_org',-2327.40,15.65,13.640,-135)
 # Console table centred beneath Art_Kimono on the notch wall (y 16.82), clear of Back_Sofa_1
 P('20_Showroom','Kimono_Console','sidetable',-2323.40,17.16,12.835,0)
 P('20_Showroom','Crane_Sculpture','crane',-2322.90,17.16,13.641,0,(.55,.55,.55))
@@ -251,8 +251,8 @@ P('30_Fitting_Room','Champagne_Glass_1','flute',-2330.52,29.58,13.302,0)
 P('30_Fitting_Room','Champagne_Glass_2','flute',-2330.62,29.50,13.302,45)
 P('30_Fitting_Room','Table_Candle','candle',-2330.90,29.76,13.460,0)
 # Bathroom spa additions (aligned cleanly on left and right counter ledges, clear of mirror & sink cutout)
-P('35_Bathroom','Bath_Towels','towel_rolls',-2322.19,29.30,13.717,90)
-P('35_Bathroom','Bath_Candle','candle',-2322.22,30.44,13.878,0)
+P('35_Bathroom','Bath_Towels','towel_rolls',-2322.23,29.27,13.717,90)
+P('35_Bathroom','Bath_Candle','candle',-2322.28,30.40,13.878,0)
 g='40_Lights'
 P(g,'Dome_Bath','dome',(BX+IE)/2,(BY+IN)/2,BC-.001,0,(1,1,1),'on')   # our own small dome, in the middle of the bathroom ceiling; FH_Light_Bath in build_archive.py goes with it
 for n,x,y in(('A1',-2331.2,14.9),('A2',-2331.2,20.0),('A3',-2331.2,24.6),('B2',-2325.4,20.0),('B3',-2325.4,24.6),('F1',-2334.9,30.3),('F2',SX,30.3),('Stage',SX,34.1)): P(g,f'Panel_{n}','panel',x+.265,y,C-.01,0,(1,1,1),'gold')

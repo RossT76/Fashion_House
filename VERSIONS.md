@@ -71,6 +71,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.56 | Gemini | released, seen in game | Boutique interior polish: rugs, sofa pillows, glowing stage branches, indoor plants & bonsai, VIP champagne & fashion magazines, reception desk lamp/organizer, Kimono console table with crane sculpture & lamp, changing mirror & ottoman, bathroom spa towels/soap/candle |
 | 0.9.57 | Gemini | released, not yet tested in game | 0.9.56 polish fixes from in-game review: remove sofa pillows/ottoman/floating mirror/soap confetti, swap plant pots to real open-top luxury vessels, rotate desk lamp inward, slide desk organizer clear of monitor, swap bare bonsai to small ceramic vase, align bathroom candle & towels |
 | 0.9.58 | Gemini | released, seen in game | Fitting room changing corner: add 2nd folding screen enclosing the east side (with a 1 m walk-in gap) and mount a full-length wall mirror flush on the angled Bay_NW wall inside the booth |
-| 0.9.59 | Gemini | in progress | Desk & bathroom fine-tuning: rotate Desk_Lamp inward over workspace, angle Desk_Organizer 45 deg toward chair, seat Desk_Vase flush on the lower marble desk return, and nudge Bath_Candle & Bath_Towels squarely onto the vanity ledges |
+| 0.9.59 | Gemini | released, not yet tested in game | Desk & bathroom fine-tuning: rotate Desk_Lamp inward over workspace, angle Desk_Organizer 45 deg toward chair, seat Desk_Vase flush on the lower marble desk return, and nudge Bath_Candle & Bath_Towels squarely onto the vanity ledges |
 
 **Next free number: 0.9.60**
