@@ -136,7 +136,6 @@ book('d','generic_book_d_set_a',.477,app='b')                                   
 # Fitting room
 W1=(W+.58,28.93,F,-90); E1=(E-.42,27.385,F,90); G2='30_Fitting_Room'; Y2=1.03
 for i,(k,x,z) in enumerate((('a',-1.1,Z1),('c',-.45,Z1),('e',.35,Z1),('b',1.05,Z1),('f',-.72,Y2),('jacket_a',-.32,Y2),('d',.36,Y2),('jacket_b',.74,Y2))): fold(G2,f'Goods_W{i+1}',k,W1,x,z,.12,(0,5,-6,4)[i%4])
-purse(G2,'Goods_W9',W1,.0,Y2,'red',.15)
 fold(G2,'Goods_E1','c',E1,-.28,Z1); fold(G2,'Goods_E2','a',E1,.28,Z1); shoes(G2,'Goods_E3','boot',E1,-.30,Z2,'white_pristine'); shoes(G2,'Goods_E4','heel',E1,.08,Z2,'black'); purse(G2,'Goods_E5',E1,.38,Z2,'white',.02); fold(G2,'Goods_E6','jacket_b',E1,-.25,Z3); fold(G2,'Goods_E7','pants',E1,.25,Z3)
 t=math.radians(35); sc=1.7
 # tablet lies face up, picture-top away from the room: turn -90, then tip -35 (yaw, pitch)

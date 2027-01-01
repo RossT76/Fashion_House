@@ -76,5 +76,6 @@ Claude and Gemini: follow this for every build, so two builds never share a numb
 | 0.9.61 | Gemini | released, not yet tested in game | Raise Art_Kimono (+0.40 m to Z 15.15) so it clears the console lamp shade and aligns with the back-wall paintings |
 | 0.9.62 | Gemini | released, not yet tested in game | Add working interactive radio (radio_kitsch_1.ent, RadioControllerPS) on the top shelf of the fitting room cabinet |
 | 0.9.63 | Claude | released (zip in `dev`), not yet tested in game | 0.9.62 plus: small bamboo that fits its pot, soil in both plant pots, radio moved forward and within reach, collision for all furniture, changing mirror moved with a light above it |
+| 0.9.64 | Claude | in progress | 0.9.63 plus: purse gone from the big fitting room cabinet; the radio's display is restarted whenever it starts to play (new `FashionHouse_Radio.reds`) |
 
-**Next free number: 0.9.64**
+**Next free number: 0.9.65**
