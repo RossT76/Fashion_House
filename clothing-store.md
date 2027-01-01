@@ -420,6 +420,15 @@ User: "Heels vs flats still needs work", with a picture of window 2 (Items.Casua
 - `ClothingStore.blend` was NOT updated: the PC has uncommitted changes in it
 - Zip: `dev\RT-FashionHouse_v0.9.63.zip`
 
+## 0.9.64: purse gone, radio display restart (1 Jan 2027, built by Claude on 0.9.63, not yet tested in game)
+- **0.9.63 in game (user, 1 Jan 20:26):** the radio can be used (Turn OFF, Previous, Next, volume). Its floating display (station name, bars, logo) is missing; on 31 Dec with 0.9.62 it showed. Purse on the big fitting room cabinet not wanted
+- **Purse** `Goods_W9` removed
+- **Display: cause NOT found.** Read in the files: the display is part of the game's radio (`screen` and `radio_ui` in `radio.app`, 12 to 19 cm in front of the radio) and nothing of ours stands in front of it. The kitchen mod's radio script (0.3.31 and later) keeps the radio's state ON, so by the game's code it should not blank the display
+- **Attempt:** new `FashionHouse_Radio.reds`: 0.5 s after our radio starts to play, its display part is switched off, on again and refreshed. Found by position (-2335.958, 28.93, 14.925), within 0.5 m: update it if the radio moves
+- **Log** (CET `gamelog.log`): `Radio display before:` / `after:` / `drawn:`. `part on=false` or `screen on=false` in `before` = something switched it off. No `drawn` line = the game never makes the display. `drawn: state=` tells the state it was drawn in
+- Checked: only the purse left the room (410 nodes); script compiles with redscript 1.0.6 against the game's scripts plus the kitchen's radio script, 0 errors, a deliberate mistake is caught. Not compiled with all installed mods (the checker crashes on the full set)
+- Zip: `dev\RT-FashionHouse_v0.9.64.zip`
+
 ## 0.9.1: strip lights over the window display removed (28 Dec, built by Claude, not yet tested in game)
 - 0.9.0 in game 28 Dec (one screenshot): window display, lowered ceiling, spotlights and front wall show correctly
 - User asked for the three strip lamps to go: `entropy_office_lamp_a_wall.ent`, nodes 254, 255, 256 in `exterior_-37_0_0_0`, added to `FashionHouse.archive.xl`. The spotlights stay
